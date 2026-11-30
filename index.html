@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NgytBXVxJMlbyRiNwTDMBu1ke3j4svMv4XFZMse3l8w='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/iHrT6dBxuz5DMtzvdAbDA0EtzT0wcwwCF7bVxc58cg='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -268,7 +268,6 @@
     .cta-actions .primary{font-size:15px;padding:16px 26px}
     .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:16px 22px;font-size:14px;font-weight:800;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
     .ghost:hover{background:rgba(255,255,255,.08)}
-    .cta .share-status{min-height:20px;font-size:12px;color:#f1d8a4;margin:14px 0 0}
     .cta .cta-note{font-size:11px;color:#a9b8bc;margin:28px auto 0}
     /* スクロールに合わせてふわっと出す（動きを減らす設定の方には動かさない） */
     .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
@@ -798,14 +797,12 @@
       return `<section class="slide cta" data-label="ご相談のご案内">
         <div class="slide-in">
           <span class="kicker reveal" style="background:rgba(255,255,255,.14);color:#f1d8a4">CONTACT｜ご相談</span>
-          <h3 class="reveal" style="--d:.08s">まずは、お気軽にご相談ください。</h3>
-          <p class="reveal" style="--d:.16s">「${esc(s.name)}」について、気になることからお聞かせください。ご友人やお取引先へのご紹介も歓迎しています。</p>
+          <h3 class="reveal" style="--d:.08s">詳しくは、個別にご説明します。</h3>
+          <p class="reveal" style="--d:.16s">「${esc(s.name)}」の条件や効果は、御社の状況によって変わります。ここでご紹介したのは一部です。御社に合うかどうかを、個別のご相談でお伝えします。</p>
           <div class="cta-actions reveal" style="--d:.24s">
-            <button class="primary" id="serviceContact">このサービスについて相談する</button>
-            <button class="ghost" id="deckShare">この資料のリンクを送る</button>
+            <button class="primary" id="serviceContact">個別のご相談を申し込む</button>
             <button class="ghost" id="deckNextService" data-next="${esc(next.id)}">次のサービス「${esc(next.name)}」へ →</button>
           </div>
-          <p class="share-status" id="shareStatus" role="status"></p>
           <p class="cta-note">※ 掲載内容はサービスの概要です。条件・価格・効果は、ご相談のうえ個別にご確認ください。</p>
         </div>
       </section>`;
@@ -832,8 +829,6 @@
       deckScroll.style.scrollBehavior = '';
       setCurrent(0);
       deckScroll.focus({preventScroll:true});
-      // サービスごとの専用リンク（LINEなどで送ると、この資料が直接開く）
-      history.replaceState(null, '', '#service-' + s.id);
     }
 
     function wireDeck(s){
@@ -850,7 +845,6 @@
 
       document.getElementById('serviceContact').onclick = ()=>{ detail.close(); selected.add(s.id); showContact(); };
       document.getElementById('deckNextService').onclick = e => openDeck(e.currentTarget.dataset.next);
-      document.getElementById('deckShare').onclick = ()=>shareDeck(s);
       const sim = deckScroll.querySelector('[data-sim]');
       if(sim) wireSim(sim);
     }
@@ -930,20 +924,6 @@
       draw();
     }
 
-    async function shareDeck(s){
-      const url = location.origin + location.pathname + '#service-' + s.id;
-      const st = document.getElementById('shareStatus');
-      try{
-        if(navigator.share){ await navigator.share({title: s.name + '｜SALES GACOLANDO', url}); st.textContent = ''; return; }
-      }catch(err){ if(err && err.name === 'AbortError') return; }
-      try{
-        await navigator.clipboard.writeText(url);
-        st.textContent = 'リンクをコピーしました。LINEなどに貼り付けて送れます。';
-      }catch(err){
-        st.textContent = 'この資料のリンク：' + url;
-      }
-    }
-
     function closeToc(){ deckToc.hidden = true; deckTocBtn.setAttribute('aria-expanded','false'); }
     deckTocBtn.addEventListener('click',()=>{
       const open = deckToc.hidden;
@@ -978,20 +958,12 @@
       if(detail.open) return;
       closeToc();
       if(deckObserver){ deckObserver.disconnect(); deckObserver = null; }
-      if(location.hash.startsWith('#service-')) history.replaceState(null, '', location.pathname + location.search);
     });
 
     grid.addEventListener('click',e=>{
       const btn = e.target.closest('[data-detail]');
       if(btn) openDeck(btn.dataset.detail);
     });
-
-    // 専用リンク（#service-〇〇）で開かれたとき・リンクが変わったときに資料を開く
-    function openFromHash(){
-      const m = location.hash.match(/^#service-([\w-]+)$/);
-      if(m && services.some(x=>x.id===m[1])) openDeck(m[1]);
-    }
-    window.addEventListener('hashchange', openFromHash);
 
     checks.innerHTML = services.map(s=>`<label><input type="checkbox" value="${s.id}"><span>${esc(s.name)}</span></label>`).join('');
 
@@ -1016,9 +988,6 @@
     }
 
     document.getElementById('contactBtn').onclick = showContact;
-
-    // ページを開いた時点で専用リンクなら、その資料を開く
-    openFromHash();
 
     if(CONTACT_URL){
       const lineBtn = document.getElementById('lineBtn');
