@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PLEN+vzD2zSDSyEHPS8vDLj7Zv2ArT2+OJMCURa90Ko='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hptgpylrLnTpZ/Bfal9e71KAZsw8IY5wLu8rYos13hQ='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -111,7 +111,8 @@
     .close{border:0;background:#f0f1ee;border-radius:50%;width:36px;height:36px;font-size:22px;line-height:1;float:right}
     .modal-title{margin:10px 38px 10px 0;font-size:27px;line-height:1.4}
     .lead{margin:0 0 12px;font-weight:800}
-    .split{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+    /* 説明の枠を上、3枚のカードを下に並べ、カードを読みやすい幅にする */
+    .split{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
     .detail-box{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fbfaf6}
     .detail-box h3{margin:0 0 8px;font-size:14px}
     .detail-box p,.detail-box li{font-size:13px;color:var(--muted)}
@@ -128,6 +129,26 @@
     .story-card li{font-size:12px;line-height:1.6}
     .sales-line{background:rgba(23,49,58,.84);color:#fff;border-radius:14px;padding:10px 11px;font-size:11px;line-height:1.65}
     .sales-line strong{display:block;font-size:10px;letter-spacing:.12em;color:#f1d8a4;margin-bottom:4px;text-transform:uppercase}
+    /* 写真を設定したとき：写真が読めない場合は下の色の帯がそのまま見える */
+    .visual.has-photo,.story-card.has-photo{background-size:cover;background-position:center}
+    /* 試算例の帯があるカードは、中身に合わせて色の帯を伸ばす */
+    .visual.has-badge{height:auto;min-height:138px}
+    .visual-badge{display:inline-block;margin-top:8px;background:rgba(255,255,255,.86);color:#0c4f63;border-radius:10px;padding:5px 9px;font-size:10px;font-weight:800;line-height:1.5}
+    .visual-badge b{font-size:14px;color:#0b7a6e}
+    /* 数字で見せるカード（削減の試算例など） */
+    .story-card.is-stat{background:linear-gradient(160deg,#0a7d72 0%,#11698f 55%,#1d4f94 100%);align-items:stretch}
+    .story-card.is-stat:before{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12))}
+    .story-card.is-stat h4{color:#fff}
+    .story-card .stat-premise{font-size:11px;color:#d5f5ef;margin:0 0 8px;font-weight:700}
+    .stat-hero{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 11px;margin-bottom:8px;color:#fff}
+    .stat-hero span{display:block;font-size:11px;color:#c9f3ea;font-weight:700}
+    .stat-hero strong{display:block;font-size:30px;line-height:1.15;letter-spacing:.01em;color:#fff}
+    .stat-hero strong small{font-size:15px;margin-left:2px}
+    .stat-rows{list-style:none;margin:0 0 8px;padding:0!important;display:grid;gap:4px}
+    .stat-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px dashed rgba(255,255,255,.25);padding:3px 0;color:#e8fbf7;font-size:11px!important}
+    .stat-rows li b{font-size:16px;color:#fff;white-space:nowrap}
+    .story-card .stat-note{font-size:10px;line-height:1.55;color:#cfe9ee;margin:0}
+    .story-card.is-copy h4{font-size:19px}
     .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
     .modal-actions .primary{flex:1}
     .note{font-size:11px;color:var(--muted);margin-top:12px}
@@ -414,6 +435,31 @@
           {title:'休日の質を高める',lead:'モノではなく、体験や時間を大切にしたい方にぴったりです。',bullets:['豊かな時間を過ごせる','経営者の方にもおすすめ','ご家族との時間にも'],talk:'忙しい方ほど、“休みの質”を上げることを考えてみませんか。'},
           {title:'まずは雰囲気を知ってください',lead:'細かい条件の前に、まずはどんな世界なのかを知っていただければ十分です。',bullets:['写真で雰囲気をご紹介','条件はご相談時にご説明','お気軽にお問い合わせください'],talk:'まずは“こんな旅ができる”という雰囲気だけでも、ぜひ知ってください。'}
         ]
+      },
+      {
+        // 写真を入れるときは image（一覧カード）と stories の image に「images/energy/〜.webp」などを書く。空なら色の帯で表示
+        id:'energy',
+        name:'電気代コストカット',
+        eng:'ENERGY COST OPTIMIZATION',
+        tag:'経費削減・省エネ',
+        category:['business'],
+        accent:'#0b7a6e',
+        tintA:'#d6f3ea', tintB:'#d2e3fa',
+        image:'',
+        badge:['試算例：電気代 月50万円・20%削減で ','年間120万円','の削減'],
+        catch:'毎月発生する電気代を、削減できる経費へ。',
+        desc:'電気代の高騰が続く中、電力コストを見直し、継続的な経費削減を目指す省エネソリューションです。',
+        points:['毎月の電気代を削減','固定費の削減が続き、利益の改善に','省エネで環境にも配慮','年間・中長期で積み上がる経費削減'],
+        target:'飲食店、ホテル・宿泊施設、工場・製造業、商業施設、スーパーマーケット、オフィス、医療・介護施設など、電気代の負担が大きい事業者さま',
+        stories:[
+          {title:'毎月の電気代、当たり前の経費だと思っていませんか？',lead:'電気代は毎月発生し続ける経費だからこそ、一度の見直しが中長期的な利益改善につながります。',bullets:['毎月かならず発生する固定費','一度見直せば、その効果が毎月続く','値上がりが続く今こそ見直しどき'],image:''},
+          {title:'電気代が20％下がったら',stats:{
+            premise:'月間電気代 50万円・削減率20％の場合',
+            items:[['月間削減額','10','万円'],['年間削減額','120','万円'],['5年間削減額','600','万円'],['10年間で','1,200','万円の削減']],
+            note:'※削減率20％、電気代一定と仮定したシミュレーションです。実際の削減効果は設備や使用環境によって異なります。導入費用等は含みません。'
+          }},
+          {title:'売上を増やすだけが、利益を増やす方法ではない。',style:'copy',lead:'毎月発生する経費を見直すことで、企業の収益改善を目指します。',talk:'電気代の削減可能性について、まずはお気軽にご相談ください。',image:''}
+        ]
       }
     ];
 
@@ -428,14 +474,21 @@
 
     function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 
+    // 写真の場所は「images/〜」の形だけ受け付ける（よそのサイトの画像や不正な文字を入れさせない）
+    function photoStyle(path, overlay){
+      if(!path || !/^images\/[\w\-./]+\.(webp|jpe?g|png)$/i.test(path)) return '';
+      return `background-image:${overlay ? overlay + ',' : ''}url('${path}'),linear-gradient(135deg,var(--tint-a,#eee),var(--tint-b,#ddd));`;
+    }
+
     function renderServices(){
       grid.innerHTML = services.map((s,i)=>`
         <article class="service" data-category="${s.category.join(' ')}" style="--accent:${s.accent};--tint-a:${s.tintA};--tint-b:${s.tintB}">
-          <div class="visual">
+          <div class="visual${photoStyle(s.image) ? ' has-photo' : ''}${s.badge ? ' has-badge' : ''}" style="${photoStyle(s.image, 'linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55))')}">
             <div class="visual-inner">
-              <span class="index">0${i+1}</span>
+              <span class="index">${String(i+1).padStart(2,'0')}</span>
               <h3>${esc(s.eng)}</h3>
               <p>${esc(s.tag)}</p>
+              ${s.badge ? `<span class="visual-badge">${s.badge.map((x,k)=>k===1?`<b>${esc(x)}</b>`:esc(x)).join('')}</span>` : ''}
             </div>
           </div>
           <div class="body">
@@ -453,14 +506,32 @@
     }
 
     function storyCardHtml(story, idx, service){
-      return `
-        <article class="story-card" style="--story-a:${service.tintA};--story-b:${service.tintB}">
+      const no = `<span class="story-no">POINT ${String(idx+1).padStart(2,'0')}</span>`;
+      // 数字で見せるカード（例：削減の試算）。最後の項目をいちばん大きく見せる
+      if(story.stats){
+        const items = story.stats.items;
+        const hero = items[items.length-1];
+        return `
+        <article class="story-card is-stat">
           <div class="story-content">
-            <span class="story-no">POINT 0${idx+1}</span>
+            ${no}
+            <h4>${esc(story.title)}</h4>
+            <p class="stat-premise" style="background:none;padding:0">${esc(story.stats.premise)}</p>
+            <div class="stat-hero"><span>${esc(hero[0])}</span><strong>${esc(hero[1])}<small>${esc(hero[2]||'')}</small></strong></div>
+            <ul class="stat-rows">${items.slice(0,-1).map(x=>`<li><span>${esc(x[0])}</span><b>${esc(x[1])}${esc(x[2]||'')}</b></li>`).join('')}</ul>
+            <p class="stat-note" style="background:none;padding:0">${esc(story.stats.note)}</p>
+          </div>
+        </article>`;
+      }
+      const photo = photoStyle(story.image, 'linear-gradient(180deg,rgba(255,255,255,.1),rgba(14,23,27,.35))');
+      return `
+        <article class="story-card${photo ? ' has-photo' : ''}${story.style==='copy' ? ' is-copy' : ''}" style="--story-a:${service.tintA};--story-b:${service.tintB};--tint-a:${service.tintA};--tint-b:${service.tintB};${photo}">
+          <div class="story-content">
+            ${no}
             <h4>${esc(story.title)}</h4>
             <p>${esc(story.lead)}</p>
-            <ul>${story.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
-            <div class="sales-line"><strong>ここがおすすめ</strong>${esc(story.talk)}</div>
+            ${story.bullets && story.bullets.length ? `<ul>${story.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+            ${story.talk ? `<div class="sales-line"><strong>ここがおすすめ</strong>${esc(story.talk)}</div>` : ''}
           </div>
         </article>
       `;
