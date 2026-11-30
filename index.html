@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hptgpylrLnTpZ/Bfal9e71KAZsw8IY5wLu8rYos13hQ='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NgytBXVxJMlbyRiNwTDMBu1ke3j4svMv4XFZMse3l8w='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -134,7 +134,7 @@
     /* 試算例の帯があるカードは、中身に合わせて色の帯を伸ばす */
     .visual.has-badge{height:auto;min-height:138px}
     .visual-badge{display:inline-block;margin-top:8px;background:rgba(255,255,255,.86);color:#0c4f63;border-radius:10px;padding:5px 9px;font-size:10px;font-weight:800;line-height:1.5}
-    .visual-badge b{font-size:14px;color:#0b7a6e}
+    .visual-badge b{font-size:14px;color:#0b7a6e;white-space:nowrap}
     /* 数字で見せるカード（削減の試算例など） */
     .story-card.is-stat{background:linear-gradient(160deg,#0a7d72 0%,#11698f 55%,#1d4f94 100%);align-items:stretch}
     .story-card.is-stat:before{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12))}
@@ -158,6 +158,142 @@
     .message{width:100%;border:1px solid var(--line);padding:12px;border-radius:8px;min-height:110px;font-size:13px;resize:vertical}
     .status{font-size:12px;color:#4b6d57;min-height:20px;margin:10px 0 0}
     .no-scroll{overflow:hidden}
+
+    /* ===== サービスの紹介資料（スクロール型） ===== */
+    .deck{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--paper);color:var(--ink);overflow:hidden}
+    .deck::backdrop{background:rgba(23,49,58,.6)}
+    .deck[open]{animation:deckIn .35s ease}
+    @keyframes deckIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    .deck-bar{position:absolute;top:0;left:0;right:0;z-index:5;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(248,245,239,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .deck-brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;min-width:0}
+    .deck-brand .monogram{width:34px;height:34px;font-size:14px;flex-shrink:0}
+    .deck-brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .deck-count{font-family:Georgia,serif;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+    .deck-close{border:0;background:#17313a;color:#fff;border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1;flex-shrink:0}
+    .deck-progress{position:absolute;top:60px;left:0;right:0;height:3px;z-index:5;background:rgba(0,0,0,.05)}
+    .deck-progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
+    .deck-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+    .deck-btn{height:40px;min-width:40px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;color:#17313a}
+    .deck-btn:disabled{opacity:.35;cursor:default}
+    .deck-btn-label{font-size:12px}
+    .deck-toc{position:absolute;top:70px;right:18px;z-index:6;width:min(340px,calc(100% - 36px));max-height:calc(100dvh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(17,34,39,.18);padding:10px}
+    .deck-toc button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.5}
+    .deck-toc button:hover,.deck-toc button[aria-current="true"]{background:#f4f1ea}
+    .deck-toc button span{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.08em;flex-shrink:0}
+    .deck-scroll{height:100%;overflow-y:auto;scroll-behavior:smooth;overscroll-behavior:contain;outline:none}
+    .slide{position:relative;min-height:100dvh;display:flex;align-items:center;padding:110px 40px 80px;overflow:hidden}
+    /* 見出しと大きな数字は明朝体で、資料らしい落ち着きを出す */
+    .slide h2,.slide h3,.st-hero .num,.st-cards b,.sim-out b{font-family:'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP',serif;font-weight:700}
+    .slide-in{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto}
+    .slide .kicker{display:inline-flex;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.8);font-size:11px;font-weight:800;letter-spacing:.16em;color:#5e4a28;margin-bottom:18px}
+    .slide h2,.slide h3{margin:0;text-wrap:balance}
+    .slide p{text-wrap:pretty}
+    .slide-deco{position:absolute;border-radius:50%;background:rgba(255,255,255,.22);pointer-events:none}
+    /* 表紙 */
+    .slide.cover{background:linear-gradient(135deg,var(--tint-a),var(--tint-b))}
+    .cover .eng{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--deck-accent)}
+    .cover h2{font-size:clamp(36px,7vw,76px);line-height:1.2;letter-spacing:.03em;margin:14px 0 18px;color:#15323a}
+    .cover .cover-catch{font-size:clamp(18px,2.6vw,28px);font-weight:800;line-height:1.6;margin:0 0 20px;max-width:780px}
+    .cover .chips .chip{font-size:12px;padding:6px 12px;background:rgba(255,255,255,.75)}
+    .cover-badge{display:inline-block;margin-top:14px;background:#fff;border-radius:16px;padding:12px 16px;font-weight:800;color:#0c4f63;box-shadow:var(--shadow)}
+    .cover-badge b{font-size:24px;color:#0b7a6e;white-space:nowrap}
+    .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;font-size:11px;font-weight:800;letter-spacing:.14em;color:#45606a;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .scroll-hint span{animation:hint 1.6s ease-in-out infinite}
+    @keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+    /* 概要 */
+    .slide.overview{background:#fff}
+    .overview .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+    .overview h3{font-size:clamp(24px,3.4vw,38px);line-height:1.4;margin-bottom:16px}
+    .overview .ov-desc{font-size:16px;color:#3d5157;margin:0 0 22px}
+    .overview .ov-target{border-left:4px solid var(--deck-accent);padding:4px 0 4px 14px;font-size:14px;color:var(--muted)}
+    .overview .ov-target strong{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+    .ov-points{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:pt}
+    .ov-points li{counter-increment:pt;display:flex;gap:14px;align-items:center;background:#fbfaf6;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px}
+    .ov-points li:before{content:counter(pt,decimal-leading-zero);font-size:13px;color:#fff;background:var(--deck-accent);border-radius:10px;padding:6px 8px;flex-shrink:0}
+    /* ポイント */
+    .slide.point{background:linear-gradient(160deg,var(--tint-a),#fff 70%)}
+    .slide.point:nth-of-type(even){background:linear-gradient(200deg,var(--tint-b),#fff 70%)}
+    .point .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+    .point h3{font-size:clamp(26px,4.2vw,48px);line-height:1.35;letter-spacing:.02em;margin-bottom:18px;color:#15323a}
+    .point .pt-lead{font-size:16px;line-height:1.9;color:#3d5157;margin:0}
+    .pt-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+    .pt-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(17,34,39,.05);display:flex;gap:10px;align-items:flex-start}
+    .pt-list li:before{content:'✓';color:var(--deck-accent);font-weight:900}
+    .pt-reco{background:#17313a;color:#fff;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.75}
+    .pt-reco strong{display:block;font-size:11px;letter-spacing:.14em;color:#f1d8a4;margin-bottom:6px}
+    .pt-photo{border-radius:22px;min-height:260px;background-size:cover;background-position:center;box-shadow:var(--shadow);margin-bottom:16px}
+    /* キャッチコピーだけで見せる1枚 */
+    .slide.copy{background:#17313a;color:#fff;text-align:center}
+    .copy h3{font-size:clamp(28px,5vw,58px);line-height:1.45;letter-spacing:.03em;color:#fff;margin-bottom:22px}
+    .copy .pt-lead{color:#d3dcde;font-size:17px;margin:0 auto 26px;max-width:720px}
+    .copy .pt-reco{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);max-width:680px}
+    .copy .kicker{background:rgba(255,255,255,.14);color:#f1d8a4}
+    /* 数字で見せる1枚 */
+    .slide.stat{background:linear-gradient(150deg,#0a7d72 0%,#11698f 55%,#1d4f94 100%);color:#fff}
+    .stat .kicker{background:rgba(255,255,255,.16);color:#fff}
+    .stat h3{font-size:clamp(26px,4vw,44px);color:#fff;margin-bottom:6px}
+    .stat .st-premise{font-size:15px;color:#d5f5ef;font-weight:700;margin:0 0 22px}
+    .st-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:24px}
+    .st-hero .lbl{font-size:clamp(18px,2.4vw,26px);font-weight:800;color:#c9f3ea;width:100%}
+    .st-hero .num{font-size:clamp(68px,13vw,150px);font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .st-hero .unit{font-size:clamp(22px,3vw,36px);font-weight:800}
+    .st-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+    .st-cards div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px}
+    .st-cards span{display:block;font-size:13px;color:#d5f5ef;font-weight:700}
+    .st-cards b{font-size:clamp(26px,3.4vw,38px);font-variant-numeric:tabular-nums}
+    .st-cards small{font-size:15px;font-weight:800;margin-left:2px}
+    .st-note{font-size:12px;line-height:1.7;color:#cfe9ee;margin:0;max-width:760px}
+    /* 自分の電気代で試す */
+    .sim{background:#fff;color:var(--ink);border-radius:20px;padding:20px 22px;margin:0 0 18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+    .sim h4{margin:0 0 4px;font-size:16px}
+    .sim .sim-sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
+    .sim label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+    .sim label output{font-family:Georgia,serif;font-size:22px;color:#0b7a6e;margin-left:6px}
+    .sim input[type=range]{width:100%;accent-color:#11698f;margin:0 0 12px}
+    .sim-rates{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:var(--muted)}
+    .sim-rates button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800}
+    .sim-rates button[aria-pressed="true"]{background:#11698f;border-color:#11698f;color:#fff}
+    .sim-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .sim-out div{background:#f1f8f7;border-radius:12px;padding:10px 12px}
+    .sim-out span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+    .sim-out b{font-size:clamp(20px,2.6vw,28px);color:#0c4f63;font-variant-numeric:tabular-nums}
+    .sim-out small{font-size:12px;font-weight:800;margin-left:2px;color:#0c4f63}
+    .sim-out div:last-child{background:#0b7a6e}
+    .sim-out div:last-child span,.sim-out div:last-child b,.sim-out div:last-child small{color:#fff}
+    /* 最後：相談のご案内 */
+    .slide.cta{background:linear-gradient(135deg,#17313a,#22434d);color:#fff;text-align:center}
+    .cta h3{font-size:clamp(28px,4.6vw,52px);line-height:1.4;margin-bottom:12px}
+    .cta p{color:#d3dcde;margin:0 auto 26px;max-width:640px}
+    .cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .cta-actions .primary{font-size:15px;padding:16px 26px}
+    .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:16px 22px;font-size:14px;font-weight:800;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+    .ghost:hover{background:rgba(255,255,255,.08)}
+    .cta .share-status{min-height:20px;font-size:12px;color:#f1d8a4;margin:14px 0 0}
+    .cta .cta-note{font-size:11px;color:#a9b8bc;margin:28px auto 0}
+    /* スクロールに合わせてふわっと出す（動きを減らす設定の方には動かさない） */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+    .slide.is-in .reveal{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){
+      .reveal{opacity:1;transform:none;transition:none}
+      .deck[open],.scroll-hint span{animation:none}
+      .deck-scroll{scroll-behavior:auto}
+    }
+    @media(max-width:760px){
+      .slide{padding:92px 20px 64px;align-items:flex-start}
+      .overview .cols,.point .cols{grid-template-columns:1fr;gap:22px}
+      .st-cards{grid-template-columns:1fr}
+      .st-cards div{display:flex;justify-content:space-between;align-items:baseline}
+      .deck-btn-label{display:none}
+      .deck-btn{min-width:36px;height:36px;padding:0 10px}
+      .deck-close{width:36px;height:36px}
+      .deck-brand span:last-child{display:none}
+      .sim-out{grid-template-columns:1fr 1fr}
+      .deck-toc{top:64px;right:12px}
+      .deck-bar{height:56px;padding:0 12px}
+      .deck-progress{top:56px}
+      .cover .scroll-hint{bottom:14px}
+      .slide.cover,.slide.copy,.slide.cta,.slide.stat{align-items:center}
+    }
     @media(max-width:1000px){
       /* 中くらいの幅ではカードの文字で枠が埋まるため、飾りのラベルを外してカードを広く使う */
       .hero-badge{display:none}
@@ -267,8 +403,21 @@
     </footer>
   </div>
 
-  <dialog class="dialog" id="detailDialog" aria-labelledby="detailTitle">
-    <div class="modal-inner" id="detailContent"></div>
+  <!-- サービスの紹介資料（画面いっぱい・縦スクロールで1枚ずつ） -->
+  <dialog class="deck" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="deck-bar">
+      <span class="deck-brand"><span class="monogram" aria-hidden="true">SG</span><span id="deckName"></span></span>
+      <div class="deck-nav">
+        <button class="deck-btn deck-toc-btn" id="deckTocBtn" aria-expanded="false" aria-controls="deckToc"><span aria-hidden="true">☰</span><span class="deck-btn-label">目次</span></button>
+        <span class="deck-count" id="deckCount" aria-live="polite"></span>
+        <button class="deck-btn" id="deckPrev" aria-label="前のページへ">↑</button>
+        <button class="deck-btn" id="deckNext" aria-label="次のページへ">↓</button>
+        <button class="deck-close" data-close aria-label="資料を閉じる">×</button>
+      </div>
+    </div>
+    <div class="deck-progress" aria-hidden="true"><span id="deckProgress"></span></div>
+    <nav class="deck-toc" id="deckToc" aria-label="目次" hidden></nav>
+    <div class="deck-scroll" id="detailContent" tabindex="-1"></div>
   </dialog>
 
   <dialog class="dialog" id="contactDialog" aria-labelledby="contactTitle">
@@ -457,7 +606,9 @@
             premise:'月間電気代 50万円・削減率20％の場合',
             items:[['月間削減額','10','万円'],['年間削減額','120','万円'],['5年間削減額','600','万円'],['10年間で','1,200','万円の削減']],
             note:'※削減率20％、電気代一定と仮定したシミュレーションです。実際の削減効果は設備や使用環境によって異なります。導入費用等は含みません。'
-          }},
+          },
+          // 見る方が自分の電気代で試せるつまみ（円単位）
+          simulator:{min:100000,max:3000000,step:50000,value:500000,rates:[10,15,20],rate:20}},
           {title:'売上を増やすだけが、利益を増やす方法ではない。',style:'copy',lead:'毎月発生する経費を見直すことで、企業の収益改善を目指します。',talk:'電気代の削減可能性について、まずはお気軽にご相談ください。',image:''}
         ]
       }
@@ -505,38 +656,6 @@
       `).join('');
     }
 
-    function storyCardHtml(story, idx, service){
-      const no = `<span class="story-no">POINT ${String(idx+1).padStart(2,'0')}</span>`;
-      // 数字で見せるカード（例：削減の試算）。最後の項目をいちばん大きく見せる
-      if(story.stats){
-        const items = story.stats.items;
-        const hero = items[items.length-1];
-        return `
-        <article class="story-card is-stat">
-          <div class="story-content">
-            ${no}
-            <h4>${esc(story.title)}</h4>
-            <p class="stat-premise" style="background:none;padding:0">${esc(story.stats.premise)}</p>
-            <div class="stat-hero"><span>${esc(hero[0])}</span><strong>${esc(hero[1])}<small>${esc(hero[2]||'')}</small></strong></div>
-            <ul class="stat-rows">${items.slice(0,-1).map(x=>`<li><span>${esc(x[0])}</span><b>${esc(x[1])}${esc(x[2]||'')}</b></li>`).join('')}</ul>
-            <p class="stat-note" style="background:none;padding:0">${esc(story.stats.note)}</p>
-          </div>
-        </article>`;
-      }
-      const photo = photoStyle(story.image, 'linear-gradient(180deg,rgba(255,255,255,.1),rgba(14,23,27,.35))');
-      return `
-        <article class="story-card${photo ? ' has-photo' : ''}${story.style==='copy' ? ' is-copy' : ''}" style="--story-a:${service.tintA};--story-b:${service.tintB};--tint-a:${service.tintA};--tint-b:${service.tintB};${photo}">
-          <div class="story-content">
-            ${no}
-            <h4>${esc(story.title)}</h4>
-            <p>${esc(story.lead)}</p>
-            ${story.bullets && story.bullets.length ? `<ul>${story.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-            ${story.talk ? `<div class="sales-line"><strong>ここがおすすめ</strong>${esc(story.talk)}</div>` : ''}
-          </div>
-        </article>
-      `;
-    }
-
     function openDialog(d){
       // 画面の中の窓から別の窓へ移るときは、最初に押した場所を覚えたままにする
       const active = document.activeElement;
@@ -568,43 +687,311 @@
       });
     });
 
-    grid.addEventListener('click',e=>{
-      const btn = e.target.closest('[data-detail]');
-      if(!btn) return;
-      const s = services.find(x=>x.id===btn.dataset.detail);
-      document.getElementById('detailContent').innerHTML = `
-        <button class="close" data-close aria-label="閉じる">×</button>
-        <p class="eyebrow">${esc(s.eng)}</p>
-        <h2 class="modal-title" id="detailTitle">${esc(s.name)}</h2>
-        <p class="lead" style="color:${s.accent}">${esc(s.catch)}</p>
-        <div class="split">
-          <div class="detail-box">
-            <h3>サービス概要</h3>
-            <p>${esc(s.desc)}</p>
-            <h3>こんな方におすすめ</h3>
-            <p>${esc(s.target)}</p>
-            <h3>ポイント</h3>
-            <ul>${s.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    // ===== サービスの紹介資料（スクロール型） =====
+    const deckScroll = document.getElementById('detailContent');
+    const deckToc = document.getElementById('deckToc');
+    const deckTocBtn = document.getElementById('deckTocBtn');
+    const deckPrev = document.getElementById('deckPrev');
+    const deckNext = document.getElementById('deckNext');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let deckService = null, deckSlides = [], deckCurrent = 0, deckObserver = null;
+
+    const pad2 = n => String(n).padStart(2,'0');
+    // 円 → 「〇〇万」の表記（1万円未満は小数1桁）
+    const toMan = yen => { const m = yen/10000; return (m >= 100 ? Math.round(m) : Math.round(m*10)/10).toLocaleString('ja-JP'); };
+
+    function coverSlide(s){
+      const chips = [s.tag, s.category.includes('business') ? '法人向け' : '', s.category.includes('life') ? '個人向け' : ''].filter(Boolean)
+        .map(x=>`<span class="chip">${esc(x)}</span>`).join('');
+      const badge = s.badge ? `<div class="cover-badge reveal" style="--d:.32s">${s.badge.map((x,k)=>k===1?`<b>${esc(x)}</b>`:esc(x)).join('')}</div>` : '';
+      return `<section class="slide cover" data-label="表紙">
+        <span class="slide-deco" style="width:460px;height:460px;right:-140px;top:-120px"></span>
+        <span class="slide-deco" style="width:220px;height:220px;left:-70px;bottom:-60px"></span>
+        <div class="slide-in">
+          <p class="eng reveal">${esc(s.eng)}</p>
+          <h2 class="reveal" style="--d:.08s" id="detailTitle">${esc(s.name)}</h2>
+          <p class="cover-catch reveal" style="--d:.16s">${esc(s.catch)}</p>
+          <div class="chips reveal" style="--d:.24s">${chips}</div>
+          ${badge}
+        </div>
+        <div class="scroll-hint" aria-hidden="true">SCROLL<span>↓</span></div>
+      </section>`;
+    }
+
+    function overviewSlide(s){
+      return `<section class="slide overview" data-label="サービス概要">
+        <div class="slide-in cols">
+          <div>
+            <span class="kicker reveal">OVERVIEW｜サービス概要</span>
+            <h3 class="reveal" style="--d:.08s">${esc(s.name)}とは</h3>
+            <p class="ov-desc reveal" style="--d:.16s">${esc(s.desc)}</p>
+            <p class="ov-target reveal" style="--d:.24s"><strong>こんな方におすすめ</strong>${esc(s.target)}</p>
+          </div>
+          <ul class="ov-points">${s.points.map((x,i)=>`<li class="reveal" style="--d:${.12+i*.08}s">${esc(x)}</li>`).join('')}</ul>
+        </div>
+      </section>`;
+    }
+
+    function statSlide(story, idx){
+      const items = story.stats.items, hero = items[items.length-1];
+      const num = v => `<b data-count="${esc(String(v).replace(/,/g,''))}">${esc(v)}</b>`;
+      const sim = story.simulator ? simHtml(story.simulator) : '';
+      return `<section class="slide stat" data-label="${esc(story.title)}">
+        <div class="slide-in">
+          <span class="kicker reveal">POINT ${pad2(idx+1)}｜試算例</span>
+          <h3 class="reveal" style="--d:.06s">${esc(story.title)}</h3>
+          <p class="st-premise reveal" style="--d:.12s">${esc(story.stats.premise)}</p>
+          <div class="st-hero reveal" style="--d:.18s"><span class="lbl">${esc(hero[0])}</span><span class="num" data-count="${esc(String(hero[1]).replace(/,/g,''))}">${esc(hero[1])}</span><span class="unit">${esc(hero[2]||'')}</span></div>
+          <div class="st-cards">${items.slice(0,-1).map((x,i)=>`<div class="reveal" style="--d:${.26+i*.08}s"><span>${esc(x[0])}</span><span>${num(x[1])}<small>${esc(x[2]||'')}</small></span></div>`).join('')}</div>
+          ${sim}
+          <p class="st-note reveal" style="--d:.4s">${esc(story.stats.note)}</p>
+        </div>
+      </section>`;
+    }
+
+    function simHtml(c){
+      return `<div class="sim reveal" style="--d:.34s" data-sim>
+        <h4>御社の電気代で試してみる</h4>
+        <p class="sim-sub">つまみを動かすと、削減の目安が変わります。選んだ削減率で、電気代が一定と仮定した目安です。実際の効果は設備や使用環境によって異なり、導入費用等は含みません。</p>
+        <label for="simBill">毎月の電気代<output id="simBillOut"></output></label>
+        <input type="range" id="simBill" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}">
+        <div class="sim-rates" role="group" aria-label="削減率">削減率 ${c.rates.map(r=>`<button type="button" data-rate="${r}" aria-pressed="${r===c.rate}">${r}%</button>`).join('')}</div>
+        <div class="sim-out" aria-live="polite">
+          <div><span>毎月</span><b id="simM"></b><small>万円</small></div>
+          <div><span>1年で</span><b id="simY"></b><small>万円</small></div>
+          <div><span>5年で</span><b id="simY5"></b><small>万円</small></div>
+          <div><span>10年で</span><b id="simY10"></b><small>万円</small></div>
+        </div>
+      </div>`;
+    }
+
+    function pointSlide(story, idx, s){
+      if(story.style === 'copy'){
+        return `<section class="slide copy" data-label="${esc(story.title)}">
+          <div class="slide-in">
+            <span class="kicker reveal">POINT ${pad2(idx+1)}</span>
+            <h3 class="reveal" style="--d:.08s">${esc(story.title)}</h3>
+            <p class="pt-lead reveal" style="--d:.18s">${esc(story.lead)}</p>
+            ${story.talk ? `<div class="pt-reco reveal" style="--d:.28s"><strong>ここがおすすめ</strong>${esc(story.talk)}</div>` : ''}
+          </div>
+        </section>`;
+      }
+      const photo = photoStyle(story.image);
+      return `<section class="slide point" data-label="${esc(story.title)}">
+        <div class="slide-in cols">
+          <div>
+            <span class="kicker reveal">POINT ${pad2(idx+1)}</span>
+            <h3 class="reveal" style="--d:.08s">${esc(story.title)}</h3>
+            <p class="pt-lead reveal" style="--d:.16s">${esc(story.lead)}</p>
           </div>
           <div>
-            <h3 style="margin:0 0 10px;font-size:14px">3つのポイント</h3>
-            <div class="story-grid">
-              ${s.stories.map((story,idx)=>storyCardHtml(story,idx,s)).join('')}
-            </div>
+            ${photo ? `<div class="pt-photo reveal" style="--d:.12s;${photo}" role="img" aria-label="${esc(story.title)}の写真"></div>` : ''}
+            ${story.bullets && story.bullets.length ? `<ul class="pt-list">${story.bullets.map((b,i)=>`<li class="reveal" style="--d:${.2+i*.08}s">${esc(b)}</li>`).join('')}</ul>` : ''}
+            ${story.talk ? `<div class="pt-reco reveal" style="--d:.46s"><strong>ここがおすすめ</strong>${esc(story.talk)}</div>` : ''}
           </div>
         </div>
-        <div class="modal-actions">
-          <button class="primary" id="serviceContact">このサービスについて相談する</button>
+      </section>`;
+    }
+
+    function ctaSlide(s){
+      const next = services[(services.indexOf(s)+1) % services.length];
+      return `<section class="slide cta" data-label="ご相談のご案内">
+        <div class="slide-in">
+          <span class="kicker reveal" style="background:rgba(255,255,255,.14);color:#f1d8a4">CONTACT｜ご相談</span>
+          <h3 class="reveal" style="--d:.08s">まずは、お気軽にご相談ください。</h3>
+          <p class="reveal" style="--d:.16s">「${esc(s.name)}」について、気になることからお聞かせください。ご友人やお取引先へのご紹介も歓迎しています。</p>
+          <div class="cta-actions reveal" style="--d:.24s">
+            <button class="primary" id="serviceContact">このサービスについて相談する</button>
+            <button class="ghost" id="deckShare">この資料のリンクを送る</button>
+            <button class="ghost" id="deckNextService" data-next="${esc(next.id)}">次のサービス「${esc(next.name)}」へ →</button>
+          </div>
+          <p class="share-status" id="shareStatus" role="status"></p>
+          <p class="cta-note">※ 掲載内容はサービスの概要です。条件・価格・効果は、ご相談のうえ個別にご確認ください。</p>
         </div>
-        <p class="note">※ 掲載内容はサービスの概要です。条件・価格・効果は、ご相談のうえ個別にご確認ください。</p>
-      `;
-      document.getElementById('serviceContact').onclick = ()=>{
-        detail.close();
-        selected.add(s.id);
-        showContact();
+      </section>`;
+    }
+
+    function openDeck(id, push){
+      const s = services.find(x=>x.id===id);
+      if(!s) return;
+      deckService = s;
+      detail.style.setProperty('--tint-a', s.tintA);
+      detail.style.setProperty('--tint-b', s.tintB);
+      detail.style.setProperty('--deck-accent', s.accent);
+      document.getElementById('deckName').textContent = s.name;
+      deckScroll.innerHTML = coverSlide(s) + overviewSlide(s)
+        + s.stories.map((st,i)=> st.stats ? statSlide(st,i) : pointSlide(st,i,s)).join('')
+        + ctaSlide(s);
+      deckSlides = [...deckScroll.querySelectorAll('.slide')];
+      deckToc.innerHTML = deckSlides.map((sl,i)=>`<button type="button" data-goto="${i}"><span>${pad2(i+1)}</span>${esc(sl.dataset.label)}</button>`).join('');
+      closeToc();
+      wireDeck(s);
+      if(!detail.open) openDialog(detail);
+      deckScroll.style.scrollBehavior = 'auto';
+      deckScroll.scrollTop = 0;
+      deckScroll.style.scrollBehavior = '';
+      setCurrent(0);
+      deckScroll.focus({preventScroll:true});
+      // サービスごとの専用リンク（LINEなどで送ると、この資料が直接開く）
+      history.replaceState(null, '', '#service-' + s.id);
+    }
+
+    function wireDeck(s){
+      if(deckObserver) deckObserver.disconnect();
+      deckObserver = new IntersectionObserver(entries=>{
+        entries.forEach(en=>{
+          if(!en.isIntersecting) return;
+          reveal(en.target);
+        });
+      }, {root: deckScroll, rootMargin: '-30% 0px -30% 0px', threshold: 0});
+      deckSlides.forEach(sl=>deckObserver.observe(sl));
+      // 表紙はすぐ見せる
+      deckSlides[0].classList.add('is-in');
+
+      document.getElementById('serviceContact').onclick = ()=>{ detail.close(); selected.add(s.id); showContact(); };
+      document.getElementById('deckNextService').onclick = e => openDeck(e.currentTarget.dataset.next);
+      document.getElementById('deckShare').onclick = ()=>shareDeck(s);
+      const sim = deckScroll.querySelector('[data-sim]');
+      if(sim) wireSim(sim);
+    }
+
+    // 見せたページは確実に表示する（数字の数え上げは最初の1回だけ）
+    function reveal(sl){
+      if(sl && !sl.classList.contains('is-in')){
+        sl.classList.add('is-in');
+        sl.querySelectorAll('[data-count]').forEach(countUp);
+      }
+    }
+
+    function setCurrent(i){
+      if(i < 0) return;
+      deckCurrent = i;
+      reveal(deckSlides[i]);
+      document.getElementById('deckCount').textContent = `${pad2(i+1)} — ${pad2(deckSlides.length)}`;
+      deckPrev.disabled = i === 0;
+      deckNext.disabled = i === deckSlides.length - 1;
+      deckToc.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current', String(k===i)));
+    }
+
+    // 今のスクロール位置から、見えているページ番号を出す（画面の上から4割の位置にあるページ）
+    let deckPending = null, deckPendingTimer = 0;
+    function indexAt(){
+      const y = deckScroll.scrollTop + deckScroll.clientHeight * 0.4;
+      let k = 0;
+      deckSlides.forEach((sl,i)=>{ if(sl.offsetTop <= y) k = i; });
+      return k;
+    }
+    function baseIndex(){ return deckPending !== null ? deckPending : indexAt(); }
+
+    function goTo(i){
+      const k = Math.max(0, Math.min(deckSlides.length-1, i));
+      const sl = deckSlides[k];
+      if(!sl) return;
+      setCurrent(k);
+      deckPending = k;
+      clearTimeout(deckPendingTimer);
+      deckPendingTimer = setTimeout(()=>{ deckPending = null; }, 950);
+      const smooth = !reduceMotion && document.visibilityState === 'visible';
+      deckScroll.scrollTo({top: sl.offsetTop, behavior: smooth ? 'smooth' : 'instant'});
+      // なめらかなスクロールが効かない環境では、少し待って目的の位置へ直接移る
+      if(smooth) setTimeout(()=>{ if(Math.abs(deckScroll.scrollTop - sl.offsetTop) > 4 && deckCurrent === k){ deckScroll.style.scrollBehavior='auto'; deckScroll.scrollTop = sl.offsetTop; deckScroll.style.scrollBehavior=''; } }, 900);
+    }
+
+    // 数字を0から数え上げる（動きを減らす設定の方は最終値のまま）
+    function countUp(el){
+      const target = Number(el.dataset.count);
+      if(reduceMotion || !isFinite(target)) return;
+      const t0 = performance.now(), dur = 1200;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('ja-JP');
+        if(k < 1) requestAnimationFrame(step);
       };
-      openDialog(detail);
+      requestAnimationFrame(step);
+    }
+
+    function wireSim(box){
+      const bill = box.querySelector('#simBill');
+      let rate = Number(box.querySelector('[aria-pressed="true"]').dataset.rate);
+      const draw = ()=>{
+        const b = Number(bill.value), m = b * rate / 100;
+        box.querySelector('#simBillOut').textContent = toMan(b) + '万円';
+        box.querySelector('#simM').textContent = toMan(m);
+        box.querySelector('#simY').textContent = toMan(m*12);
+        box.querySelector('#simY5').textContent = toMan(m*60);
+        box.querySelector('#simY10').textContent = toMan(m*120);
+      };
+      bill.addEventListener('input', draw);
+      box.querySelectorAll('[data-rate]').forEach(btn=>btn.addEventListener('click',()=>{
+        rate = Number(btn.dataset.rate);
+        box.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed', String(x===btn)));
+        draw();
+      }));
+      draw();
+    }
+
+    async function shareDeck(s){
+      const url = location.origin + location.pathname + '#service-' + s.id;
+      const st = document.getElementById('shareStatus');
+      try{
+        if(navigator.share){ await navigator.share({title: s.name + '｜SALES GACOLANDO', url}); st.textContent = ''; return; }
+      }catch(err){ if(err && err.name === 'AbortError') return; }
+      try{
+        await navigator.clipboard.writeText(url);
+        st.textContent = 'リンクをコピーしました。LINEなどに貼り付けて送れます。';
+      }catch(err){
+        st.textContent = 'この資料のリンク：' + url;
+      }
+    }
+
+    function closeToc(){ deckToc.hidden = true; deckTocBtn.setAttribute('aria-expanded','false'); }
+    deckTocBtn.addEventListener('click',()=>{
+      const open = deckToc.hidden;
+      deckToc.hidden = !open;
+      deckTocBtn.setAttribute('aria-expanded', String(open));
+      if(open){ const cur = deckToc.querySelector('[aria-current="true"]'); (cur||deckToc.querySelector('button'))?.focus(); }
     });
+    deckToc.addEventListener('click',e=>{
+      const b = e.target.closest('[data-goto]');
+      if(!b) return;
+      closeToc();
+      goTo(Number(b.dataset.goto));
+      deckScroll.focus({preventScroll:true});
+    });
+    deckPrev.addEventListener('click',()=>goTo(baseIndex()-1));
+    deckNext.addEventListener('click',()=>goTo(baseIndex()+1));
+    deckScroll.addEventListener('scroll',()=>{
+      const max = deckScroll.scrollHeight - deckScroll.clientHeight;
+      document.getElementById('deckProgress').style.width = (max > 0 ? deckScroll.scrollTop / max * 100 : 0) + '%';
+      if(deckPending === null) setCurrent(indexAt());
+    }, {passive:true});
+    detail.addEventListener('keydown',e=>{
+      if(e.target.matches('input, textarea')) return;
+      if(e.key === 'Escape' && !deckToc.hidden){ e.preventDefault(); closeToc(); deckTocBtn.focus(); return; }
+      const map = {ArrowDown:1, PageDown:1, ArrowUp:-1, PageUp:-1};
+      if(e.key in map && !e.target.closest('.deck-toc')){ e.preventDefault(); goTo(baseIndex() + map[e.key]); }
+      else if(e.key === 'Home'){ e.preventDefault(); goTo(0); }
+      else if(e.key === 'End'){ e.preventDefault(); goTo(deckSlides.length-1); }
+    });
+    detail.addEventListener('close',()=>{
+      // 閉じた直後に別の資料を開いた場合は、新しい資料の状態を消さない
+      if(detail.open) return;
+      closeToc();
+      if(deckObserver){ deckObserver.disconnect(); deckObserver = null; }
+      if(location.hash.startsWith('#service-')) history.replaceState(null, '', location.pathname + location.search);
+    });
+
+    grid.addEventListener('click',e=>{
+      const btn = e.target.closest('[data-detail]');
+      if(btn) openDeck(btn.dataset.detail);
+    });
+
+    // 専用リンク（#service-〇〇）で開かれたとき・リンクが変わったときに資料を開く
+    function openFromHash(){
+      const m = location.hash.match(/^#service-([\w-]+)$/);
+      if(m && services.some(x=>x.id===m[1])) openDeck(m[1]);
+    }
+    window.addEventListener('hashchange', openFromHash);
 
     checks.innerHTML = services.map(s=>`<label><input type="checkbox" value="${s.id}"><span>${esc(s.name)}</span></label>`).join('');
 
@@ -629,6 +1016,9 @@
     }
 
     document.getElementById('contactBtn').onclick = showContact;
+
+    // ページを開いた時点で専用リンクなら、その資料を開く
+    openFromHash();
 
     if(CONTACT_URL){
       const lineBtn = document.getElementById('lineBtn');
