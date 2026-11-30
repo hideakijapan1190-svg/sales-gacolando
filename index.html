@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
+  <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JQXWe1aY7Luirb1pqIvsQX2biXvnD6Kst/SKf/+UvAo='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
+  <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- LINE・SNSで共有したときの見え方 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SALES GACOLANDO">
+  <meta property="og:title" content="SALES GACOLANDO｜ビジネスから暮らしまで">
+  <meta property="og:description" content="経費削減・売上拡大・集客支援から、車や旅行などのライフサービスまで。松山英照がご紹介できるサービスをまとめています。">
+  <meta property="og:url" content="https://hideakijapan1190-svg.github.io/sales-gacolando/">
+  <meta property="og:image" content="https://hideakijapan1190-svg.github.io/sales-gacolando/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root{
+      --ink:#18313a;
+      --muted:#69767a;
+      --gold:#9a7841;
+      --gold-soft:#e8d7b7;
+      --paper:#f8f5ef;
+      --line:#e5e0d6;
+      --white:#ffffff;
+      --radius:24px;
+      --shadow:0 12px 30px rgba(17,34,39,.08);
+    }
+    *{box-sizing:border-box}
+    /* 「隠す」指定をボタンの見た目の指定より優先する（LINE未設定時のボタンを確実に隠す） */
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;font-size:15px;line-height:1.7}
+    a,button,textarea,input{-webkit-tap-highlight-color:transparent}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button,a,input,textarea{font-family:inherit}
+    button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #b48d4d;outline-offset:3px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .monogram{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #bca072;color:#82663c;font:700 18px/1 Georgia,serif;letter-spacing:-1px;background:linear-gradient(180deg,#fff,#f6efe1)}
+    .brandname{font-size:12px;font-weight:800;letter-spacing:.15em}
+    .brandname small{display:block;font-size:9px;color:var(--muted);font-weight:600;letter-spacing:.12em}
+    .navlink{font-size:12px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:3px}
+    .hero{display:grid;grid-template-columns:1.45fr .95fr;gap:38px;align-items:center;padding:62px 0 52px}
+    .eyebrow{margin:0 0 16px;font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold);font-weight:800}
+    h1{margin:0 0 18px;font-size:clamp(31px,4.5vw,52px);line-height:1.35;letter-spacing:.04em}
+    h1 span{color:#87663a}
+    .desc{margin:0 0 24px;max-width:600px;color:var(--muted);font-size:14px}
+    .person{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .person strong{font-size:18px;letter-spacing:.12em}
+    .person span{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+    .heroart{position:relative;aspect-ratio:1.08;border-radius:44px;background:radial-gradient(circle at 42% 40%,#fff 0,#efe6d5 72%,#e6ddcb 100%);border:1px solid #eadfca;display:grid;place-items:center;overflow:hidden}
+    .heroart:before,.heroart:after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(154,120,65,.18)}
+    .heroart:before{width:76%;height:76%}
+    .heroart:after{width:52%;height:52%}
+    .hero-grid{position:absolute;inset:18px 18px 62px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+    .mini-card{background:rgba(255,255,255,.72);backdrop-filter:blur(2px);border:1px solid rgba(154,120,65,.16);border-radius:18px;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px rgba(17,34,39,.06)}
+    .mini-card .no{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
+    .mini-card strong{display:block;font-size:13px;line-height:1.45}
+    .mini-card small{color:var(--muted);font-size:11px;line-height:1.5}
+    .hero-badge{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#17313a;color:#fff;border-radius:999px;padding:8px 14px;font-size:10px;font-weight:800;letter-spacing:.14em}
+    .sectionhead{border-top:1px solid var(--line);padding-top:30px;display:flex;justify-content:space-between;gap:18px;align-items:flex-end}
+    .sectionhead h2{margin:0;font-size:28px;letter-spacing:.03em}
+    .sectionhead p{margin:0;color:var(--muted);font-size:13px;max-width:520px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 22px}
+    .filter{border:1px solid var(--line);border-radius:999px;background:transparent;padding:8px 18px;font-size:12px;font-weight:700}
+    .filter[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(17,34,39,.05);min-width:0;transition:transform .18s ease,box-shadow .18s ease}
+    .service:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(17,34,39,.09)}
+    .service[hidden]{display:none}
+    .visual{position:relative;height:138px;padding:14px;background:linear-gradient(135deg,var(--tint-a),var(--tint-b));display:flex;align-items:flex-end}
+    .visual:before,.visual:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
+    .visual:before{width:130px;height:130px;right:-26px;top:-38px}
+    .visual:after{width:82px;height:82px;left:-12px;bottom:-18px}
+    .visual-inner{position:relative;z-index:1;width:100%}
+    .visual .index{display:inline-flex;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.72);font-size:10px;font-weight:800;letter-spacing:.14em;color:#5e4a28}
+    .visual h3{margin:14px 0 3px;font-size:18px;line-height:1.35;color:#15323a}
+    .visual p{margin:0;font-size:11px;color:#314c55;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .body{padding:16px 15px 14px;display:flex;flex-direction:column;flex:1}
+    .tag{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.05em}
+    .body h4{margin:6px 0 6px;font-size:15px;line-height:1.48;min-height:44px}
+    .catch{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.65;flex:1}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{border:1px solid #e8e1d2;background:#fbf8f1;border-radius:999px;padding:4px 9px;font-size:10px;color:#6e654f}
+    .details{width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:11px 0 0;text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800}
+    .details span:last-child{font-size:18px;line-height:1;color:var(--gold)}
+    .contact{margin:38px 0 22px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#17313a;color:#fff;border-radius:var(--radius)}
+    .contact h2{margin:0 0 7px;font-size:24px;letter-spacing:.03em}
+    .contact p{margin:0;color:#d3dcde;font-size:13px}
+    .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:13px 18px;font-size:13px;font-weight:800;text-align:center}
+    .primary{background:var(--gold-soft);color:#1f3138;border:0}
+    .primary:hover{background:#f2e2c3}
+    .secondary{background:#fff;border:1px solid var(--line)}
+    .foot{padding:0 0 36px;color:var(--muted);font-size:11px}
+    .foot .copyright{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:15px;margin-top:18px;letter-spacing:.05em}
+    .dialog{border:0;padding:0;width:min(860px,calc(100% - 26px));max-height:90dvh;overflow:auto;border-radius:24px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.22)}
+    .dialog::backdrop{background:rgba(23,49,58,.52);backdrop-filter:blur(3px)}
+    .modal-inner{padding:25px}
+    .close{border:0;background:#f0f1ee;border-radius:50%;width:36px;height:36px;font-size:22px;line-height:1;float:right}
+    .modal-title{margin:10px 38px 10px 0;font-size:27px;line-height:1.4}
+    .lead{margin:0 0 12px;font-weight:800}
+    .split{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+    .detail-box{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fbfaf6}
+    .detail-box h3{margin:0 0 8px;font-size:14px}
+    .detail-box p,.detail-box li{font-size:13px;color:var(--muted)}
+    .detail-box ul{margin:0;padding-left:18px}
+    .story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .story-card{position:relative;border-radius:20px;overflow:hidden;min-height:255px;padding:16px;display:flex;align-items:flex-end;background:linear-gradient(160deg,var(--story-a),var(--story-b));border:1px solid rgba(0,0,0,.05);box-shadow:var(--shadow)}
+    .story-card:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(14,23,27,.12) 58%,rgba(14,23,27,.38));}
+    .story-card:after{content:'';position:absolute;right:-18px;top:-18px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.2)}
+    .story-content{position:relative;z-index:1;width:100%}
+    .story-no{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.78);font-size:10px;font-weight:800;letter-spacing:.14em;color:#594728;margin-bottom:10px}
+    .story-card h4{margin:0 0 7px;font-size:18px;line-height:1.45;color:#163038}
+    .story-card p{margin:0 0 10px;font-size:12px;line-height:1.65;color:#23424b;background:rgba(255,255,255,.58);padding:7px 9px;border-radius:12px}
+    .story-card ul{margin:0 0 10px;padding-left:18px;color:#18313a}
+    .story-card li{font-size:12px;line-height:1.6}
+    .sales-line{background:rgba(23,49,58,.84);color:#fff;border-radius:14px;padding:10px 11px;font-size:11px;line-height:1.65}
+    .sales-line strong{display:block;font-size:10px;letter-spacing:.12em;color:#f1d8a4;margin-bottom:4px;text-transform:uppercase}
+    .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .modal-actions .primary{flex:1}
+    .note{font-size:11px;color:var(--muted);margin-top:12px}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+    .checks label{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px;line-height:1.5}
+    .checks input{width:16px;height:16px;accent-color:var(--ink);flex-shrink:0;margin-top:2px}
+    .message{width:100%;border:1px solid var(--line);padding:12px;border-radius:8px;min-height:110px;font-size:13px;resize:vertical}
+    .status{font-size:12px;color:#4b6d57;min-height:20px;margin:10px 0 0}
+    .no-scroll{overflow:hidden}
+    @media(max-width:1000px){
+      /* 中くらいの幅ではカードの文字で枠が埋まるため、飾りのラベルを外してカードを広く使う */
+      .hero-badge{display:none}
+      .hero-grid{inset:16px}
+    }
+    @media(max-width:940px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero{grid-template-columns:1.25fr 1fr}
+      .split{grid-template-columns:1fr}
+      .story-grid{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media(max-width:720px){
+      .hero{display:block;padding:42px 0 34px}
+      .heroart{display:none}
+      .sectionhead{display:block}
+      .sectionhead p{margin-top:5px}
+      .contact{display:block;padding:24px}
+      .contact .primary{margin-top:15px;width:100%}
+      .story-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .wrap{padding:0 17px}
+      .nav{height:62px}
+      .brandname{font-size:10px}
+      .brandname small{font-size:8px}
+      .monogram{width:36px;height:36px;font-size:16px}
+      h1{font-size:32px}
+      .grid{grid-template-columns:1fr;gap:11px}
+      .visual{height:128px}
+      .body{padding:13px 12px 12px}
+      .body h4{min-height:0;font-size:14px}
+      .catch{font-size:11px}
+      .sectionhead h2{font-size:23px}
+      .contact h2{font-size:21px}
+      .modal-inner{padding:19px}
+      .modal-title{font-size:22px}
+      .checks{grid-template-columns:1fr}
+      .foot .copyright{display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a href="#top" class="brand">
+        <span class="monogram" aria-hidden="true">SG</span>
+        <span class="brandname">SALES GACOLANDO<small>BUSINESS &amp; LIFE SOLUTIONS</small></span>
+      </a>
+      <a href="#contact" class="navlink">ご相談・お問い合わせ</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Personal Service Portfolio</p>
+          <h1>ビジネスから暮らしまで。<br><span>人とサービスをつなぎ、新たな価値を創出する。</span></h1>
+          <p class="desc">企業のコスト削減・売上拡大・集客支援から、車や旅行などのライフサービスまで。松山英照が、課題やニーズに合わせてご紹介できるサービスをまとめています。</p>
+          <a class="primary" href="#services">ご紹介できるサービスを見る <span aria-hidden="true">↓</span></a>
+          <div class="person">
+            <strong>松山 英照</strong>
+            <span>HIDEAKI MATSUYAMA</span>
+          </div>
+        </div>
+        <div class="heroart" aria-hidden="true">
+          <div class="hero-grid">
+            <div class="mini-card"><span class="no">SERVICE 01</span><strong>経費削減</strong><small>決済・油・清掃などの固定コスト見直し</small></div>
+            <div class="mini-card"><span class="no">SERVICE 02</span><strong>売上拡大</strong><small>免税・AI検索対策などの集客支援</small></div>
+            <div class="mini-card"><span class="no">SERVICE 03</span><strong>法人提案</strong><small>店舗・施設・経営者向けの導入相談</small></div>
+            <div class="mini-card"><span class="no">SERVICE 04</span><strong>個人向け</strong><small>車・旅行など暮らしに関わるご相談</small></div>
+          </div>
+          <div class="hero-badge">SALES GACOLANDO</div>
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-title">
+        <div class="sectionhead">
+          <div>
+            <h2 id="services-title">ご紹介できるサービス</h2>
+            <p>法人向けのコスト削減・集客支援から、個人向けの車・旅行まで。各サービスの「サービス詳細」から、概要と3つのポイントをご覧いただけます。</p>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="サービスの分類で絞り込む">
+          <button class="filter" aria-pressed="true" data-filter="all">すべて</button>
+          <button class="filter" aria-pressed="false" data-filter="business">法人向け</button>
+          <button class="filter" aria-pressed="false" data-filter="life">個人向け</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <noscript><p class="desc">サービス一覧の表示には JavaScript を使っています。ブラウザの設定で JavaScript を有効にしてご覧ください。</p></noscript>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <p style="color:#e9d8b3;margin:0 0 6px">Contact</p>
+          <h2>まずは、お気軽にご相談ください。</h2>
+          <p>ご自身のご相談はもちろん、ご友人・お取引先へのご紹介用途でもご活用いただけます。</p>
+        </div>
+        <button class="primary" id="contactBtn">気になるサービスを相談する <span aria-hidden="true">↗</span></button>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>※ 本サイトはサービス紹介用の簡易ポートフォリオです。掲載内容は興味付けを目的とした概要であり、最終的な条件・価格・契約内容・効果は個別確認が必要です。</p>
+      <div class="copyright">
+        <span>SALES GACOLANDO</span>
+        <span>© Hideaki Matsuyama</span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="modal-inner" id="detailContent"></div>
+  </dialog>
+
+  <dialog class="dialog" id="contactDialog" aria-labelledby="contactTitle">
+    <div class="modal-inner">
+      <button class="close" data-close aria-label="閉じる">×</button>
+      <p class="eyebrow">Contact / ご相談</p>
+      <h2 class="modal-title" id="contactTitle">ご興味のあるサービス</h2>
+      <p style="margin-top:-2px;color:var(--muted)">複数選択できます。相談内容をまとめて、松山英照へお送りいただけます。</p>
+      <div id="checks" class="checks"></div>
+      <label for="message" style="font-size:13px;font-weight:800">相談メッセージ（編集できます）</label>
+      <textarea id="message" class="message"></textarea>
+      <div class="modal-actions">
+        <button id="copyBtn" class="primary">相談内容をコピーする</button>
+        <a id="lineBtn" class="secondary" hidden target="_blank" rel="noopener">LINEで相談する ↗</a>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="note" id="contactNote">コピーした文章を、普段お使いのLINEやメッセージで松山英照へお送りください。このサイトから自動送信されることはありません。</p>
+    </div>
+  </dialog>
+
+  <script>
+    const CONTACT_URL = '';
+    const services = [
+      {
+        id:'tax',
+        name:'日本免税システム',
+        eng:'TAX FREE',
+        tag:'インバウンド・売上拡大',
+        category:['business'],
+        accent:'#8d6c3d',
+        tintA:'#f5efe2', tintB:'#ead8b8',
+        catch:'訪日外国人の購買機会を広げ、売上アップにつなげる。',
+        desc:'免税販売の導入や運用を支援するサービスです。インバウンド需要を取り込みたい店舗に向いています。',
+        points:['免税対応を始めたい店舗向け','訪日外国人の購買機会を逃しにくくする','導入・運用の流れを簡潔に案内可能'],
+        target:'小売店、観光地の店舗、土産店、商業施設など',
+        stories:[
+          {title:'インバウンド売上を逃さない',lead:'訪日外国人が増える中、免税対応の有無が購入率に影響することがあります。',bullets:['免税対応で購買ハードルを下げる','店舗の販売機会を広げる','導入相談から運用イメージまで案内可能'],talk:'「インバウンド需要を取り込みたい店舗さんには、まず免税対応の有無が大きな差になります。」'},
+          {title:'導入イメージを簡潔に把握',lead:'複雑そうに見える免税も、店舗規模や業態に応じて整理すると導入判断しやすくなります。',bullets:['必要な流れをわかりやすく把握','店舗に合う運用方法を相談できる','新たな売上導線として検討しやすい'],talk:'「難しそうに見えても、実際は店舗に合わせて整理するとかなりイメージしやすいです。」'},
+          {title:'紹介しやすい商材',lead:'紹介先が小売・観光関連なら、興味付けしやすいテーマです。',bullets:['売上拡大の切り口で話しやすい','インバウンドという分かりやすい背景','まずは概要だけ伝えれば十分'],talk:'「もし観光客対応や売上拡大に興味ある方がいれば、一度だけでも情報共有できます。」'}
+        ]
+      },
+      {
+        id:'pay',
+        name:'IntaPay キャッシュレス決済',
+        eng:'CASHLESS',
+        tag:'決済・経費削減',
+        category:['business'],
+        accent:'#2d6d6b',
+        tintA:'#e2f0ec', tintB:'#c9e5da',
+        catch:'今の決済環境にプラスして、海外QR決済にも対応。',
+        desc:'既存の決済環境を変えずに、追加導入しやすいキャッシュレス決済サービスです。経費や販売機会の見直しにもつながります。',
+        points:['既存決済を活かしたまま導入しやすい','海外QR決済への対応が可能','経費見直しと売上機会の両面で提案しやすい'],
+        target:'飲食店、小売店、ホテル、観光関連店舗など',
+        stories:[
+          {title:'今の決済に足すだけ',lead:'乗り換えではなく、今使っている環境に追加しやすいのが魅力です。',bullets:['既存端末や運用を大きく崩しにくい','導入判断のハードルを下げやすい','「まず比較」から入りやすい'],talk:'「今の決済を全部変える話ではなく、プラスオンで検討できるのがポイントです。」'},
+          {title:'海外QR需要にも対応',lead:'訪日客が増える中で、海外QRに対応できることが購入機会の拡大につながる場合があります。',bullets:['海外QR決済への対応','インバウンド売上の取りこぼし防止','店舗の利便性向上にもつながる'],talk:'「海外のQRユーザーも取り込めるので、機会損失の見直しにもなります。」'},
+          {title:'コスト見直しの入口になる',lead:'決済手数料や売上機会の視点から、店舗経営者が興味を持ちやすいテーマです。',bullets:['固定費・変動費の見直しに直結','数字で話しやすい','初回の商談導入にも使いやすい'],talk:'「決済の話は数字で伝わりやすいので、最初の興味付けにかなり向いています。」'}
+        ]
+      },
+      {
+        id:'oil',
+        name:'食用濾過システム',
+        eng:'OIL FILTRATION',
+        tag:'飲食店・油代削減',
+        category:['business'],
+        accent:'#a46e25',
+        tintA:'#f8efd9', tintB:'#f0dbaf',
+        catch:'油の使用効率を見直し、飲食店のコスト削減へ。',
+        desc:'食用油を濾過しながら活用することで、油代や廃棄コストの見直しにつなげる提案商材です。',
+        points:['油の交換頻度や購入費の見直し','飲食店が効果をイメージしやすい商材','経費削減テーマで興味を持たれやすい'],
+        target:'揚げ物を扱う飲食店、惣菜店、ホテル、給食施設など',
+        stories:[
+          {title:'毎月の油代を見直す',lead:'揚げ物を扱う店舗ほど、油コストは意外と積み上がっています。',bullets:['油の使用効率アップを検討','廃棄頻度の見直し','毎月の経費削減につなげやすい'],talk:'「油って当たり前の経費ですが、見直すと想像以上に差が出ることがあります。」'},
+          {title:'現場がイメージしやすい',lead:'飲食店の店長やオーナーにとって、日々の経費なので話が早いテーマです。',bullets:['分かりやすいコスト項目','店側が効果を想像しやすい','比較提案にしやすい'],talk:'「油代・交換頻度・廃棄の手間、この3つの切り口だけでもかなり刺さります。」'},
+          {title:'紹介向きの分かりやすさ',lead:'“飲食店のコストカット”という一言で伝わりやすいのも強みです。',bullets:['紹介しやすいテーマ','飲食店オーナーに伝えやすい','興味があればすぐ次につなげやすい'],talk:'「飲食店の知り合いでコストカットに興味ある方がいたら、一度ご案内できます。」'}
+        ]
+      },
+      {
+        id:'grease',
+        name:'グリストラップ清掃',
+        eng:'GREASE TRAP',
+        tag:'清掃費・リスク軽減',
+        category:['business'],
+        accent:'#547553',
+        tintA:'#e7efe1', tintB:'#d5e4ca',
+        catch:'清掃費の見直しと、衛生・設備リスクの軽減へ。',
+        desc:'グリストラップの清掃コストや管理方法を見直したい飲食店・施設向けの提案です。',
+        points:['清掃費のコストカット','悪臭・詰まり・衛生面のリスク軽減','エコフレンドリーな切り口も伝えやすい'],
+        target:'飲食店、ホテル、食品工場、商業施設など',
+        stories:[
+          {title:'清掃費だけで終わらない',lead:'グリストラップは、コストだけでなく衛生・臭い・詰まりなど複数の悩みにつながります。',bullets:['清掃費の見直し','悪臭や詰まりリスクの軽減','店舗管理の負担軽減につながる'],talk:'「単純な清掃費だけでなく、詰まりや臭いのリスク面でも見直す価値があります。」'},
+          {title:'エコの切り口でも話せる',lead:'環境への配慮や店舗イメージ向上の観点からも入りやすい商材です。',bullets:['環境配慮の文脈で伝えやすい','店舗運営の改善提案になる','法人相手にも会話しやすい'],talk:'「コストだけではなく、環境や衛生面の印象改善にもつながる話として紹介できます。」'},
+          {title:'飲食店への紹介導線に強い',lead:'飲食店系の経営者・店長に共通の悩みとして響きやすいです。',bullets:['飲食店にニーズが多い','紹介ベースで広がりやすい','短い説明でも興味を持たれやすい'],talk:'「飲食店さんで清掃費や詰まり対策の見直しに興味ある方がいれば相性が良いです。」'}
+        ]
+      },
+      {
+        id:'clean',
+        name:'環境型除菌洗浄剤',
+        eng:'ECO CLEANING',
+        tag:'洗浄・環境配慮',
+        category:['business','life'],
+        accent:'#4d7964',
+        tintA:'#e3efe7', tintB:'#cae3d6',
+        catch:'洗浄力と環境配慮を両立させたい方へ。',
+        desc:'環境に配慮しながら使える除菌洗浄剤。施設・店舗・家庭など幅広いシーンで関心を持たれやすい商材です。',
+        points:['オーガニック感・環境配慮を訴求しやすい','法人・個人どちらにも展開しやすい','洗浄用途をイメージしやすい'],
+        target:'飲食店、医療・福祉施設、事業所、ご家庭など',
+        stories:[
+          {title:'洗浄×環境配慮',lead:'洗浄力だけでなく、使う人や環境への配慮に関心がある方へ響きやすい商材です。',bullets:['環境に配慮した印象','用途の幅が広い','オーガニック感で興味付けしやすい'],talk:'「ただ汚れを落とすだけじゃなく、環境配慮の観点でも興味を持たれやすいです。」'},
+          {title:'施設にも家庭にも提案しやすい',lead:'業務用の課題にも、日常使いの関心にもつなげやすいのが強みです。',bullets:['事業所・店舗向けにも使える','家庭用のイメージも持たれやすい','幅広い紹介先に対応'],talk:'「法人にも個人にも話せるので、紹介先の幅がかなり広い商材です。」'},
+          {title:'まずは“どんなものか”で十分',lead:'最初から詳しい成分説明ではなく、コンセプト訴求で十分興味付けできます。',bullets:['まずは概要だけでOK','必要なら詳細を後で説明','画像で魅力を伝えやすい'],talk:'「最初は細かい説明より、“人にも環境にも配慮した洗浄剤”で十分伝わります。」'}
+        ]
+      },
+      {
+        id:'aio',
+        name:'AIO・AI検索対策',
+        eng:'AI OPTIMIZATION',
+        tag:'集客・AI検索',
+        category:['business'],
+        accent:'#476f9a',
+        tintA:'#e5edf8', tintB:'#d4e2f6',
+        catch:'AI検索時代に備える、新しい集客対策。',
+        desc:'ChatGPTやGoogleなどのAI検索で、店舗や企業情報が見つかりやすくなることを目指す支援サービスです。',
+        points:['AI検索対策という新しい切り口','導入ハードルの低さを訴求しやすい','集客や認知向上に関心がある事業者向け'],
+        target:'飲食店、美容サロン、クリニック、宿泊施設、一般企業など',
+        stories:[
+          {title:'AI検索に見つけられる時代へ',lead:'これからはGoogle検索だけでなく、AIに見つけられるかどうかも重要になっていきます。',bullets:['ChatGPT・Googleなどを意識','新しい集客対策として訴求','時代性があり興味を持たれやすい'],talk:'「今後は“AIにおすすめされるか”も、集客の大事なポイントになってきます。」'},
+          {title:'導入ハードルが低いのが強み',lead:'難しそうに見えるAI施策でも、始めやすさがあると導入検討につながりやすいです。',bullets:['導入の入口を作りやすい','事業者が検討しやすい','“まず相談”に持ち込みやすい'],talk:'「AIって難しそうに見えますが、始めやすい設計だからこそ提案しやすいです。」'},
+          {title:'口コミ・SNSとの相性も良い',lead:'AI検索だけでなく、口コミや店舗情報整備など周辺施策ともつながりやすいです。',bullets:['幅広い集客改善につながる','話題性がある','商談の入口として使いやすい'],talk:'「AI検索をきっかけに、店舗情報や口コミ運用の改善まで話を広げやすいです。」'}
+        ]
+      },
+      {
+        id:'car',
+        name:'車の購入・買取・リース',
+        eng:'MOBILITY',
+        tag:'車関連全般',
+        category:['business','life'],
+        accent:'#4e6988',
+        tintA:'#e7edf2', tintB:'#d4dde8',
+        catch:'購入・買取・リースまで、車の相談を一つの窓口で。',
+        desc:'個人の乗り換えから法人車両まで、車に関するさまざまな相談に対応できるサービスです。',
+        points:['購入・買取・リースをまとめて案内可能','法人・個人どちらにも提案しやすい','紹介需要が生まれやすい商材'],
+        target:'車の購入・売却を考えている個人、法人経営者、車両管理担当者など',
+        stories:[
+          {title:'車の相談窓口を一本化',lead:'購入・売却・リースなど、別々に探しがちな内容を一つの窓口で相談できます。',bullets:['新車・中古車の相談','買取や乗り換えにも対応','リース相談までカバー'],talk:'「車のことって項目が多いですが、まとめて相談できるのが分かりやすいです。」'},
+          {title:'法人にも個人にもニーズあり',lead:'社用車の見直しにも、個人の乗り換え相談にもつながります。',bullets:['法人車両の相談にも対応','個人の紹介先にも広げやすい','生活に近いテーマで話しやすい'],talk:'「社用車でも個人の車でも使えるので、紹介先の幅が広いです。」'},
+          {title:'紹介営業と相性が良い',lead:'「車探してる人いない？」という一言で自然に紹介につながりやすい商材です。',bullets:['紹介が発生しやすい','生活導線の中で話題にしやすい','気軽な相談につなげやすい'],talk:'「車の買い替えや売却を考えている方がいたら、かなり紹介しやすいジャンルです。」'}
+        ]
+      },
+      {
+        id:'resort',
+        name:'リゾートクラブ会員権',
+        eng:'RESORT CLUB',
+        tag:'旅行・余暇',
+        category:['life'],
+        accent:'#89724d',
+        tintA:'#f1ebe1', tintB:'#e1d4c0',
+        catch:'旅をもっと身近に、豊かな時間へ。',
+        desc:'旅行好きの方や、余暇の質を高めたい方に向けた会員制リゾートサービスのご紹介です。',
+        points:['旅行やライフスタイルの質を高める提案','個人向けの魅力訴求がしやすい','経営者層にも相性が良い'],
+        target:'旅行が好きな方、余暇を充実させたい方、経営者層など',
+        stories:[
+          {title:'旅の選択肢を広げる',lead:'会員制ならではの使い方や、普段とは違う旅の楽しみ方を提案できます。',bullets:['旅行好きに響きやすい','特別感のある提案','ライフスタイル訴求に向いている'],talk:'「旅をもっと楽しみたい方には、こういう会員制の選択肢もかなり面白いです。」'},
+          {title:'余暇の質を高める提案',lead:'モノではなく、体験や時間の質に関心がある方へ相性が良いジャンルです。',bullets:['豊かな時間の価値を伝えやすい','経営者層にも相性が良い','紹介時も雰囲気良く伝えやすい'],talk:'「忙しい方ほど、“休みの質”を上げる提案として興味を持たれやすいです。」'},
+          {title:'まずは興味付けで十分',lead:'最初から条件の説明を詰めるより、世界観を見せる方が相手に伝わりやすい商材です。',bullets:['画像映えしやすい','感性で興味を持たれやすい','次回面談につなぎやすい'],talk:'「これは細かい条件より、まず“こんな世界観です”と見せる方が興味を持たれやすいです。」'}
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const detail = document.getElementById('detailDialog');
+    const contact = document.getElementById('contactDialog');
+    const checks = document.getElementById('checks');
+    const msg = document.getElementById('message');
+    const status = document.getElementById('status');
+    const selected = new Set();
+    let lastFocus = null;
+
+    function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+    function renderServices(){
+      grid.innerHTML = services.map((s,i)=>`
+        <article class="service" data-category="${s.category.join(' ')}" style="--accent:${s.accent};--tint-a:${s.tintA};--tint-b:${s.tintB}">
+          <div class="visual">
+            <div class="visual-inner">
+              <span class="index">0${i+1}</span>
+              <h3>${esc(s.eng)}</h3>
+              <p>${esc(s.tag)}</p>
+            </div>
+          </div>
+          <div class="body">
+            <span class="tag">${esc(s.tag)}</span>
+            <h4>${esc(s.name)}</h4>
+            <p class="catch">${esc(s.catch)}</p>
+            <div class="chips">
+              ${s.category.includes('business') ? '<span class="chip">法人向け</span>' : ''}
+              ${s.category.includes('life') ? '<span class="chip">個人向け</span>' : ''}
+            </div>
+            <button class="details" data-detail="${s.id}" aria-label="${esc(s.name)}の詳細を見る"><span>サービス詳細</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function storyCardHtml(story, idx, service){
+      return `
+        <article class="story-card" style="--story-a:${service.tintA};--story-b:${service.tintB}">
+          <div class="story-content">
+            <span class="story-no">POINT 0${idx+1}</span>
+            <h4>${esc(story.title)}</h4>
+            <p>${esc(story.lead)}</p>
+            <ul>${story.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+            <div class="sales-line"><strong>松山からひとこと</strong>${esc(story.talk)}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function openDialog(d){
+      // 画面の中の窓から別の窓へ移るときは、最初に押した場所を覚えたままにする
+      const active = document.activeElement;
+      if(!active || !active.closest('dialog')) lastFocus = active;
+      d.showModal();
+      document.body.classList.add('no-scroll');
+    }
+
+    [detail, contact].forEach(d=>{
+      d.addEventListener('close',()=>{
+        if(!detail.open && !contact.open){
+          document.body.classList.remove('no-scroll');
+          if(lastFocus && lastFocus.isConnected) lastFocus.focus();
+        }
+      });
+      d.addEventListener('click',e=>{
+        if(e.target === d || e.target.closest('[data-close]')) d.close();
+      });
+    });
+
+    renderServices();
+
+    document.querySelectorAll('.filter').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed', String(x===btn)));
+        document.querySelectorAll('.service').forEach(card=>{
+          card.hidden = btn.dataset.filter !== 'all' && !card.dataset.category.split(' ').includes(btn.dataset.filter);
+        });
+      });
+    });
+
+    grid.addEventListener('click',e=>{
+      const btn = e.target.closest('[data-detail]');
+      if(!btn) return;
+      const s = services.find(x=>x.id===btn.dataset.detail);
+      document.getElementById('detailContent').innerHTML = `
+        <button class="close" data-close aria-label="閉じる">×</button>
+        <p class="eyebrow">${esc(s.eng)}</p>
+        <h2 class="modal-title" id="detailTitle">${esc(s.name)}</h2>
+        <p class="lead" style="color:${s.accent}">${esc(s.catch)}</p>
+        <div class="split">
+          <div class="detail-box">
+            <h3>サービス概要</h3>
+            <p>${esc(s.desc)}</p>
+            <h3>こんな方におすすめ</h3>
+            <p>${esc(s.target)}</p>
+            <h3>ポイント</h3>
+            <ul>${s.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <h3 style="margin:0 0 10px;font-size:14px">3つのポイント</h3>
+            <div class="story-grid">
+              ${s.stories.map((story,idx)=>storyCardHtml(story,idx,s)).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="primary" id="serviceContact">このサービスについて相談する</button>
+        </div>
+        <p class="note">※ 掲載内容はサービスの概要です。条件・価格・効果は、ご相談のうえ個別にご案内します。</p>
+      `;
+      document.getElementById('serviceContact').onclick = ()=>{
+        detail.close();
+        selected.add(s.id);
+        showContact();
+      };
+      openDialog(detail);
+    });
+
+    checks.innerHTML = services.map(s=>`<label><input type="checkbox" value="${s.id}"><span>${esc(s.name)}</span></label>`).join('');
+
+    function updateMessage(){
+      const names = services.filter(s=>selected.has(s.id)).map(s=>'・'+s.name);
+      msg.value = '松山さん、サービスについて相談させてください。\n' +
+        (names.length ? '\n【気になるサービス】\n' + names.join('\n') + '\n' : '\n') +
+        '\n詳細を教えていただけますか？';
+      status.textContent = '';
+    }
+
+    checks.addEventListener('change',e=>{
+      if(e.target.checked) selected.add(e.target.value);
+      else selected.delete(e.target.value);
+      updateMessage();
+    });
+
+    function showContact(){
+      checks.querySelectorAll('input').forEach(c=>c.checked = selected.has(c.value));
+      updateMessage();
+      openDialog(contact);
+    }
+
+    document.getElementById('contactBtn').onclick = showContact;
+
+    if(CONTACT_URL){
+      const lineBtn = document.getElementById('lineBtn');
+      lineBtn.hidden = false;
+      lineBtn.href = CONTACT_URL;
+      document.getElementById('contactNote').textContent = '相談内容をコピーして、LINEのトークに貼り付けてお送りください。自動送信はされません。';
+    }
+
+    document.getElementById('copyBtn').onclick = async ()=>{
+      // 1) ブラウザ標準のコピー → 2) 断られたら旧来のコピー → 3) それも無理なら文章を選択して案内
+      let copied = false;
+      if(navigator.clipboard && window.isSecureContext){
+        try{ await navigator.clipboard.writeText(msg.value); copied = true; }catch(err){ copied = false; }
+      }
+      if(!copied){
+        msg.focus();
+        msg.select();
+        try{ copied = document.execCommand('copy'); }catch(err){ copied = false; }
+      }
+      status.textContent = copied
+        ? '相談内容をコピーしました。メッセージに貼り付けてお送りください。'
+        : '文章を選択しました。端末のコピー操作（長押し →「コピー」など）でコピーしてください。';
+    };
+  </script>
+</body>
+</html>
