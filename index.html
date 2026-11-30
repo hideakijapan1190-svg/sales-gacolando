@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/iHrT6dBxuz5DMtzvdAbDA0EtzT0wcwwCF7bVxc58cg='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L7lCfyQSW+r7uZwI/OpOnpxtVe8ypwO7g0dPe29PzVQ='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SALES GACOLANDO">
   <meta property="og:title" content="SALES GACOLANDO｜ビジネスから暮らしまで">
-  <meta property="og:description" content="経費削減・売上拡大・集客支援から、車や旅行などのライフサービスまで。松山英照がご紹介できるサービスをまとめています。">
+  <meta property="og:description" content="経費削減・売上拡大・集客支援から、車・旅行・転職・引越しなどのライフサービスまで。松山英照がご紹介できるサービスをまとめています。">
   <meta property="og:url" content="https://hideakijapan1190-svg.github.io/sales-gacolando/">
   <meta property="og:image" content="https://hideakijapan1190-svg.github.io/sales-gacolando/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -196,7 +196,7 @@
     .cover .cover-catch{font-size:clamp(18px,2.6vw,28px);font-weight:800;line-height:1.6;margin:0 0 20px;max-width:780px}
     .cover .chips .chip{font-size:12px;padding:6px 12px;background:rgba(255,255,255,.75)}
     .cover-badge{display:inline-block;margin-top:14px;background:#fff;border-radius:16px;padding:12px 16px;font-weight:800;color:#0c4f63;box-shadow:var(--shadow)}
-    .cover-badge b{font-size:24px;color:#0b7a6e;white-space:nowrap}
+    .cover-badge b{font-size:24px;color:var(--deck-accent);white-space:nowrap}
     .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;font-size:11px;font-weight:800;letter-spacing:.14em;color:#45606a;display:flex;flex-direction:column;align-items:center;gap:4px}
     .scroll-hint span{animation:hint 1.6s ease-in-out infinite}
     @keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -229,7 +229,7 @@
     .copy .pt-reco{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);max-width:680px}
     .copy .kicker{background:rgba(255,255,255,.14);color:#f1d8a4}
     /* 数字で見せる1枚 */
-    .slide.stat{background:linear-gradient(150deg,#0a7d72 0%,#11698f 55%,#1d4f94 100%);color:#fff}
+    .slide.stat{background:linear-gradient(150deg,var(--deck-accent) 0%,#1d4a6e 100%);color:#fff}
     .stat .kicker{background:rgba(255,255,255,.16);color:#fff}
     .stat h3{font-size:clamp(26px,4vw,44px);color:#fff;margin-bottom:6px}
     .stat .st-premise{font-size:15px;color:#d5f5ef;font-weight:700;margin:0 0 22px}
@@ -248,7 +248,8 @@
     .sim h4{margin:0 0 4px;font-size:16px}
     .sim .sim-sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
     .sim label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
-    .sim label output{font-family:Georgia,serif;font-size:22px;color:#0b7a6e;margin-left:6px}
+    .sim label output{font-family:Georgia,serif;font-size:22px;color:var(--deck-accent);margin-left:6px}
+    .sim label input{display:block;margin-top:6px}
     .sim input[type=range]{width:100%;accent-color:#11698f;margin:0 0 12px}
     .sim-rates{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:var(--muted)}
     .sim-rates button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800}
@@ -258,8 +259,37 @@
     .sim-out span{display:block;font-size:11px;color:var(--muted);font-weight:700}
     .sim-out b{font-size:clamp(20px,2.6vw,28px);color:#0c4f63;font-variant-numeric:tabular-nums}
     .sim-out small{font-size:12px;font-weight:800;margin-left:2px;color:#0c4f63}
-    .sim-out div:last-child{background:#0b7a6e}
+    .sim-out div:last-child{background:var(--deck-accent)}
     .sim-out div:last-child span,.sim-out div:last-child b,.sim-out div:last-child small{color:#fff}
+    /* 比較表・グラフ・試算のページ */
+    .slide.table,.slide.chart{background:#fff}
+    .slide.simslide{background:linear-gradient(160deg,var(--tint-a),#fff 75%)}
+    .table h3,.chart h3,.simslide h3{font-size:clamp(26px,4vw,44px);line-height:1.35;color:#15323a;margin-bottom:14px}
+    .table .pt-lead,.chart .pt-lead,.simslide .pt-lead{font-size:16px;line-height:1.85;color:#3d5157;margin:0 0 22px;max-width:820px}
+    .dt-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(17,34,39,.06);margin-bottom:14px;background:#fff}
+    .dt{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+    .dt th,.dt td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+    .dt tbody tr:last-child th,.dt tbody tr:last-child td{border-bottom:0}
+    .dt thead th{background:#f4f1ea;font-size:13px;font-weight:800;color:#3d5157}
+    .dt tbody th{font-weight:800;color:#15323a;white-space:nowrap;background:#fbfaf6}
+    .dt td{font-weight:600;color:#3d5157}
+    .dt .hi{background:color-mix(in srgb,var(--deck-accent) 9%,#fff);color:#15323a;font-weight:800}
+    .dt thead .hi{background:var(--deck-accent);color:#fff}
+    .dt .hi-row{background:color-mix(in srgb,var(--deck-accent) 10%,#fff);color:#15323a;font-weight:800}
+    .dt-note{font-size:12px;line-height:1.7;color:var(--muted);margin:0;max-width:820px}
+    .charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+    .bars{margin:0;background:#fbfaf6;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .bars figcaption{font-size:14px;font-weight:800;color:#15323a;margin-bottom:14px;line-height:1.5}
+    .bar{display:grid;grid-template-columns:82px 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+    .bar:last-child{margin-bottom:0}
+    .bar .bl{font-size:12px;font-weight:700;color:var(--muted)}
+    .bar .bt{height:26px;background:#eee9df;border-radius:8px;overflow:hidden}
+    .bar i{display:block;height:100%;width:0;border-radius:8px;background:color-mix(in srgb,var(--deck-accent) 55%,#fff);transition:width 1.1s ease .3s}
+    .bar:last-child i{background:var(--deck-accent)}
+    .slide.is-in .bar i{width:var(--w)}
+    .bar b{font-family:'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP',serif;font-size:17px;color:#15323a;white-space:nowrap;min-width:72px;text-align:right}
+    .bar:last-child b{font-size:20px;color:var(--deck-accent)}
+    .simslide .sim{max-width:860px}
     /* 最後：相談のご案内 */
     .slide.cta{background:linear-gradient(135deg,#17313a,#22434d);color:#fff;text-align:center}
     .cta h3{font-size:clamp(28px,4.6vw,52px);line-height:1.4;margin-bottom:12px}
@@ -274,6 +304,7 @@
     .slide.is-in .reveal{opacity:1;transform:none}
     @media (prefers-reduced-motion:reduce){
       .reveal{opacity:1;transform:none;transition:none}
+      .bar i{width:var(--w);transition:none}
       .deck[open],.scroll-hint span{animation:none}
       .deck-scroll{scroll-behavior:auto}
     }
@@ -287,6 +318,10 @@
       .deck-close{width:36px;height:36px}
       .deck-brand span:last-child{display:none}
       .sim-out{grid-template-columns:1fr 1fr}
+      .charts{grid-template-columns:1fr}
+      .dt{font-size:13px}
+      .dt th,.dt td{padding:10px 10px}
+      .dt tbody th{white-space:normal;min-width:84px}
       .deck-toc{top:64px;right:12px}
       .deck-bar{height:56px;padding:0 12px}
       .deck-progress{top:56px}
@@ -349,7 +384,7 @@
         <div>
           <p class="eyebrow">Personal Service Portfolio</p>
           <h1>ビジネスから暮らしまで。<br><span>人とサービスをつなぎ、新たな価値を創出する。</span></h1>
-          <p class="desc">企業のコスト削減・売上拡大・集客支援から、車や旅行などのライフサービスまで。松山英照が、課題やニーズに合わせてご紹介できるサービスをまとめています。</p>
+          <p class="desc">企業のコスト削減・売上拡大・集客支援から、車・旅行・転職・引越しなどのライフサービスまで。松山英照が、課題やニーズに合わせてご紹介できるサービスをまとめています。</p>
           <a class="primary" href="#services">ご紹介できるサービスを見る <span aria-hidden="true">↓</span></a>
           <div class="person">
             <strong>松山 英照</strong>
@@ -361,7 +396,7 @@
             <div class="mini-card"><span class="no">SERVICE 01</span><strong>経費削減</strong><small>決済・油・清掃などの固定コスト見直し</small></div>
             <div class="mini-card"><span class="no">SERVICE 02</span><strong>売上拡大</strong><small>免税・AI検索対策などの集客支援</small></div>
             <div class="mini-card"><span class="no">SERVICE 03</span><strong>法人提案</strong><small>店舗・施設・経営者向けの導入相談</small></div>
-            <div class="mini-card"><span class="no">SERVICE 04</span><strong>個人向け</strong><small>車・旅行など暮らしに関わるご相談</small></div>
+            <div class="mini-card"><span class="no">SERVICE 04</span><strong>個人向け</strong><small>車・転職・引越しなど暮らしのご相談</small></div>
           </div>
           <div class="hero-badge">SALES GACOLANDO</div>
         </div>
@@ -444,36 +479,47 @@
         id:'tax',
         name:'日本免税システム',
         eng:'TAX FREE',
-        tag:'インバウンド・売上拡大',
+        tag:'免税・インバウンド',
         category:['business'],
         accent:'#8d6c3d',
         tintA:'#f5efe2', tintB:'#ead8b8',
-        catch:'訪日外国人のお買い物の機会を広げ、売上アップにつなげる。',
-        desc:'免税販売の導入から運用までをサポートするサービスです。インバウンド需要を取り込みたい店舗さまに向いています。',
-        points:['これから免税対応を始めたい店舗さまに','訪日外国人のお買い物の機会を逃しにくくなります','導入から運用までの流れをわかりやすくご案内します'],
-        target:'小売店、観光地の店舗、土産店、商業施設など',
+        badge:['初期費用・月額費用 ','0円','で導入'],
+        catch:'2026年11月、免税は「リファンド方式」へ。新しい免税に、費用ゼロで対応。',
+        desc:'2026年11月1日から、日本の免税制度は、店頭でその場で免税する方式から、税込価格で購入したあと出国時の税関確認を経て消費税相当額を返金する「リファンド方式」に変わりました。この新しい制度に対応した免税販売を、初期費用・月額費用ゼロで始められるサービスです。',
+        points:['2026年11月からの新しい免税制度（リファンド方式）に対応','初期費用・月額費用0円で導入できます','店舗の免税手続きの負担を軽くします','インバウンドの集客・売上アップにつなげられます'],
+        target:'今の免税店さま、これから訪日外国人のお客さまを取り込みたい小売店・土産店・ドラッグストア・百貨店・商業施設など',
         stories:[
-          {title:'インバウンドの売上を逃さない',lead:'訪日外国人が増えるなか、免税に対応しているかどうかが、お買い物の決め手になることがあります。',bullets:['免税対応でお買い物のハードルを下げる','店舗の販売機会を広げる','導入のご相談から運用までご案内'],talk:'インバウンドのお客さまを増やしたい店舗さまは、まず免税対応から考えてみませんか。'},
-          {title:'導入までの流れがわかる',lead:'難しそうに見える免税対応も、店舗の規模や業態に合わせて整理すると、導入を判断しやすくなります。',bullets:['必要な手順をわかりやすく整理','店舗に合った運用方法をご相談いただけます','新しい売上の柱として検討できます'],talk:'難しそうに見えても、お店に合わせて整理すると意外とシンプルです。'},
-          {title:'まずは概要だけでも',lead:'小売・観光に関わる店舗さまなら、検討する価値のあるテーマです。',bullets:['売上拡大につながる取り組み','インバウンド需要という追い風','まずは概要を聞くだけでも大丈夫です'],talk:'観光客への対応や売上拡大にご興味があれば、まずは情報だけでもお伝えします。'}
+          {title:'免税のしくみが、こう変わりました',kicker:'制度の変更',lead:'2026年11月1日の販売分から、すべての免税店がリファンド方式に切り替わりました。古い方式と並行して使える期間はありません。',
+            table:{head:['','これまで（2026年10月まで）','いま（2026年11月から）'],hi:2,rows:[
+              ['お店での販売','消費税を除いた価格で販売','いったん税込の価格で販売'],
+              ['消費税の扱い','お店でその場で免税','出国時に税関が持ち出しを確認したあと、消費税相当額を返金'],
+              ['品物の区分','一般物品と消耗品を分けて管理','区分がなくなり、手続きがシンプルに'],
+              ['消耗品の上限・包装','1日50万円までの上限と、特別な包装が必要','上限と特別な包装はなくなりました']
+            ]},
+            note:'※ 制度の詳しい内容は、観光庁「消費税免税店サイト」と国税庁の案内をご確認ください。'},
+          {title:'新しい免税に、費用ゼロで対応',lead:'初期費用・月額費用ゼロで導入できます。制度が変わったいまは、免税対応を始める、または見直すのにちょうどよいタイミングです。',bullets:['初期費用0円・月額費用0円','新しい制度に合わせた手続きに対応','今の免税店さまの切り替えのご相談も'],talk:'制度が変わって手続きに不安がある免税店さまも、これから始めたいお店さまも、まずは今の状況をお聞かせください。'},
+          {title:'手間を減らして、売上につなげる',lead:'免税の手続きの負担を軽くしながら、訪日外国人のお客さまの集客と売上アップにつなげられます。',bullets:['店舗の免税業務の負担を軽減','訪日客に選ばれるお店づくり','インバウンド需要を売上の柱に'],talk:'2026年11月の制度変更は、インバウンドの売上を伸ばす取り組みを始めるきっかけになります。'}
         ]
       },
       {
         id:'pay',
         name:'IntaPay キャッシュレス決済',
         eng:'CASHLESS',
-        tag:'決済・経費削減',
+        tag:'決済・手数料削減',
         category:['business'],
         accent:'#2d6d6b',
         tintA:'#e2f0ec', tintB:'#c9e5da',
-        catch:'今の決済環境はそのままに、海外のQR決済にも対応。',
-        desc:'今お使いの決済環境を変えずに、追加で導入しやすいキャッシュレス決済サービスです。経費や販売機会の見直しにもつながります。',
-        points:['今の決済を活かしたまま導入しやすい','海外のQR決済にも対応できます','経費と売上の両面から見直せます'],
-        target:'飲食店、小売店、ホテル、観光関連の店舗など',
+        badge:['初期費用・月額システム利用料 ','0円',''],
+        catch:'1つの申し込みで、いろいろな決済をまとめて導入。',
+        desc:'1つの申し込みで、複数の決済ブランドを導入できるキャッシュレス決済サービスです。初期費用・月額システム利用料0円で導入でき、今お使いの決済サービスの手数料を見直すことで、お店のコスト削減につながる可能性があります。',
+        points:['1つの申し込みで複数の決済ブランドに対応','初期費用・月額システム利用料0円','スマホ・タブレット・専用端末・POSレジ連携から選べる','売上・入金情報の一元管理やオンライン決済にも対応'],
+        target:'飲食店、小売店、美容サロン、ホテル、観光施設など、幅広い店舗・企業さま',
         stories:[
-          {title:'今の決済に足すだけ',lead:'乗り換えではなく、今お使いの環境に追加しやすいのが特長です。',bullets:['今の端末や運用を大きく変えずに済みます','導入のハードルが低い','まずは比べてみるところから始められます'],talk:'今の決済をすべて変えるのではなく、足すだけで検討できるのがポイントです。'},
-          {title:'海外のQR決済にも対応',lead:'訪日客が増えるなか、海外のQR決済に対応すると、お買い物の機会が広がる場合があります。',bullets:['海外のQR決済に対応','インバウンドの売上の取りこぼしを防ぐ','お客さまの利便性も向上'],talk:'海外のQR決済を使うお客さまも取り込めるので、機会損失の見直しにもなります。'},
-          {title:'コストを見直すきっかけに',lead:'決済手数料や売上の機会を、数字で見直すきっかけになります。',bullets:['固定費・変動費の見直しにつながる','数字で比べやすい','まずはお気軽にご相談ください'],talk:'決済の見直しは数字で比べやすいので、まずは今の状況をお聞かせください。'}
+          {title:'申し込みは1つ、決済はまとめて',lead:'複数の決済ブランドを、1つの申し込みで導入できます。ブランドごとに別々に申し込む手間がかかりません。',bullets:['複数の決済ブランドに1回の申し込みで対応','初期費用・月額システム利用料0円','オンライン決済にも対応'],talk:'今の決済サービスと比べて、どれだけ手数料が変わるかを一緒に確かめましょう。'},
+          {title:'手数料3.24%が、1.9%になったら',lead:'キャッシュレスの売上が大きいお店ほど、手数料の差がそのまま利益に効いてきます。',
+            sim:{type:'fee',min:500000,max:30000000,step:100000,value:3000000,rates:[5,10,15,20],rate:10},
+            note:'※ 手数料3.24%と1.9%で比べた目安です。利益率と利益の伸びは、売上がすべてキャッシュレス決済の場合の目安です。決済手数料・対応ブランド・導入方法は、店舗の契約条件や利用環境等によって異なります。'},
+          {title:'お店に合わせた導入方法',lead:'スマートフォン・タブレット・専用端末・POSレジとの連携など、お店に合う方法を選べます。売上や入金の情報も、まとめて確認できます。',bullets:['スマホ・タブレットで始められる','専用端末・POSレジとの連携も','売上・入金情報を一元管理'],talk:'今お使いの決済の手数料が分かる明細をご用意いただくと、ご相談のときに具体的に比べられます。'}
         ]
       },
       {
@@ -484,50 +530,70 @@
         category:['business'],
         accent:'#a46e25',
         tintA:'#f8efd9', tintB:'#f0dbaf',
-        catch:'油の使い方を見直して、飲食店のコスト削減へ。',
-        desc:'食用油を濾過しながら長く使うことで、油代や廃棄にかかるコストの見直しにつなげるサービスです。',
-        points:['油の交換回数や購入費の見直しに','効果をイメージしやすい身近なコスト','毎月の経費削減につながります'],
-        target:'揚げ物を扱う飲食店、惣菜店、ホテル、給食施設など',
+        badge:['油代の改善 ','10〜60%','の幅で試算'],
+        catch:'揚げ油を長く、きれいに使って、油代を大きく削減。',
+        desc:'揚げ油を濾過しながら長く使うことで、油代の削減を目指すサービスです。初期費用 月1万円〜と始めやすく、使う油の量に応じて導入できます。油代だけでなく、廃油処理や厨房清掃の負担も軽くなり、コスト削減と業務の効率化を同時に目指せます。',
+        points:['初期費用 月1万円〜と始めやすい','油代だけでなく、廃油処理・厨房清掃の負担も軽く','揚げ物の色・香り・食感を保ちやすい','廃油・CO₂の削減で環境にも配慮'],
+        target:'飲食店、惣菜店、食品工場、スーパーなど。揚げ油を多く使うお店ほど、効果が分かりやすいサービスです',
         stories:[
-          {title:'毎月の油代を見直す',lead:'揚げ物を扱うお店ほど、油のコストは意外と積み重なっています。',bullets:['油を効率よく使う','交換・廃棄の回数を見直す','毎月の経費削減につなげる'],talk:'油は当たり前の経費ですが、見直すと思った以上に差が出ることがあります。'},
-          {title:'効果をイメージしやすい',lead:'毎日使うものだからこそ、変化を実感しやすいテーマです。',bullets:['わかりやすいコスト項目','効果を想像しやすい','今の使い方と比べやすい'],talk:'油代・交換の回数・廃棄の手間。この3つから見直してみませんか。'},
-          {title:'まずはお気軽にご相談を',lead:'「飲食店のコスト削減」をお考えなら、まず検討していただきたいテーマです。',bullets:['今の油の使い方をお聞きします','お店に合う方法をご提案','ご興味があればすぐにご案内できます'],talk:'コスト削減にご興味がある飲食店さまは、一度お気軽にご相談ください。'}
+          {title:'油代が下がったら、どれくらい？',lead:'毎月の油代と改善率を選ぶと、毎週・毎月・毎年の削減の目安がすぐに分かります。',
+            sim:{type:'oil',min:50000,max:1000000,step:10000,value:200000,rates:[10,20,30,40,50,60],rate:30},
+            note:'※ 選んだ改善率で、油代が一定と仮定した目安です。導入費用・ランニングコストは、油の使用量や店舗環境等により異なり、この試算には含みません。'},
+          {title:'油代だけではない、うれしい変化',lead:'油を長く使えると、交換や処分にかかる手間も減ります。コスト削減と業務の効率化を、同時に目指せます。',bullets:['廃油処理の手間と費用を削減','厨房清掃の負担を軽減','使う油の量に応じて導入できる'],talk:'油代は毎日の仕入れなので、見直した効果が積み重なっていきます。'},
+          {title:'味と環境にも、プラス',lead:'油の品質を保つことで、揚げ物の色・香り・食感など、商品の品質向上につながります。廃油やCO₂排出量の削減で、環境への配慮にもなります。',bullets:['揚げ物の色・香り・食感を保ちやすい','廃油の量を削減','CO₂排出量の削減にも'],talk:'毎月の油の仕入れ量や金額が分かれば、より具体的な試算をお出しできます。'}
         ]
       },
       {
         id:'grease',
         name:'グリストラップ清掃',
         eng:'GREASE TRAP',
-        tag:'清掃費・リスク軽減',
+        tag:'清掃費・衛生管理',
         category:['business'],
         accent:'#547553',
         tintA:'#e7efe1', tintB:'#d5e4ca',
-        catch:'清掃費の見直しと、衛生・設備のトラブル予防に。',
-        desc:'グリストラップの清掃費や管理の方法を見直したい飲食店・施設さま向けのサービスです。',
-        points:['清掃費の見直しに','悪臭・詰まり・衛生面のトラブルを防ぐ','環境に配慮した取り組みにもなります'],
-        target:'飲食店、ホテル、食品工場、商業施設など',
+        badge:['清掃コスト ','最大35%','削減'],
+        catch:'特許技術の清掃で、清掃コストを最大35%削減。',
+        desc:'特許技術を活用したグリストラップ清掃サービスです。清掃コストを最大35%削減できるほか、悪臭・害虫・配管詰まりの予防、厨房の衛生改善、高圧洗浄費用の削減など、飲食店のさまざまなお悩みの解決につながります。',
+        points:['清掃コストを最大35%削減','悪臭・害虫・配管詰まりを予防','高圧洗浄の費用も削減','生分解性90%以上の石鹸水で環境に配慮'],
+        target:'飲食店、ホテル、商業施設、食品工場など、グリストラップのある施設（全国に約110万か所）',
         stories:[
-          {title:'清掃費だけの話ではありません',lead:'グリストラップは、費用だけでなく、衛生・臭い・詰まりなど、さまざまなお悩みにつながります。',bullets:['清掃費の見直し','悪臭や詰まりの予防','お店の管理の手間を軽くする'],talk:'清掃費だけでなく、詰まりや臭いの予防の面からも見直す価値があります。'},
-          {title:'環境への配慮にも',lead:'環境に配慮した取り組みとして、お店のイメージアップにもつながります。',bullets:['環境に配慮した取り組み','お店の運営の改善','法人のお客さまにもご利用いただけます'],talk:'費用だけでなく、環境や衛生面でのイメージアップにもつながります。'},
-          {title:'飲食店さまに多いお悩み',lead:'清掃費や詰まりは、多くの飲食店さまに共通するお悩みです。',bullets:['飲食店さまからのご相談が多い','まずは今の状況をお聞きします','短い時間でご説明できます'],talk:'清掃費や詰まり対策を見直したい飲食店さまは、お気軽にご相談ください。'}
+          {title:'グリストラップ清掃の費用相場',kicker:'費用の目安',lead:'定期的な清掃が必要なグリストラップ。1回の費用は小さく見えても、年に何度も発生する費用です。',
+            table:{head:['作業の内容','1回あたりの目安'],rows:[
+              ['バキューム清掃（小型・1〜2槽）','1.5万〜3万円'],
+              ['バキューム清掃（中型・3槽）','2.5万〜4.5万円'],
+              ['排水管の高圧洗浄を追加','＋2.5万〜3.7万円'],
+              ['高圧洗浄込みの清掃','3.5万〜7万円']
+            ]},
+            note:'※ 清掃業者各社の公開料金をもとにした一般的な目安です（2026年調べ）。槽の大きさ・汚れ具合・地域・汚泥の処分費の有無で変わります。'},
+          {title:'一般的な清掃方法との違い',kicker:'くらべてみる',lead:'たまった汚れを吸い取る一般的な「バキューム工法」と、特許技術の「石鹸化洗浄衛生工法」をくらべました。',
+            table:{head:['','一般的なバキューム工法','石鹸化洗浄衛生工法'],hi:2,rows:[
+              ['清掃のしかた','たまった油や汚泥を吸い取って運び出す','油汚れを石鹸化して洗浄する（特許技術）'],
+              ['清掃コスト','1回1.5万〜4.5万円が目安','最大35%削減'],
+              ['配管の中の油','槽の中が中心で、配管に固まった油は残りやすい','配管詰まりの予防につながる'],
+              ['悪臭・害虫','清掃の間があくと出やすい','悪臭・害虫の予防につながる'],
+              ['高圧洗浄','詰まると別料金で必要になりやすい','高圧洗浄の費用を減らせる'],
+              ['環境への配慮','吸い取った汚泥の運搬・処分が必要','生分解性90%以上の石鹸水を使用']
+            ]},
+            note:'※ 石鹸化洗浄衛生工法の内容と効果は、提供元の説明によるものです。効果は施設の状況によって異なります。'},
+          {title:'高圧洗浄に頼りきることのリスク',lead:'詰まってから高圧洗浄で流す方法は、そのときは流れても、根本的な解決にならないことがあります。',bullets:['1回あたり2.5万〜3.7万円ほどの費用が上乗せされる','使い方を誤ると、配管や部品を傷める恐れがある','はがれた油の塊は、産業廃棄物として処分が必要','底の汚泥が残ると、また流れが悪くなりやすい'],talk:'定期的に必要な清掃だからこそ、方法を変えると、毎年の費用と手間が大きく変わります。'}
         ]
       },
       {
         id:'clean',
         name:'環境型除菌洗浄剤',
         eng:'ECO CLEANING',
-        tag:'洗浄・環境配慮',
+        tag:'洗浄・除菌・環境配慮',
         category:['business','life'],
         accent:'#4d7964',
         tintA:'#e3efe7', tintB:'#cae3d6',
-        catch:'しっかり洗えて、環境にもやさしく。',
-        desc:'環境に配慮しながら使える除菌洗浄剤です。施設・店舗からご家庭まで、さまざまな場所でお使いいただけます。',
-        points:['環境に配慮したい方に','法人・個人どちらでもお使いいただけます','いろいろな洗浄の場面で使えます'],
+        catch:'医療現場から生まれた、人と環境に配慮した除菌洗浄剤。',
+        desc:'内視鏡などの医療器具の洗浄を目的に研究・開発された除菌洗浄剤です。洗浄・除菌・防カビ・脱臭を1本でカバーします。38種類の間伐材から抽出した植物由来の成分や、食品添加物を中心に作られています。',
+        points:['医療器具の洗浄を目的に研究・開発','洗浄・除菌・防カビ・脱臭を1本で','38種類の間伐材から抽出した植物由来成分','人と環境への配慮と、高い洗浄力の両立を目指して開発'],
         target:'飲食店、医療・福祉施設、事業所、ご家庭など',
         stories:[
-          {title:'洗浄力と環境への配慮',lead:'汚れを落とすだけでなく、使う人や環境への配慮も大切にしたい方におすすめです。',bullets:['環境に配慮した洗浄剤','幅広い用途に使える','毎日の掃除に取り入れやすい'],talk:'汚れを落とすだけでなく、環境にも配慮したい方にぴったりです。'},
-          {title:'施設にもご家庭にも',lead:'お仕事の現場でも、毎日の暮らしでもお使いいただけます。',bullets:['事業所・店舗でも使える','ご家庭でも使いやすい','用途に合わせてご案内します'],talk:'お店でもご家庭でも使えるので、まずはお試し感覚でどうぞ。'},
-          {title:'まずは知っていただくことから',lead:'詳しい成分のご説明は、ご興味をお持ちいただいてからで大丈夫です。',bullets:['まずは概要だけでも','詳しいことはご相談時にご説明','お気軽にお問い合わせください'],talk:'人にも環境にも配慮した洗浄剤です。詳しくはお気軽にお聞きください。'}
+          {title:'医療の現場から生まれました',lead:'内視鏡などの医療器具を洗うことを目的に、研究・開発された洗浄剤です。きれいさが強く求められる現場で生まれた技術を、毎日のお掃除に。',bullets:['医療器具の洗浄を目的に研究・開発','施設・店舗からご家庭まで使える','人と環境への配慮を大切に'],talk:'医療の現場から生まれた洗浄剤を、お店やご家庭でもお使いいただけます。'},
+          {title:'1本で、4つの役割',lead:'洗剤・除菌剤・カビ対策・消臭剤を使い分ける手間が減ります。置いておく洗剤の数も少なくできます。',bullets:['洗浄：汚れを落とす','除菌','防カビ','脱臭'],talk:'何本もの洗剤を使い分けている現場ほど、1本にまとめる良さを実感していただけます。'},
+          {title:'植物由来の成分が中心',lead:'38種類の間伐材から抽出した植物由来の成分と、食品添加物を中心に作られています。人や環境への配慮と、高い洗浄力の両立を目指して開発されました。',bullets:['38種類の間伐材から抽出した成分','食品添加物を中心に構成','人と環境への配慮と洗浄力の両立'],talk:'詳しい成分や使い方は、ご相談のときにご説明します。'}
         ]
       },
       {
@@ -543,9 +609,20 @@
         points:['AI検索という新しい集客の入口','気軽に始められます','集客や知名度アップをお考えの方に'],
         target:'飲食店、美容サロン、クリニック、宿泊施設、一般企業など',
         stories:[
-          {title:'AIに見つけてもらう時代へ',lead:'これからはGoogle検索だけでなく、AIに見つけてもらえるかどうかも大切になっていきます。',bullets:['ChatGPT・GoogleなどのAI検索に対応','新しい集客対策','今から備えておける'],talk:'これからは“AIにおすすめされるか”も、集客の大事なポイントになっていきます。'},
-          {title:'気軽に始められます',lead:'難しそうに見えるAI対策も、始めやすい仕組みになっています。',bullets:['始めるハードルが低い','専門知識がなくても大丈夫','まずはご相談から'],talk:'AIと聞くと難しそうですが、始めやすい仕組みなのでご安心ください。'},
-          {title:'口コミやSNSとも相性が良い',lead:'AI検索だけでなく、口コミやお店の情報の整備など、集客全体の見直しにもつながります。',bullets:['集客全体の改善につながる','お店の情報を整えるきっかけに','まずはお気軽にご相談を'],talk:'AI検索をきっかけに、お店の情報や口コミの見直しまで一緒に考えられます。'}
+          {title:'AI検索は、急速に広がっています',kicker:'データで見る',lead:'Googleの検索結果に出るAIの回答を見る人は、1年足らずで2倍に。日本でも、生成AIを使ったことがある人は、2年で約6倍に増えました。',
+            charts:[
+              {title:'GoogleのAIによる回答（AI Overviews）を見る人（月間）',items:[['2024年10月',10,'10億人'],['2025年4月',15,'15億人'],['2025年7月',20,'20億人以上']]},
+              {title:'日本で生成AIを使ったことがある人の割合',items:[['2023年度',9.1,'9.1%'],['2024年度',26.7,'26.7%'],['2025年度',58.8,'58.8%']]}
+            ],
+            note:'※ 出典：Google（Alphabet社の決算説明 2025年4月・7月ほか）、総務省「令和8年版 情報通信白書」。2025年度の調査は15〜19歳を含みます（20歳以上では52.2%）。'},
+          {title:'集客対策の費用、くらべてみると',kicker:'費用の目安',lead:'検索・地図・AI。お客さまがお店を探す入口ごとに、対策と費用の目安が異なります。',
+            table:{head:['対策','どこで見つけてもらうか','月額費用の目安'],hiRow:2,rows:[
+              ['SEO対策','Googleなどの検索結果','10万〜30万円'],
+              ['MEO対策','Googleマップなどの地図','2万〜5万円（1店舗）'],
+              ['AIO対策（AI検索対策）','ChatGPTやGoogleのAIの回答','10万〜50万円']
+            ]},
+            note:'※ 対策を請け負う各社の公開料金をもとにした一般的な目安です（2026年調べ）。依頼する範囲や規模で大きく変わります。このサービスの料金は、ご相談のときにご案内します。'},
+          {title:'気軽に始められます',lead:'難しそうに見えるAI対策も、始めやすい仕組みになっています。口コミやお店の情報の整備など、集客全体の見直しにもつながります。',bullets:['ChatGPT・GoogleなどのAI検索に対応','専門知識がなくても大丈夫','お店の情報や口コミを整えるきっかけに'],talk:'これからは「AIにおすすめされるか」も、集客の大事なポイントになっていきます。'}
         ]
       },
       {
@@ -556,14 +633,14 @@
         category:['business','life'],
         accent:'#4e6988',
         tintA:'#e7edf2', tintB:'#d4dde8',
-        catch:'購入・買取・リースまで、車のご相談をひとつの窓口で。',
-        desc:'個人の乗り換えから法人の社用車まで、車に関するさまざまなご相談をお受けします。',
-        points:['購入・買取・リースをまとめてご相談いただけます','法人・個人どちらでもご利用いただけます','車のことならお気軽にどうぞ'],
-        target:'車の購入・売却をお考えの方、法人の経営者さま、車両管理のご担当者さまなど',
+        catch:'新車・中古車・リース・買取まで。メーカーをまたいで車探し。',
+        desc:'個人・法人のお客さまを対象に、新車・中古車の販売、カーリース、車の買取を行うサービスです。国産車から輸入車まで幅広く扱い、メーカーをまたいで車を探せます。',
+        points:['新車・中古車・カーリース・買取をまとめて','国産車から輸入車まで、メーカーをまたいで探せる','現金・ローンでの購入とリースの費用や条件を比べられる','車種や予算が決まる前でもご相談いただけます'],
+        target:'車の買い替え・売却をお考えの方、輸入車をお探しの方、営業車・送迎車の増車や社用車をご検討の法人さま',
         stories:[
-          {title:'車の相談窓口をひとつに',lead:'購入・売却・リースなど、別々に探しがちなことを、ひとつの窓口でご相談いただけます。',bullets:['新車・中古車のご相談','買取や乗り換えにも対応','リースのご相談まで'],talk:'車のことは項目が多いですが、まとめてご相談いただけるので安心です。'},
-          {title:'法人にも個人にも',lead:'社用車の見直しにも、ご自身の車の乗り換えにもご利用いただけます。',bullets:['法人の社用車のご相談にも対応','ご家族の車のご相談も','身近なテーマで気軽に相談できる'],talk:'社用車でもご自身の車でも、お気軽にご相談ください。'},
-          {title:'ご家族やお知り合いのご相談も',lead:'「車を探している」「売りたい」という方がいらっしゃれば、お気軽にご紹介ください。',bullets:['ご紹介も歓迎しています','ちょっとした疑問からでも大丈夫','気軽に相談できる窓口です'],talk:'車の買い替えや売却をお考えの方がいらっしゃれば、ぜひお声がけください。'}
+          {title:'車のことを、ひとつの窓口で',lead:'新車・中古車の購入、カーリース、今の車の買取まで、ひとつの窓口でご相談いただけます。国産車から輸入車まで、メーカーをまたいで探せます。',bullets:['新車・中古車の購入','カーリース','今の車の買取'],talk:'メーカーごとにお店を回らなくても、まとめて比べられます。'},
+          {title:'買う？リースする？を比べられる',lead:'用途や予算に合わせて、現金・ローンで購入する場合と、リースを利用する場合の費用や条件を比べられます。',bullets:['現金・ローンでの購入','リースの月々の費用と条件','法人の営業車・送迎車の増車や、社用車の購入にも'],talk:'法人の社用車も、経営者さまご自身がお使いになる車も対象です。'},
+          {title:'こんなご相談から',lead:'車種や予算が決まる前でも大丈夫です。具体的な車選び・見積もり・査定・契約の手続きは、専門の担当者が対応します。',bullets:['「次の車検までに買い替えたい」','「今の車を売りたい」','「憧れの輸入車を探している」'],talk:'ちょっとした疑問からでも、お気軽にご相談ください。'}
         ]
       },
       {
@@ -609,6 +686,47 @@
           // 見る方が自分の電気代で試せるつまみ（円単位）
           simulator:{min:100000,max:3000000,step:50000,value:500000,rates:[10,15,20],rate:20}},
           {title:'売上を増やすだけが、利益を増やす方法ではない。',style:'copy',lead:'毎月発生する経費を見直すことで、企業の収益改善を目指します。',talk:'電気代の削減可能性について、まずはお気軽にご相談ください。',image:''}
+        ]
+      },
+      {
+        id:'career',
+        name:'転職支援サービス',
+        eng:'CAREER SUPPORT',
+        tag:'転職・キャリア',
+        category:['life'],
+        accent:'#5d4f94',
+        tintA:'#ece8f6', tintB:'#dad2ef',
+        badge:['転職される方の費用は ','完全無料',''],
+        catch:'約30万社の求人から、あなたに合う働き方を。費用は完全無料。',
+        desc:'約30万社の正社員求人を扱う転職支援サービスです。書類の添削・面接対策・キャリア相談から内定後まで、一貫してサポートします。内定先の企業から広告費用を受け取る仕組みのため、転職される方は完全無料で利用できます。',
+        points:['約30万社の正社員求人','営業職を中心に、在宅・キャリアアップ・第二新卒・業務委託・フリーランスまで','書類添削・面接対策・キャリア相談から内定後まで','転職される方は完全無料'],
+        target:'転職をお考えの方、キャリアアップしたい方、第二新卒の方、在宅や業務委託など働き方を変えたい方',
+        stories:[
+          {title:'数字で見る、サポートの実績',kicker:'実績',stats:{
+            premise:'提供元が公表している実績です',
+            items:[['正社員の求人（約）','30','万社'],['6か月以内の離職率','2','%'],['転職される方の費用','0','円'],['内定率','60','%']],
+            note:'※ 内定率・離職率は提供元が公表している実績です。離職率は、内定後6か月以内の短期離職の割合です。求人数は約30万社です。'
+          }},
+          {title:'働き方の選択肢が広い',lead:'営業職を中心に、在宅ワーク・キャリアアップ・第二新卒向けの求人から、業務委託・フリーランスまで、幅広い働き方に対応しています。',bullets:['営業職の求人が中心','在宅ワーク・キャリアアップ・第二新卒向け','業務委託・フリーランスの案件も'],talk:'「今の仕事を続けながら、まず話だけ聞いてみたい」という方も歓迎です。'},
+          {title:'内定のあとまで、ずっと伴走',lead:'書類の添削や面接の対策、キャリアの相談から、内定したあとまで、一貫してサポートします。',bullets:['履歴書・職務経歴書の添削','面接の対策','キャリアの相談','内定後のフォロー'],talk:'転職するかどうか決めていない段階でも、相談だけで大丈夫です。'}
+        ]
+      },
+      {
+        id:'move',
+        name:'住まい探し・引越しサポート',
+        eng:'MOVING SUPPORT',
+        tag:'住まい・引越し',
+        category:['life'],
+        accent:'#a35a3c',
+        tintA:'#f8ebe3', tintB:'#efd5c6',
+        catch:'物件探しから引越しまで、新生活の準備をまるごと。',
+        desc:'賃貸の部屋探しを入口に、引越し・電気ガス水道などのライフライン・不用品回収まで、新生活に必要なことをまとめてサポートします。物件の提案・内見・契約・各種手続きは、提携先のSteerShipが対応します。',
+        points:['物件探しから引越しまでワンストップ','引越し・ライフライン・不用品回収もまとめて','あちこちに連絡する手間を大きく減らせる','物件の提案から契約・手続きまで専門スタッフが対応'],
+        target:'引越しや住まい探しをお考えの方、進学・就職・転勤・結婚などで新生活を始める方',
+        stories:[
+          {title:'引越しの「やること」を、ひとつの窓口に',lead:'部屋探し、引越し業者、電気・ガス・水道、不用品の処分。新生活の準備は、連絡先がばらばらで手間がかかります。それをまとめてサポートします。',bullets:['住まい探し（賃貸の仲介）','引越しの手配','電気・ガス・水道などのライフライン','不用品の回収'],talk:'いくつもの会社に連絡する手間が減るので、忙しい方ほど助かります。'},
+          {title:'ご相談からの流れ',lead:'物件の提案・内見・契約・各種手続きは、専門のSteerShipが対応します。はじめての引越しでも安心です。',bullets:['① 住まい探しのご相談','② 物件のご提案・内見','③ ご契約と各種手続き','④ 引越し・ライフライン・不用品回収の手配'],talk:'時期や地域、ご予算など、決まっていることからお聞かせください。'},
+          {title:'新生活のスタートを、もっと身軽に。',style:'copy',lead:'住まい探しから引越しまでまとめて任せられるので、お客さまの手間や負担を大きく減らせます。',talk:'引越しの時期がまだ決まっていなくても、まずはお気軽にご相談ください。'}
         ]
       }
     ];
@@ -737,7 +855,7 @@
       const sim = story.simulator ? simHtml(story.simulator) : '';
       return `<section class="slide stat" data-label="${esc(story.title)}">
         <div class="slide-in">
-          <span class="kicker reveal">POINT ${pad2(idx+1)}｜試算例</span>
+          <span class="kicker reveal">POINT ${pad2(idx+1)}｜${esc(story.kicker||'試算例')}</span>
           <h3 class="reveal" style="--d:.06s">${esc(story.title)}</h3>
           <p class="st-premise reveal" style="--d:.12s">${esc(story.stats.premise)}</p>
           <div class="st-hero reveal" style="--d:.18s"><span class="lbl">${esc(hero[0])}</span><span class="num" data-count="${esc(String(hero[1]).replace(/,/g,''))}">${esc(hero[1])}</span><span class="unit">${esc(hero[2]||'')}</span></div>
@@ -748,20 +866,88 @@
       </section>`;
     }
 
+    // 円 → 表示用（10万円未満は円、それ以上は万円）
+    const yenOut = x => x < 100000 ? {n:Math.round(x).toLocaleString('ja-JP'), u:'円'} : {n:toMan(x), u:'万円'};
+    // 試算つまみの種類。v=つまみの金額（円）、r=選んだ率（%）
+    const SIMS = {
+      energy:{title:'御社の電気代で試してみる',
+        sub:'つまみを動かすと、削減の目安が変わります。選んだ削減率で、電気代が一定と仮定した目安です。実際の効果は設備や使用環境によって異なり、導入費用等は含みません。',
+        range:'毎月の電気代', choice:'削減率',
+        outs:[['m','毎月'],['y','1年で'],['y5','5年で'],['y10','10年で']],
+        calc:(v,r)=>{ const m=v*r/100; return {m:yenOut(m), y:yenOut(m*12), y5:yenOut(m*60), y10:yenOut(m*120)}; }},
+      fee:{title:'お店の売上で試してみる',
+        sub:'毎月のキャッシュレス決済の売上と、今の利益率を選ぶと、手数料3.24%と1.9%の差がどれだけ利益に効くかが分かります。',
+        range:'毎月のキャッシュレス決済の売上', choice:'今の利益率',
+        outs:[['m','毎月の手数料の差'],['y','1年で'],['pt','利益率'],['up','今の利益から']],
+        calc:(v,r)=>{ const d=3.24-1.9, m=v*d/100;
+          return {m:yenOut(m), y:yenOut(m*12), pt:{n:'+'+d.toFixed(2), u:'ポイント'}, up:{n:'+'+(Math.round(d/r*1000)/10).toLocaleString('ja-JP'), u:'%増'}}; }},
+      oil:{title:'お店の油代で試してみる',
+        sub:'毎月の油代と改善率を選ぶと、削減の目安が変わります。',
+        range:'毎月の油代', choice:'改善率',
+        outs:[['w','毎週'],['m','毎月'],['y','1年で'],['y5','5年で']],
+        calc:(v,r)=>{ const m=v*r/100; return {w:yenOut(m*12/52), m:yenOut(m), y:yenOut(m*12), y5:yenOut(m*60)}; }}
+    };
+
     function simHtml(c){
-      return `<div class="sim reveal" style="--d:.34s" data-sim>
-        <h4>御社の電気代で試してみる</h4>
-        <p class="sim-sub">つまみを動かすと、削減の目安が変わります。選んだ削減率で、電気代が一定と仮定した目安です。実際の効果は設備や使用環境によって異なり、導入費用等は含みません。</p>
-        <label for="simBill">毎月の電気代<output id="simBillOut"></output></label>
-        <input type="range" id="simBill" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}">
-        <div class="sim-rates" role="group" aria-label="削減率">削減率 ${c.rates.map(r=>`<button type="button" data-rate="${r}" aria-pressed="${r===c.rate}">${r}%</button>`).join('')}</div>
+      const T = SIMS[c.type||'energy'];
+      return `<div class="sim reveal" style="--d:.3s" data-sim="${esc(c.type||'energy')}">
+        <h4>${esc(T.title)}</h4>
+        <p class="sim-sub">${esc(T.sub)}</p>
+        <label>${esc(T.range)}<output data-sim-val></output>
+          <input type="range" data-sim-range min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"></label>
+        <div class="sim-rates" role="group" aria-label="${esc(T.choice)}">${esc(T.choice)} ${c.rates.map(r=>`<button type="button" data-rate="${r}" aria-pressed="${r===c.rate}">${r}%</button>`).join('')}</div>
         <div class="sim-out" aria-live="polite">
-          <div><span>毎月</span><b id="simM"></b><small>万円</small></div>
-          <div><span>1年で</span><b id="simY"></b><small>万円</small></div>
-          <div><span>5年で</span><b id="simY5"></b><small>万円</small></div>
-          <div><span>10年で</span><b id="simY10"></b><small>万円</small></div>
+          ${T.outs.map(([k,l])=>`<div><span>${esc(l)}</span><b data-out="${k}"></b><small data-unit="${k}"></small></div>`).join('')}
         </div>
       </div>`;
+    }
+
+    // 比較表のページ
+    function tableSlide(story, idx){
+      const tb = story.table, hi = tb.hi, hr = tb.hiRow;
+      const cls = (i, r) => [i===hi ? 'hi' : '', r===hr ? 'hi-row' : ''].filter(Boolean).join(' ');
+      return `<section class="slide table" data-label="${esc(story.title)}">
+        <div class="slide-in">
+          <span class="kicker reveal">POINT ${pad2(idx+1)}｜${esc(story.kicker||'くらべてみる')}</span>
+          <h3 class="reveal" style="--d:.06s">${esc(story.title)}</h3>
+          ${story.lead ? `<p class="pt-lead reveal" style="--d:.12s">${esc(story.lead)}</p>` : ''}
+          <div class="dt-wrap reveal" style="--d:.2s"><table class="dt">
+            <thead><tr>${tb.head.map((h,i)=>`<th scope="col" class="${cls(i)}">${esc(h)}</th>`).join('')}</tr></thead>
+            <tbody>${tb.rows.map((row,r)=>`<tr>${row.map((c,i)=> i===0 ? `<th scope="row" class="${cls(i,r)}">${esc(c)}</th>` : `<td class="${cls(i,r)}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table></div>
+          ${story.note ? `<p class="dt-note reveal" style="--d:.3s">${esc(story.note)}</p>` : ''}
+        </div>
+      </section>`;
+    }
+
+    // 棒グラフのページ（数字の推移を見せる）
+    function chartSlide(story, idx){
+      return `<section class="slide chart" data-label="${esc(story.title)}">
+        <div class="slide-in">
+          <span class="kicker reveal">POINT ${pad2(idx+1)}｜${esc(story.kicker||'データ')}</span>
+          <h3 class="reveal" style="--d:.06s">${esc(story.title)}</h3>
+          ${story.lead ? `<p class="pt-lead reveal" style="--d:.12s">${esc(story.lead)}</p>` : ''}
+          <div class="charts">${story.charts.map((c,ci)=>{
+            const max = Math.max(...c.items.map(x=>x[1]));
+            return `<figure class="bars reveal" style="--d:${.2+ci*.1}s"><figcaption>${esc(c.title)}</figcaption>
+              ${c.items.map(([l,v,d])=>`<div class="bar"><span class="bl">${esc(l)}</span><span class="bt"><i style="--w:${Math.round(v/max*1000)/10}%"></i></span><b>${esc(d)}</b></div>`).join('')}
+            </figure>`; }).join('')}</div>
+          ${story.note ? `<p class="dt-note reveal" style="--d:.4s">${esc(story.note)}</p>` : ''}
+        </div>
+      </section>`;
+    }
+
+    // 試算つまみだけのページ
+    function simSlide(story, idx){
+      return `<section class="slide simslide" data-label="${esc(story.title)}">
+        <div class="slide-in">
+          <span class="kicker reveal">POINT ${pad2(idx+1)}｜${esc(story.kicker||'試算')}</span>
+          <h3 class="reveal" style="--d:.06s">${esc(story.title)}</h3>
+          ${story.lead ? `<p class="pt-lead reveal" style="--d:.12s">${esc(story.lead)}</p>` : ''}
+          ${simHtml(story.sim)}
+          ${story.note ? `<p class="dt-note reveal" style="--d:.36s">${esc(story.note)}</p>` : ''}
+        </div>
+      </section>`;
     }
 
     function pointSlide(story, idx, s){
@@ -817,7 +1003,7 @@
       detail.style.setProperty('--deck-accent', s.accent);
       document.getElementById('deckName').textContent = s.name;
       deckScroll.innerHTML = coverSlide(s) + overviewSlide(s)
-        + s.stories.map((st,i)=> st.stats ? statSlide(st,i) : pointSlide(st,i,s)).join('')
+        + s.stories.map((st,i)=> st.stats ? statSlide(st,i) : st.table ? tableSlide(st,i) : st.charts ? chartSlide(st,i) : st.sim ? simSlide(st,i) : pointSlide(st,i,s)).join('')
         + ctaSlide(s);
       deckSlides = [...deckScroll.querySelectorAll('.slide')];
       deckToc.innerHTML = deckSlides.map((sl,i)=>`<button type="button" data-goto="${i}"><span>${pad2(i+1)}</span>${esc(sl.dataset.label)}</button>`).join('');
@@ -905,17 +1091,18 @@
     }
 
     function wireSim(box){
-      const bill = box.querySelector('#simBill');
-      let rate = Number(box.querySelector('[aria-pressed="true"]').dataset.rate);
+      const T = SIMS[box.dataset.sim] || SIMS.energy;
+      const range = box.querySelector('[data-sim-range]');
+      let rate = Number(box.querySelector('[data-rate][aria-pressed="true"]').dataset.rate);
       const draw = ()=>{
-        const b = Number(bill.value), m = b * rate / 100;
-        box.querySelector('#simBillOut').textContent = toMan(b) + '万円';
-        box.querySelector('#simM').textContent = toMan(m);
-        box.querySelector('#simY').textContent = toMan(m*12);
-        box.querySelector('#simY5').textContent = toMan(m*60);
-        box.querySelector('#simY10').textContent = toMan(m*120);
+        const v = Number(range.value), out = T.calc(v, rate);
+        box.querySelector('[data-sim-val]').textContent = toMan(v) + '万円';
+        Object.entries(out).forEach(([k,o])=>{
+          box.querySelector(`[data-out="${k}"]`).textContent = o.n;
+          box.querySelector(`[data-unit="${k}"]`).textContent = o.u;
+        });
       };
-      bill.addEventListener('input', draw);
+      range.addEventListener('input', draw);
       box.querySelectorAll('[data-rate]').forEach(btn=>btn.addEventListener('click',()=>{
         rate = Number(btn.dataset.rate);
         box.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed', String(x===btn)));
