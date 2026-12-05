@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OlyzH6m+bNnzdbsg7F63ESk21lwF3p1tU5AlF8SynBs='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WImfMmr/Q65CM5WphiiJMlceKALIgWo/0DGjZJspiRM='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -70,7 +70,13 @@
     /* 右側: 写真つきの4枚のカード（写真はスマホでは読み込まない） */
     .heroart{border-radius:36px;background:#efe7d8;border:1px solid #eadfca;padding:16px}
     .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .mini-card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 20px rgba(17,34,39,.06)}
+    .mini-card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 20px rgba(17,34,39,.06);color:inherit;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+    .mini-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(17,34,39,.14)}
+    .mini-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .mini-card .go{margin-top:5px;font-size:11px;font-weight:800;color:var(--ink)}
+    .mini-card:hover .go{color:var(--gold)}
+    .filter-note{margin:-10px 0 18px;font-size:12px;color:var(--muted)}
+    @media(prefers-reduced-motion:reduce){.mini-card{transition:none}.mini-card:hover{transform:none}}
     .mini-card .ph{aspect-ratio:16/9;background:#e3dac9 center/cover no-repeat}
     .mini-card .ph.cost{background-image:url(images/hero/cost.jpg)}
     .mini-card .ph.sales{background-image:url(images/hero/sales.jpg)}
@@ -414,14 +420,14 @@
             <span>HIDEAKI MATSUYAMA</span>
           </div>
         </div>
-        <div class="heroart" aria-hidden="true">
+        <nav class="heroart" aria-label="分類からサービスを探す">
           <div class="hero-grid">
-            <div class="mini-card"><div class="ph cost"></div><div class="body"><span class="no">SERVICE 01</span><strong>経費削減</strong><small>決済・油・清掃・電気代などのコスト見直し</small></div></div>
-            <div class="mini-card"><div class="ph sales"></div><div class="body"><span class="no">SERVICE 02</span><strong>売上拡大</strong><small>免税・AI検索対策などの集客支援</small></div></div>
-            <div class="mini-card"><div class="ph corporate"></div><div class="body"><span class="no">SERVICE 03</span><strong>法人提案</strong><small>店舗・施設・経営者向けの導入相談</small></div></div>
-            <div class="mini-card"><div class="ph personal"></div><div class="body"><span class="no">SERVICE 04</span><strong>個人向け</strong><small>車・転職・引越しなど暮らしのご相談</small></div></div>
+            <a class="mini-card" href="#services" data-goto-filter="cost"><div class="ph cost" aria-hidden="true"></div><div class="body"><span class="no" aria-hidden="true">SERVICE 01</span><strong>経費削減</strong><small>決済・油・清掃・電気代などのコスト見直し</small><span class="go" aria-hidden="true">サービスを見る →</span></div></a>
+            <a class="mini-card" href="#services" data-goto-filter="sales"><div class="ph sales" aria-hidden="true"></div><div class="body"><span class="no" aria-hidden="true">SERVICE 02</span><strong>売上拡大</strong><small>免税・AI検索対策などの集客支援</small><span class="go" aria-hidden="true">サービスを見る →</span></div></a>
+            <a class="mini-card" href="#services" data-goto-filter="business"><div class="ph corporate" aria-hidden="true"></div><div class="body"><span class="no" aria-hidden="true">SERVICE 03</span><strong>法人提案</strong><small>店舗・施設・経営者向けの導入相談</small><span class="go" aria-hidden="true">サービスを見る →</span></div></a>
+            <a class="mini-card" href="#services" data-goto-filter="life"><div class="ph personal" aria-hidden="true"></div><div class="body"><span class="no" aria-hidden="true">SERVICE 04</span><strong>個人向け</strong><small>車・転職・引越しなど暮らしのご相談</small><span class="go" aria-hidden="true">サービスを見る →</span></div></a>
           </div>
-        </div>
+        </nav>
       </section>
 
       <section id="services" aria-labelledby="services-title">
@@ -435,7 +441,10 @@
           <button class="filter" aria-pressed="true" data-filter="all">すべて</button>
           <button class="filter" aria-pressed="false" data-filter="business">法人向け</button>
           <button class="filter" aria-pressed="false" data-filter="life">個人向け</button>
+          <button class="filter" aria-pressed="false" data-filter="cost">経費削減</button>
+          <button class="filter" aria-pressed="false" data-filter="sales">売上拡大</button>
         </div>
+        <p class="filter-note" id="filterNote" aria-live="polite"></p>
         <div class="grid" id="grid"></div>
         <noscript><p class="desc">サービス一覧の表示には JavaScript を使っています。ブラウザの設定で JavaScript を有効にしてご覧ください。</p></noscript>
       </section>
@@ -802,9 +811,13 @@
       return `background-image:${overlay ? overlay + ',' : ''}url('${path}'),linear-gradient(135deg,var(--tint-a,#eee),var(--tint-b,#ddd));`;
     }
 
+    // 「経費削減」「売上拡大」の切り口に入るサービス
+    const THEMES = {cost:['pay','oil','grease','clean','energy'], sales:['tax','aio']};
+    const themesOf = id => Object.keys(THEMES).filter(t=>THEMES[t].includes(id));
+
     function renderServices(){
       grid.innerHTML = services.map((s,i)=>`
-        <article class="service" data-category="${esc(s.category.join(' '))}" style="--accent:${esc(s.accent)};--tint-a:${esc(s.tintA)};--tint-b:${esc(s.tintB)}">
+        <article class="service" data-category="${esc([...s.category, ...themesOf(s.id)].join(' '))}" style="--accent:${esc(s.accent)};--tint-a:${esc(s.tintA)};--tint-b:${esc(s.tintB)}">
           <div class="visual${photoStyle(s.image) ? ' has-photo' : ''}${s.badge ? ' has-badge' : ''}"${photoStyle(s.image) ? ` data-photo="${esc(s.image)}"` : ''}>
             <div class="visual-inner">
               <span class="index">${String(i+1).padStart(2,'0')}</span>
@@ -860,12 +873,32 @@
 
     renderServices();
 
+    // 一覧の絞り込み（下のボタンと、最初の画面の右側のカードの両方から使う）
+    const FILTER_LABELS = {all:'すべて', business:'法人向け', life:'個人向け', cost:'経費削減', sales:'売上拡大'};
+    function applyFilter(key){
+      if(!FILTER_LABELS[key]) key = 'all';
+      document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.filter===key)));
+      let shown = 0;
+      document.querySelectorAll('.service').forEach(card=>{
+        card.hidden = key !== 'all' && !card.dataset.category.split(' ').includes(key);
+        if(!card.hidden) shown++;
+      });
+      const note = document.getElementById('filterNote');
+      if(note) note.textContent = key === 'all' ? '' : `「${FILTER_LABELS[key]}」のサービス ${shown}件を表示しています。`;
+    }
     document.querySelectorAll('.filter').forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed', String(x===btn)));
-        document.querySelectorAll('.service').forEach(card=>{
-          card.hidden = btn.dataset.filter !== 'all' && !card.dataset.category.split(' ').includes(btn.dataset.filter);
-        });
+      btn.addEventListener('click',()=>applyFilter(btn.dataset.filter));
+    });
+    document.querySelectorAll('[data-goto-filter]').forEach(link=>{
+      link.addEventListener('click',e=>{
+        e.preventDefault();
+        const key = link.dataset.gotoFilter;
+        applyFilter(key);
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('services').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+        // キーボードで操作した方が、そのまま一覧を選べるように押されたボタンへ移す
+        const target = document.querySelector(`.filter[data-filter="${key}"]`);
+        if(target) target.focus({preventScroll:true});
       });
     });
 
