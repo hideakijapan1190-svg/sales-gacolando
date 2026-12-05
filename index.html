@@ -55,7 +55,14 @@
     .hero{display:grid;grid-template-columns:1.45fr .95fr;gap:38px;align-items:center;padding:62px 0 52px}
     .eyebrow{margin:0 0 16px;font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold);font-weight:800}
     h1{margin:0 0 18px;font-size:clamp(31px,4.5vw,52px);line-height:1.35;letter-spacing:.04em}
-    h1 span{color:#87663a}
+    h1 .c{color:#87663a}
+    /* 見出しは言葉の区切りで折り返す（「まで。」だけが次の行に落ちないように） */
+    h1 .l{display:inline-block}
+    .hero > div:first-child{container-type:inline-size}
+    @supports (width:1cqi){
+      .hero h1{font-size:min(52px,7.5cqi)}
+      .hero h1 .l{white-space:nowrap}
+    }
     .desc{margin:0 0 24px;max-width:600px;color:var(--muted);font-size:14px}
     .person{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
     .person strong{font-size:18px;letter-spacing:.12em}
@@ -394,7 +401,7 @@
       <section class="hero">
         <div>
           <p class="eyebrow">Personal Service Portfolio</p>
-          <h1>ビジネスから暮らしまで。<br><span>人とサービスをつなぎ、新たな価値を創出する。</span></h1>
+          <h1><span class="l">ビジネスから暮らしまで。</span><br><span class="c"><span class="l">人とサービスをつなぎ、</span><span class="l">新たな価値を創出する。</span></span></h1>
           <p class="desc">企業のコスト削減・売上拡大・集客支援から、車・旅行・転職・引越しなどのライフサービス、紹介のお仕事まで。松山英照が、課題やニーズに合わせてご紹介できるサービスをまとめています。</p>
           <a class="primary" href="#services">ご紹介できるサービスを見る <span aria-hidden="true">↓</span></a>
           <div class="person">
