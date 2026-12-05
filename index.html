@@ -67,16 +67,19 @@
     .person{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
     .person strong{font-size:18px;letter-spacing:.12em}
     .person span{font-size:10px;letter-spacing:.14em;color:var(--muted)}
-    .heroart{position:relative;aspect-ratio:1.08;border-radius:44px;background:radial-gradient(circle at 42% 40%,#fff 0,#efe6d5 72%,#e6ddcb 100%);border:1px solid #eadfca;display:grid;place-items:center;overflow:hidden}
-    .heroart:before,.heroart:after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(154,120,65,.18)}
-    .heroart:before{width:76%;height:76%}
-    .heroart:after{width:52%;height:52%}
-    .hero-grid{position:absolute;inset:18px 18px 62px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
-    .mini-card{background:rgba(255,255,255,.72);backdrop-filter:blur(2px);border:1px solid rgba(154,120,65,.16);border-radius:18px;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px rgba(17,34,39,.06)}
+    /* 右側: 写真つきの4枚のカード（写真はスマホでは読み込まない） */
+    .heroart{border-radius:36px;background:#efe7d8;border:1px solid #eadfca;padding:16px}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini-card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 20px rgba(17,34,39,.06)}
+    .mini-card .ph{aspect-ratio:16/9;background:#e3dac9 center/cover no-repeat}
+    .mini-card .ph.cost{background-image:url(images/hero/cost.jpg)}
+    .mini-card .ph.sales{background-image:url(images/hero/sales.jpg)}
+    .mini-card .ph.corporate{background-image:url(images/hero/corporate.jpg)}
+    .mini-card .ph.personal{background-image:url(images/hero/personal.jpg)}
+    .mini-card .body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:3px}
     .mini-card .no{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
-    .mini-card strong{display:block;font-size:13px;line-height:1.45}
+    .mini-card strong{display:block;font-size:15px;line-height:1.4}
     .mini-card small{color:var(--muted);font-size:11px;line-height:1.5}
-    .hero-badge{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#17313a;color:#fff;border-radius:999px;padding:8px 14px;font-size:10px;font-weight:800;letter-spacing:.14em}
     .sectionhead{border-top:1px solid var(--line);padding-top:30px;display:flex;justify-content:space-between;gap:18px;align-items:flex-end}
     .sectionhead h2{margin:0;font-size:28px;letter-spacing:.03em}
     .sectionhead p{margin:0;color:var(--muted);font-size:13px;max-width:520px}
@@ -347,9 +350,11 @@
       .slide.cover,.slide.copy,.slide.cta,.slide.stat{align-items:center}
     }
     @media(max-width:1000px){
-      /* 中くらいの幅ではカードの文字で枠が埋まるため、飾りのラベルを外してカードを広く使う */
-      .hero-badge{display:none}
-      .hero-grid{inset:16px}
+      /* 中くらいの幅では右側のカードを詰めて、文字が窮屈にならないようにする */
+      .heroart{padding:12px;border-radius:28px}
+      .hero-grid{gap:10px}
+      .mini-card .body{padding:9px 10px 11px}
+      .mini-card strong{font-size:14px}
     }
     @media(max-width:940px){
       .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -411,12 +416,11 @@
         </div>
         <div class="heroart" aria-hidden="true">
           <div class="hero-grid">
-            <div class="mini-card"><span class="no">SERVICE 01</span><strong>経費削減</strong><small>決済・油・清掃などの固定コスト見直し</small></div>
-            <div class="mini-card"><span class="no">SERVICE 02</span><strong>売上拡大</strong><small>免税・AI検索対策などの集客支援</small></div>
-            <div class="mini-card"><span class="no">SERVICE 03</span><strong>法人提案</strong><small>店舗・施設・経営者向けの導入相談</small></div>
-            <div class="mini-card"><span class="no">SERVICE 04</span><strong>個人向け</strong><small>車・転職・引越しなど暮らしのご相談</small></div>
+            <div class="mini-card"><div class="ph cost"></div><div class="body"><span class="no">SERVICE 01</span><strong>経費削減</strong><small>決済・油・清掃・電気代などのコスト見直し</small></div></div>
+            <div class="mini-card"><div class="ph sales"></div><div class="body"><span class="no">SERVICE 02</span><strong>売上拡大</strong><small>免税・AI検索対策などの集客支援</small></div></div>
+            <div class="mini-card"><div class="ph corporate"></div><div class="body"><span class="no">SERVICE 03</span><strong>法人提案</strong><small>店舗・施設・経営者向けの導入相談</small></div></div>
+            <div class="mini-card"><div class="ph personal"></div><div class="body"><span class="no">SERVICE 04</span><strong>個人向け</strong><small>車・転職・引越しなど暮らしのご相談</small></div></div>
           </div>
-          <div class="hero-badge">SALES GACOLANDO</div>
         </div>
       </section>
 
