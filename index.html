@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RkELvq0LFmCIjN16ZWahZyI4Yj73/Dsq8E6tk16U7do='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OlyzH6m+bNnzdbsg7F63ESk21lwF3p1tU5AlF8SynBs='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -131,6 +131,17 @@
     .sales-line strong{display:block;font-size:10px;letter-spacing:.12em;color:#f1d8a4;margin-bottom:4px;text-transform:uppercase}
     /* 写真を設定したとき：写真が読めない場合は下の色の帯がそのまま見える */
     .visual.has-photo,.story-card.has-photo{background-size:cover;background-position:center}
+    .visual.has-photo{height:158px}
+    .visual.has-photo.has-badge{height:auto;min-height:158px}
+    .visual.has-photo:before,.visual.has-photo:after{display:none}
+    .visual.has-photo h3{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+    .visual.has-photo p{color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+    .visual.has-photo .index{background:rgba(255,255,255,.88)}
+    .slide.cover.has-photo{background-size:cover;background-position:center}
+    .cover.has-photo .slide-deco{display:none}
+    .cover.has-photo .eng{color:#fff;opacity:.92}
+    .cover.has-photo h2,.cover.has-photo .cover-catch{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+    .cover.has-photo .scroll-hint{color:rgba(255,255,255,.85)}
     /* 試算例の帯があるカードは、中身に合わせて色の帯を伸ばす */
     .visual.has-badge{height:auto;min-height:138px}
     .visual-badge{display:inline-block;margin-top:8px;background:rgba(255,255,255,.86);color:#0c4f63;border-radius:10px;padding:5px 9px;font-size:10px;font-weight:800;line-height:1.5}
@@ -477,6 +488,7 @@
     const services = [
       {
         id:'tax',
+        image:'images/tax/card.webp', cover:'images/tax/cover.webp',
         name:'日本免税システム',
         eng:'TAX FREE',
         tag:'免税・インバウンド',
@@ -503,6 +515,7 @@
       },
       {
         id:'pay',
+        image:'images/pay/card.jpg', cover:'images/pay/cover.jpg',
         name:'IntaPay キャッシュレス決済',
         eng:'CASHLESS',
         tag:'決済・手数料削減',
@@ -524,6 +537,7 @@
       },
       {
         id:'oil',
+        image:'images/oil/card.webp', cover:'images/oil/cover.webp',
         name:'食用油濾過システム',
         eng:'OIL FILTRATION',
         tag:'飲食店・油代削減',
@@ -545,6 +559,7 @@
       },
       {
         id:'grease',
+        image:'images/grease/card.webp', cover:'images/grease/cover.webp',
         name:'グリストラップ清掃',
         eng:'GREASE TRAP',
         tag:'清掃費・衛生管理',
@@ -580,6 +595,7 @@
       },
       {
         id:'clean',
+        image:'images/clean/card.jpg', cover:'images/clean/cover.jpg',
         name:'環境型除菌洗浄剤',
         eng:'ECO CLEANING',
         tag:'洗浄・除菌・環境配慮',
@@ -598,6 +614,7 @@
       },
       {
         id:'aio',
+        image:'images/aio/card.jpg', cover:'images/aio/cover.jpg',
         name:'AIO・AI検索対策',
         eng:'AI OPTIMIZATION',
         tag:'集客・AI検索',
@@ -627,6 +644,7 @@
       },
       {
         id:'car',
+        image:'images/car/card.webp', cover:'images/car/cover.webp',
         name:'車の購入・買取・リース',
         eng:'MOBILITY',
         tag:'車関連全般',
@@ -645,6 +663,7 @@
       },
       {
         id:'resort',
+        image:'images/resort/card.webp', cover:'images/resort/cover.webp',
         name:'リゾートクラブ会員権',
         eng:'RESORT CLUB',
         tag:'旅行・余暇',
@@ -664,13 +683,13 @@
       {
         // 写真を入れるときは image（一覧カード）と stories の image に「images/energy/〜.webp」などを書く。空なら色の帯で表示
         id:'energy',
+        image:'images/energy/card.webp', cover:'images/energy/cover.webp',
         name:'電気代コストカット',
         eng:'ENERGY COST OPTIMIZATION',
         tag:'経費削減・省エネ',
         category:['business'],
         accent:'#0b7a6e',
         tintA:'#d6f3ea', tintB:'#d2e3fa',
-        image:'',
         badge:['試算例：電気代 月50万円・20%削減で ','年間120万円','の削減'],
         catch:'毎月発生する電気代を、削減できる経費へ。',
         desc:'電気代の高騰が続く中、電力コストを見直し、継続的な経費削減を目指す省エネソリューションです。',
@@ -690,6 +709,7 @@
       },
       {
         id:'career',
+        image:'images/career/card.webp', cover:'images/career/cover.webp',
         name:'転職支援サービス',
         eng:'CAREER SUPPORT',
         tag:'転職・キャリア',
@@ -713,6 +733,7 @@
       },
       {
         id:'move',
+        image:'images/move/card.webp', cover:'images/move/cover.webp',
         name:'住まい探し・引越しサポート',
         eng:'MOVING SUPPORT',
         tag:'住まい・引越し',
@@ -731,6 +752,7 @@
       },
       {
         id:'ubereats',
+        image:'images/ubereats/card.webp', cover:'images/ubereats/cover.webp',
         name:'Uber Eats 見込顧客紹介',
         eng:'REFERRAL PARTNER',
         tag:'紹介・副収入',
@@ -772,7 +794,7 @@
     function renderServices(){
       grid.innerHTML = services.map((s,i)=>`
         <article class="service" data-category="${esc(s.category.join(' '))}" style="--accent:${esc(s.accent)};--tint-a:${esc(s.tintA)};--tint-b:${esc(s.tintB)}">
-          <div class="visual${photoStyle(s.image) ? ' has-photo' : ''}${s.badge ? ' has-badge' : ''}" style="${photoStyle(s.image, 'linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55))')}">
+          <div class="visual${photoStyle(s.image) ? ' has-photo' : ''}${s.badge ? ' has-badge' : ''}"${photoStyle(s.image) ? ` data-photo="${esc(s.image)}"` : ''}>
             <div class="visual-inner">
               <span class="index">${String(i+1).padStart(2,'0')}</span>
               <h3>${esc(s.eng)}</h3>
@@ -792,6 +814,17 @@
           </div>
         </article>
       `).join('');
+      lazyPhotos();
+    }
+
+    // 一覧カードの写真は、画面に近づいたときに読み込む（最初の表示を軽くするため）
+    const CARD_SHADE = 'linear-gradient(180deg,rgba(10,22,28,.08) 20%,rgba(10,22,28,.74))';
+    function lazyPhotos(){
+      const items = [...grid.querySelectorAll('.visual[data-photo]')];
+      const show = el => { el.style.cssText = photoStyle(el.dataset.photo, CARD_SHADE); el.removeAttribute('data-photo'); };
+      if(!('IntersectionObserver' in window)){ items.forEach(show); return; }
+      const io = new IntersectionObserver(entries => entries.forEach(en => { if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } }), {rootMargin:'300px 0px'});
+      items.forEach(el => io.observe(el));
     }
 
     function openDialog(d){
@@ -842,7 +875,8 @@
       const chips = [s.tag, s.category.includes('business') ? '法人向け' : '', s.category.includes('life') ? '個人向け' : ''].filter(Boolean)
         .map(x=>`<span class="chip">${esc(x)}</span>`).join('');
       const badge = s.badge ? `<div class="cover-badge reveal" style="--d:.32s">${s.badge.map((x,k)=>k===1?`<b>${esc(x)}</b>`:esc(x)).join('')}</div>` : '';
-      return `<section class="slide cover" data-label="表紙">
+      const coverPhoto = photoStyle(s.cover, 'linear-gradient(100deg,rgba(8,18,24,.82) 0%,rgba(8,18,24,.55) 55%,rgba(8,18,24,.25))');
+      return `<section class="slide cover${coverPhoto ? ' has-photo' : ''}" data-label="表紙"${coverPhoto ? ` style="${coverPhoto}"` : ''}>
         <span class="slide-deco" style="width:460px;height:460px;right:-140px;top:-120px"></span>
         <span class="slide-deco" style="width:220px;height:220px;left:-70px;bottom:-60px"></span>
         <div class="slide-in">
