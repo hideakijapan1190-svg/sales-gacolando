@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yt3i3Z+SV70Uo7Cs5p4Rg45u03cOIisXEH+VUS4U4Kk='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJc5zFYBcdmFrZAwxs3k0yftD00zlTbkKoGTat8TvCE='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -316,6 +316,7 @@
     .brand-group li small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
     .brand-group li.wide{flex-basis:100%}
     .bars{margin:0;background:#fbfaf6;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .slide h2,.slide h3,.cover p{word-break:auto-phrase}
     .bars figcaption{font-size:14px;font-weight:800;color:#15323a;margin-bottom:14px;line-height:1.5;word-break:auto-phrase}
     .bar{display:grid;grid-template-columns:82px 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
     .bar:last-child{margin-bottom:0}
@@ -729,28 +730,28 @@
       {
         // 写真を入れるときは image（一覧カード）と stories の image に「images/energy/〜.webp」などを書く。空なら色の帯で表示
         id:'energy',
-        image:'images/energy/card.webp', cover:'images/energy/cover.webp',
-        name:'電気代コストカット',
-        eng:'ENERGY COST OPTIMIZATION',
-        tag:'経費削減・省エネ',
-        category:['business'],
+        image:'images/energy/card-sticker.jpg', cover:'images/energy/cover-sticker.jpg',
+        name:'節電カード',
+        eng:'ENERGY SAVING CARD',
+        tag:'電気代対策・省エネ',
+        category:['business','life'],
         accent:'#0b7a6e',
         tintA:'#d6f3ea', tintB:'#d2e3fa',
-        badge:['試算例：電気代 月50万円・20%削減で ','年間120万円','の削減'],
-        catch:'毎月発生する電気代を、削減できる経費へ。',
-        desc:'電気代の高騰が続く中、電力コストを見直し、継続的な経費削減を目指す省エネソリューションです。',
-        points:['毎月の電気代を削減','固定費の削減が続き、利益の改善に','省エネで環境にも配慮','年間・中長期で積み上がる経費削減'],
-        target:'飲食店、ホテル・宿泊施設、工場・製造業、商業施設、スーパーマーケット、オフィス、医療・介護施設など、電気代の負担が大きい事業者さま',
+        badge:['工事不要・電源不要 ','貼るだけ',''],
+        catch:'工事も電源もいらない、ブレーカーに貼る電気代対策カード。',
+        desc:'ご自宅やオフィスのブレーカーに貼って使う、カード型の電気代対策商品です。大掛かりな工事や電源は必要ありません。',
+        points:['工事不要','電源不要','取り付けは貼るだけで簡単','ご自宅にもオフィスにも'],
+        target:'電気代が気になるご家庭、飲食店、ホテル・宿泊施設、工場、商業施設、オフィス、医療・介護施設など',
         stories:[
-          {title:'毎月の電気代、当たり前の経費だと思っていませんか？',lead:'電気代は毎月発生し続ける経費だからこそ、一度の見直しが中長期的な利益改善につながります。',bullets:['毎月かならず発生する固定費','一度見直せば、その効果が毎月続く','値上がりが続く今こそ見直しどき'],image:''},
-          {title:'電気代が20%下がったら',stats:{
-            premise:'月間電気代 50万円・削減率20%の場合',
-            items:[['月間削減額','10','万円'],['年間削減額','120','万円'],['5年間削減額','600','万円'],['10年間で','1,200','万円の削減']],
-            note:'※ 削減率20%、電気代一定と仮定したシミュレーションです。実際の削減効果は設備や使用環境によって異なります。導入費用等は含みません。'
+          {title:'取り付けは、ブレーカーに貼るだけ',lead:'カードを1枚、ブレーカーのある分電盤に貼って使います。大掛かりな工事はなく、電源につなぐ必要もありません。',bullets:['工事不要','電源不要','貼るだけの簡単取り付け'],image:'images/energy/panel.jpg',talk:'貼る位置や取り付け方は、ご相談のときにご案内します。'},
+          {title:'もし電気代が5%下がったら',stats:{
+            premise:'月間電気代 50万円・5%下がった場合の計算例',
+            items:[['月間','25,000','円'],['年間','30','万円'],['5年間','150','万円'],['10年間で','300','万円の差']],
+            note:'※ 電気代が一定と仮定した計算例で、節電カードの効果を示すものではありません。カードの代金は含みません。'
           },
           // 見る方が自分の電気代で試せるつまみ（円単位）
-          simulator:{min:100000,max:3000000,step:50000,value:500000,rates:[10,15,20],rate:20}},
-          {title:'売上を増やすだけが、利益を増やす方法ではない。',style:'copy',lead:'毎月発生する経費を見直すことで、企業の収益改善を目指します。',talk:'電気代の削減可能性について、まずはお気軽にご相談ください。',image:''}
+          simulator:{min:10000,max:3000000,step:10000,value:500000,rates:[5,10,15,20],rate:5}},
+          {title:'電気代は、毎月かならず出ていくお金。',style:'copy',lead:'毎月続く支払いだからこそ、小さな差も積み重なります。ご自宅やお店の電気代を、一度見直してみませんか。',talk:'電気の使用量が分かる明細をご用意いただくと、ご相談がスムーズです。',image:''}
         ]
       },
       {
@@ -995,9 +996,9 @@
     const yenOut = x => x < 100000 ? {n:Math.round(x).toLocaleString('ja-JP'), u:'円'} : {n:toMan(x), u:'万円'};
     // 試算つまみの種類。v=つまみの金額（円）、r=選んだ率（%）
     const SIMS = {
-      energy:{title:'御社の電気代で試してみる',
-        sub:'つまみを動かすと、削減の目安が変わります。選んだ削減率で、電気代が一定と仮定した目安です。実際の効果は設備や使用環境によって異なり、導入費用等は含みません。',
-        range:'毎月の電気代', choice:'削減率',
+      energy:{title:'ご自宅や会社の電気代で試してみる',
+        sub:'毎月の電気代と「何%下がったら」を選ぶと、差額を計算します。電気代が一定と仮定した計算で、節電カードの効果を示すものではありません。カードの代金は含みません。',
+        range:'毎月の電気代', choice:'もし下がったら',
         outs:[['m','毎月'],['y','1年で'],['y5','5年で'],['y10','10年で']],
         calc:(v,r)=>{ const m=v*r/100; return {m:yenOut(m), y:yenOut(m*12), y5:yenOut(m*60), y10:yenOut(m*120)}; }},
       fee:{title:'お店の売上で試してみる',
