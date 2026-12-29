@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FYtQ+Uuf/IeonmJA2WS+OTKtfy7G158D2RdWFgSeb5Y='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E/rEWdGWQm7YVAdUaf5E4pXPtQXe4ajJZnspgoEYP5c='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -750,9 +750,11 @@
         target:'電気代が気になるご家庭、飲食店、ホテル・宿泊施設、工場、商業施設、オフィス、医療・介護施設など',
         stories:[
           {title:'取り付けは、ブレーカーに貼るだけ',lead:'カードを1枚、ブレーカーのある分電盤に貼って使います。大掛かりな工事はなく、電源につなぐ必要もありません。',bullets:['工事不要','電源不要','貼るだけの簡単取り付け'],image:'images/energy/panel.jpg',talk:'貼る位置や取り付け方は、ご相談のときにご案内します。'},
-          {title:'もし電気代が10%下がったら',stats:{
+          {title:'もし電気代が10%下がったら',label:'もし電気代が下がったら',stats:{
+            // live：下のつまみと連動する文。{v}＝選んだ金額、{r}＝選んだ率。items の4つ目は連動する計算結果の名前
+            live:{title:'もし電気代が{r}%下がったら',premise:'月間電気代 {v}・{r}%下がった場合の計算例'},
             premise:'月間電気代 50万円・10%下がった場合の計算例',
-            items:[['月間','5','万円'],['3年間','180','万円'],['1年間で','60','万円の差']],
+            items:[['月間','50,000','円','m'],['3年間','180','万円','y3'],['1年間で','60','万円','y','の差']],
             note:'※ 電気代が一定と仮定した計算例で、節電カードの効果を示すものではありません。カードの代金は含みません。カードの有効期間は3年です（提供元の公表値）。'
           },
           // 見る方が自分の電気代で試せるつまみ（円単位）
@@ -982,16 +984,18 @@
     }
 
     function statSlide(story, idx){
-      const items = story.stats.items, hero = items[items.length-1];
-      const num = v => `<b data-count="${esc(String(v).replace(/,/g,''))}">${esc(v)}</b>`;
+      const items = story.stats.items, hero = items[items.length-1], live = story.stats.live || {};
+      const link = x => x[3] ? ` data-live="${esc(x[3])}"` : '', unit = x => esc((x[2]||'')+(x[4]||''));
+      const linkU = x => x[3] ? ` data-live-unit="${esc(x[3])}" data-suffix="${esc(x[4]||'')}"` : '';
+      const num = x => `<b data-count="${esc(String(x[1]).replace(/,/g,''))}"${link(x)}>${esc(x[1])}</b>`;
       const sim = story.simulator ? simHtml(story.simulator) : '';
-      return `<section class="slide stat" data-label="${esc(story.title)}">
+      return `<section class="slide stat" data-label="${esc(story.label||story.title)}">
         <div class="slide-in">
           <span class="kicker reveal">POINT ${pad2(idx+1)}｜${esc(story.kicker||'試算例')}</span>
-          <h3 class="reveal" style="--d:.06s">${esc(story.title)}</h3>
-          <p class="st-premise reveal" style="--d:.12s">${esc(story.stats.premise)}</p>
-          <div class="st-hero reveal" style="--d:.18s"><span class="lbl">${esc(hero[0])}</span><span class="num" data-count="${esc(String(hero[1]).replace(/,/g,''))}">${esc(hero[1])}</span><span class="unit">${esc(hero[2]||'')}</span></div>
-          <div class="st-cards">${items.slice(0,-1).map((x,i)=>`<div class="reveal" style="--d:${.26+i*.08}s"><span>${esc(x[0])}</span><span>${num(x[1])}<small>${esc(x[2]||'')}</small></span></div>`).join('')}</div>
+          <h3 class="reveal" style="--d:.06s"${live.title ? ` data-live-text="${esc(live.title)}"` : ''}>${esc(story.title)}</h3>
+          <p class="st-premise reveal" style="--d:.12s"${live.premise ? ` data-live-text="${esc(live.premise)}"` : ''}>${esc(story.stats.premise)}</p>
+          <div class="st-hero reveal" style="--d:.18s"><span class="lbl">${esc(hero[0])}</span><span class="num" data-count="${esc(String(hero[1]).replace(/,/g,''))}"${link(hero)}>${esc(hero[1])}</span><span class="unit"${linkU(hero)}>${unit(hero)}</span></div>
+          <div class="st-cards">${items.slice(0,-1).map((x,i)=>`<div class="reveal" style="--d:${.26+i*.08}s"><span>${esc(x[0])}</span><span>${num(x)}<small${linkU(x)}>${unit(x)}</small></span></div>`).join('')}</div>
           ${sim}
           <p class="st-note reveal" style="--d:.4s">${esc(story.stats.note)}</p>
         </div>
@@ -1238,6 +1242,7 @@
       if(reduceMotion || !isFinite(target)) return;
       const t0 = performance.now(), dur = 1200;
       const step = now => {
+        if(el.dataset.touched) return; // つまみを動かしたら、数え上げをやめて計算結果を優先する
         const k = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
         el.textContent = Math.round(target * eased).toLocaleString('ja-JP');
         if(k < 1) requestAnimationFrame(step);
@@ -1249,9 +1254,17 @@
       const T = SIMS[box.dataset.sim] || SIMS.energy;
       const range = box.querySelector('[data-sim-range]');
       let rate = Number(box.querySelector('[data-rate][aria-pressed="true"]').dataset.rate);
-      const draw = ()=>{
-        const v = Number(range.value), out = T.calc(v, rate);
-        box.querySelector('[data-sim-val]').textContent = T.valText ? T.valText(v) : toMan(v) + '万円';
+      const slide = box.closest('.slide');
+      // 同じページの大きな数字・見出しも、つまみの結果に合わせる
+      const drawLinked = (vText, out)=>{
+        slide.querySelectorAll('[data-live]').forEach(el=>{ el.dataset.touched = '1'; el.textContent = out[el.dataset.live].n; });
+        slide.querySelectorAll('[data-live-unit]').forEach(el=>{ el.textContent = out[el.dataset.liveUnit].u + el.dataset.suffix; });
+        slide.querySelectorAll('[data-live-text]').forEach(el=>{ el.textContent = el.dataset.liveText.replaceAll('{v}', vText).replaceAll('{r}', rate); });
+      };
+      const draw = first=>{
+        const v = Number(range.value), out = T.calc(v, rate), vText = T.valText ? T.valText(v) : toMan(v) + '万円';
+        box.querySelector('[data-sim-val]').textContent = vText;
+        if(first !== true) drawLinked(vText, out);
         Object.entries(out).forEach(([k,o])=>{
           box.querySelector(`[data-out="${k}"]`).textContent = o.n;
           box.querySelector(`[data-unit="${k}"]`).textContent = o.u;
@@ -1263,7 +1276,7 @@
         box.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed', String(x===btn)));
         draw();
       }));
-      draw();
+      draw(true);
     }
 
     function closeToc(){ deckToc.hidden = true; deckTocBtn.setAttribute('aria-expanded','false'); }
