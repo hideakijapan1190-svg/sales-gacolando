@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJc5zFYBcdmFrZAwxs3k0yftD00zlTbkKoGTat8TvCE='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o8rBSVBYhe9NjL1T7mgri9h4uPxo6wgED/bQm/dXPl8='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -733,25 +733,26 @@
         image:'images/energy/card-sticker.jpg', cover:'images/energy/cover-sticker.jpg',
         name:'節電カード',
         eng:'ENERGY SAVING CARD',
-        tag:'電気代対策・省エネ',
+        tag:'ご自宅・お店・会社に',
         category:['business','life'],
         accent:'#0b7a6e',
         tintA:'#d6f3ea', tintB:'#d2e3fa',
         badge:['工事不要・電源不要 ','貼るだけ',''],
-        catch:'工事も電源もいらない、ブレーカーに貼る電気代対策カード。',
-        desc:'ご自宅やオフィスのブレーカーに貼って使う、カード型の電気代対策商品です。大掛かりな工事や電源は必要ありません。',
+        catch:'工事も電源もいらない、ブレーカーに貼る節電カード。',
+        desc:'ご自宅やオフィスのブレーカーに貼って使う、カード型の商品です。大掛かりな工事や電源は必要ありません。',
         points:['工事不要','電源不要','取り付けは貼るだけで簡単','ご自宅にもオフィスにも'],
+        ctaText:'「節電カード」の内容・価格・取り付け方や、確認できている資料は、個別のご相談でご説明します。ご自宅の方も、お店や会社の方も、お気軽にお声がけください。',
         target:'電気代が気になるご家庭、飲食店、ホテル・宿泊施設、工場、商業施設、オフィス、医療・介護施設など',
         stories:[
           {title:'取り付けは、ブレーカーに貼るだけ',lead:'カードを1枚、ブレーカーのある分電盤に貼って使います。大掛かりな工事はなく、電源につなぐ必要もありません。',bullets:['工事不要','電源不要','貼るだけの簡単取り付け'],image:'images/energy/panel.jpg',talk:'貼る位置や取り付け方は、ご相談のときにご案内します。'},
           {title:'もし電気代が5%下がったら',stats:{
             premise:'月間電気代 50万円・5%下がった場合の計算例',
-            items:[['月間','25,000','円'],['年間','30','万円'],['5年間','150','万円'],['10年間で','300','万円の差']],
+            items:[['月間','25,000','円'],['5年間','150','万円'],['10年間','300','万円'],['1年間で','30','万円の差']],
             note:'※ 電気代が一定と仮定した計算例で、節電カードの効果を示すものではありません。カードの代金は含みません。'
           },
           // 見る方が自分の電気代で試せるつまみ（円単位）
           simulator:{min:10000,max:3000000,step:10000,value:500000,rates:[5,10,15,20],rate:5}},
-          {title:'電気代は、毎月かならず出ていくお金。',style:'copy',lead:'毎月続く支払いだからこそ、小さな差も積み重なります。ご自宅やお店の電気代を、一度見直してみませんか。',talk:'電気の使用量が分かる明細をご用意いただくと、ご相談がスムーズです。',image:''}
+          {title:'電気代は、毎月かならず出ていくお金。',style:'copy',lead:'まずは、いまの使用量と支払額を知ることから。商品の内容と確認できている資料は、ご相談のときに個別にご説明します。',talk:'電気の使用量が分かる明細をご用意いただくと、ご相談がスムーズです。',image:''}
         ]
       },
       {
@@ -1133,7 +1134,7 @@
         <div class="slide-in">
           <span class="kicker reveal" style="background:rgba(255,255,255,.14);color:#f1d8a4">CONTACT｜ご相談</span>
           <h3 class="reveal" style="--d:.08s">詳しくは、個別にご説明します。</h3>
-          <p class="reveal" style="--d:.16s">「${esc(s.name)}」の条件や効果は、御社の状況によって変わります。ここでご紹介したのは一部です。御社に合うかどうかを、個別のご相談でお伝えします。</p>
+          <p class="reveal" style="--d:.16s">${s.ctaText ? esc(s.ctaText) : `「${esc(s.name)}」の条件や効果は、御社の状況によって変わります。ここでご紹介したのは一部です。御社に合うかどうかを、個別のご相談でお伝えします。`}</p>
           <div class="cta-actions reveal" style="--d:.24s">
             <button class="primary" id="serviceContact">個別のご相談を申し込む</button>
             <button class="ghost" id="deckNextService" data-next="${esc(next.id)}">次のサービス「${esc(next.name)}」へ →</button>
