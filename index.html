@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o8rBSVBYhe9NjL1T7mgri9h4uPxo6wgED/bQm/dXPl8='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FYtQ+Uuf/IeonmJA2WS+OTKtfy7G158D2RdWFgSeb5Y='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -282,6 +282,11 @@
     .sim-rates button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800}
     .sim-rates button[aria-pressed="true"]{background:#11698f;border-color:#11698f;color:#fff}
     .sim-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    /* 箱の数が少ないときは、右を空けずに幅いっぱいに並べる */
+    @media(min-width:901px){
+      .sim-out:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+      .st-cards:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
     .sim-out div{background:#f1f8f7;border-radius:12px;padding:10px 12px}
     .sim-out span{display:block;font-size:11px;color:var(--muted);font-weight:700}
     .sim-out b{font-size:clamp(20px,2.6vw,28px);color:#0c4f63;font-variant-numeric:tabular-nums}
@@ -745,13 +750,13 @@
         target:'電気代が気になるご家庭、飲食店、ホテル・宿泊施設、工場、商業施設、オフィス、医療・介護施設など',
         stories:[
           {title:'取り付けは、ブレーカーに貼るだけ',lead:'カードを1枚、ブレーカーのある分電盤に貼って使います。大掛かりな工事はなく、電源につなぐ必要もありません。',bullets:['工事不要','電源不要','貼るだけの簡単取り付け'],image:'images/energy/panel.jpg',talk:'貼る位置や取り付け方は、ご相談のときにご案内します。'},
-          {title:'もし電気代が5%下がったら',stats:{
-            premise:'月間電気代 50万円・5%下がった場合の計算例',
-            items:[['月間','25,000','円'],['5年間','150','万円'],['10年間','300','万円'],['1年間で','30','万円の差']],
-            note:'※ 電気代が一定と仮定した計算例で、節電カードの効果を示すものではありません。カードの代金は含みません。'
+          {title:'もし電気代が10%下がったら',stats:{
+            premise:'月間電気代 50万円・10%下がった場合の計算例',
+            items:[['月間','5','万円'],['3年間','180','万円'],['1年間で','60','万円の差']],
+            note:'※ 電気代が一定と仮定した計算例で、節電カードの効果を示すものではありません。カードの代金は含みません。カードの有効期間は3年です（提供元の公表値）。'
           },
           // 見る方が自分の電気代で試せるつまみ（円単位）
-          simulator:{min:10000,max:3000000,step:10000,value:500000,rates:[5,10,15,20],rate:5}},
+          simulator:{min:10000,max:3000000,step:10000,value:500000,rates:[5,10,15,20],rate:10}},
           {title:'電気代は、毎月かならず出ていくお金。',style:'copy',lead:'まずは、いまの使用量と支払額を知ることから。商品の内容と確認できている資料は、ご相談のときに個別にご説明します。',talk:'電気の使用量が分かる明細をご用意いただくと、ご相談がスムーズです。',image:''}
         ]
       },
@@ -1000,8 +1005,8 @@
       energy:{title:'ご自宅や会社の電気代で試してみる',
         sub:'毎月の電気代と「何%下がったら」を選ぶと、差額を計算します。電気代が一定と仮定した計算で、節電カードの効果を示すものではありません。カードの代金は含みません。',
         range:'毎月の電気代', choice:'もし下がったら',
-        outs:[['m','毎月'],['y','1年で'],['y5','5年で'],['y10','10年で']],
-        calc:(v,r)=>{ const m=v*r/100; return {m:yenOut(m), y:yenOut(m*12), y5:yenOut(m*60), y10:yenOut(m*120)}; }},
+        outs:[['m','毎月'],['y','1年で'],['y3','3年で']],
+        calc:(v,r)=>{ const m=v*r/100; return {m:yenOut(m), y:yenOut(m*12), y3:yenOut(m*36)}; }},
       fee:{title:'お店の売上で試してみる',
         sub:'毎月のキャッシュレス決済の売上と、今の利益率を選ぶと、手数料3.24%と1.9%の差がどれだけ利益に効くかが分かります。',
         range:'毎月のキャッシュレス決済の売上', choice:'今の利益率',
