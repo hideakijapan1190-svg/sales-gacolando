@@ -87,9 +87,21 @@
     .mini-card strong{display:block;font-size:15px;line-height:1.4}
     .mini-card small{color:var(--muted);font-size:11px;line-height:1.5}
     /* 3つの入口（最初の画面の小さな案内） */
-    .gates{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-    .gates button{border:1px solid #d9c9a8;background:#fffdf8;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:700}
-    .gates button:hover{background:#f2e2c3}
+    /* 最初の画面の3つの入口。せまい幅では横長の段、広い幅では3枚並びにする */
+    .gates{display:grid;gap:10px;margin-top:22px}
+    .gates button{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;text-align:left;min-height:76px;padding:14px 16px;border:1.5px solid #cdb588;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(17,34,39,.07);transition:transform .15s,box-shadow .15s}
+    .gates button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,34,39,.14)}
+    .gates strong{font-size:16px;line-height:1.45;word-break:auto-phrase}
+    .gates small{grid-column:1;font-size:12px;line-height:1.55;color:var(--muted);word-break:auto-phrase}
+    .gates .arrow{grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold-soft);color:#1f3138;font-weight:800}
+    .gates .main{background:#1f3138;border-color:#1f3138;color:#fff}
+    .gates .main small{color:#d3dcde}
+    @container (min-width:520px){
+      .gates{grid-template-columns:repeat(3,1fr)}
+      .gates button{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;row-gap:5px;align-items:start;padding:16px}
+      .gates .arrow{grid-column:1;grid-row:3;justify-self:end;width:30px;height:30px}
+    }
+    @media(prefers-reduced-motion:reduce){.gates button{transition:none}.gates button:hover{transform:none}}
     /* 経費の一括シミュレーターへの入口 */
     .simgate{position:relative;overflow:hidden;border-radius:var(--radius);margin:0 0 44px;padding:38px 36px;color:#fff;background:#12343a}
     .simgate img{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
@@ -564,9 +576,9 @@
           <p class="desc">企業のコスト削減・売上拡大・集客支援から、車・旅行・転職・引越しなどのライフサービス、紹介のお仕事まで。松山英照が、課題やニーズに合わせてご紹介できるサービスをまとめています。</p>
           <a class="primary" href="#services">ご紹介できるサービスを見る <span aria-hidden="true">↓</span></a>
           <div class="gates" role="group" aria-label="ご相談・ご紹介の入口">
-            <button type="button" data-contact-mode="self">相談したい</button>
-            <button type="button" data-contact-mode="refer">知人・取引先に紹介したい</button>
-            <button type="button" data-contact-mode="partner">業務提携の相談</button>
+            <button type="button" class="main" data-contact-mode="self"><strong>相談したい</strong><small>サービスの導入や経費の見直しを相談</small><span class="arrow" aria-hidden="true">→</span></button>
+            <button type="button" data-contact-mode="refer"><strong>知人・取引先に紹介したい</strong><small>送るための文章を自動で作成</small><span class="arrow" aria-hidden="true">→</span></button>
+            <button type="button" data-contact-mode="partner"><strong>業務提携の相談</strong><small>継続的なご紹介や営業での連携</small><span class="arrow" aria-hidden="true">→</span></button>
           </div>
           <div class="person">
             <strong>松山 英照</strong>
