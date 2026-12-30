@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OYUjHVcCEDUEOqjRXpW9RkscxXCjtzaAeODvoBzobbg='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g97zoZb6BeV0PYurLliOVXoL4gwlFjbQLEbbWyA4xE4='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -86,6 +86,106 @@
     .mini-card .no{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
     .mini-card strong{display:block;font-size:15px;line-height:1.4}
     .mini-card small{color:var(--muted);font-size:11px;line-height:1.5}
+    /* 3つの入口（最初の画面の小さな案内） */
+    .gates{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .gates button{border:1px solid #d9c9a8;background:#fffdf8;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:700}
+    .gates button:hover{background:#f2e2c3}
+    /* 経費の一括シミュレーターへの入口 */
+    .simgate{position:relative;overflow:hidden;border-radius:var(--radius);margin:0 0 44px;padding:38px 36px;color:#fff;background:#12343a}
+    .simgate img{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+    .simgate > div{position:relative;max-width:640px}
+    .simgate .eyebrow{color:#e9d8b3;margin-bottom:10px}
+    .simgate h2{margin:0 0 10px;font-size:clamp(23px,3.4vw,34px);line-height:1.45;word-break:auto-phrase}
+    .simgate p.sg-lead{margin:0 0 20px;color:#d3dcde;font-size:14px}
+    .simgate ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}
+    .simgate li{border:1px solid rgba(233,216,179,.5);border-radius:999px;padding:4px 13px;font-size:12px;font-weight:700;color:#f3e7cc}
+    /* シミュレーターの画面 */
+    .modal-title{word-break:auto-phrase}
+    .dialog.simdlg{width:min(1080px,calc(100% - 26px))}
+    .sd-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+    .sd-intro{margin:-2px 0 14px;color:var(--muted);font-size:13px}
+    .sd-tools{display:flex;gap:8px;margin:0 0 14px}
+    .sd-tools button,.sd-rates button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800}
+    .sd-item{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:15px 16px;margin:0 0 12px;background:#fff}
+    .sd-item h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .sd-item h3 small{font-size:11px;color:var(--muted);font-weight:700}
+    .sd-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:8px}
+    .sd-field > span{font-size:12px;font-weight:800}
+    .sd-num{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+    .sd-num input{width:128px;border:1px solid #cfc8b8;border-radius:9px;padding:9px 10px;font-size:16px;font-weight:700;text-align:right;background:#fff;color:inherit;font-variant-numeric:tabular-nums}
+    .sd-field input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:#11698f}
+    .sd-rates{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+    .sd-rates button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .sd-note{margin:8px 0 0;font-size:11px;line-height:1.65;color:var(--muted)}
+    .sd-cost{margin-top:8px;font-size:12px}
+    .sd-cost summary{cursor:pointer;font-weight:700;color:#7a5f33;padding:4px 0}
+    .sd-cost .sd-num{justify-content:space-between;margin-top:6px}
+    .sd-result{position:sticky;top:14px;border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(155deg,#0f3b35 0%,#17313a 70%,#1b3150 100%);padding:24px 22px}
+    .sd-result .lbl{margin:0;font-size:13px;font-weight:800;color:#e9d8b3}
+    .sd-year{margin:2px 0 4px;font-family:'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP',serif;font-weight:700;color:#f3dca6;line-height:1.1;font-size:clamp(52px,8vw,84px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .sd-year small{font-size:.32em;margin-left:6px;color:#fff}
+    .sd-month{margin:0 0 6px;font-size:15px;font-weight:700}
+    .sd-warn{margin:0 0 12px;font-size:11px;line-height:1.7;color:#cfe0de}
+    .sd-bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.14);margin:12px 0}
+    .sd-bar i{display:block;height:100%;background:var(--c);transition:width .25s ease}
+    .sd-rows{list-style:none;margin:0 0 14px;padding:0}
+    .sd-rows li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:13px}
+    .sd-rows li::before{content:'';width:12px;height:12px;border-radius:4px;background:var(--c)}
+    .sd-rows b{font-variant-numeric:tabular-nums}
+    .sd-rows .sub{grid-column:2;font-size:11px;color:#cfe0de}
+    .sd-rows button{border:0;background:transparent;color:#f3dca6;font-size:12px;font-weight:800;padding:8px 0 8px 12px;text-align:right}
+    .sd-net{border:1px solid rgba(233,216,179,.5);border-radius:12px;padding:11px 13px;margin:0 0 14px;font-size:12px;line-height:1.7}
+    .sd-net b{display:block;font-size:20px;color:#f3dca6}
+    .sd-actions{display:grid;gap:8px}
+    .sd-actions .secondary{color:var(--ink)}
+    .sd-actions button:disabled{opacity:.45;cursor:default}
+    .sd-result .status{color:#cfe0de}
+    .sd-foot{display:none}
+    /* 相談の3つの入口 */
+    .contact.contact3{display:block}
+    .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+    .way{display:flex;flex-direction:column;gap:5px;text-align:left;border:1px solid rgba(233,216,179,.45);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;padding:18px}
+    .way:hover{background:rgba(255,255,255,.13)}
+    .way .no{font-size:11px;font-weight:800;letter-spacing:.12em;color:#e9d8b3}
+    .way strong{font-size:16px;line-height:1.5;word-break:auto-phrase}
+    .way small{flex:1;font-size:12px;line-height:1.65;color:#d3dcde}
+    .way .go{font-size:12px;font-weight:800;color:#f3dca6}
+    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px;clear:both}
+    .modes button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font-size:12px;font-weight:800;line-height:1.4}
+    .modes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .field-label{display:block;margin:14px 0 0;font-size:13px;font-weight:800}
+    #contactDialog .checks{margin-top:8px}
+    .ref-select{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:11px;font-size:16px;color:inherit;font-family:inherit}
+    #messageLabel{display:block;margin:14px 0 6px}
+    /* 業界の選択カード */
+    .ind-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:18px 0 16px}
+    .ind-tab{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 13px;text-align:left;display:flex;flex-direction:column;gap:2px}
+    .ind-tab b{font-size:13px;line-height:1.45;word-break:auto-phrase}
+    .ind-tab small{font-size:11px;color:var(--muted);line-height:1.5}
+    .ind-tab:hover{border-color:var(--gold)}
+    .ind-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .ind-tab[aria-pressed="true"] small{color:#e9d8b3}
+    .ind-btns{display:flex;flex-wrap:wrap;gap:8px}
+    .ind-foot .secondary{background:#fffdf8}
+    @media(max-width:860px){
+      .sd-grid{grid-template-columns:1fr}
+      .sd-result{position:static}
+      .sd-foot{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#12342f;color:#fff;padding:11px 16px;z-index:2}
+      .sd-foot span{font-size:11px;line-height:1.4}
+      .sd-foot b{display:block;font-size:19px;color:#f3dca6;font-variant-numeric:tabular-nums}
+      .sd-foot .primary{padding:11px 14px;flex:none}
+    }
+    @media(max-width:720px){
+      .simgate{padding:28px 20px;margin-bottom:34px}
+      .simgate img{width:100%;opacity:.22;-webkit-mask-image:none;mask-image:none}
+      .simgate .primary{width:100%}
+      .ways{grid-template-columns:1fr}
+      .ind-tabs{grid-template-columns:1fr 1fr}
+      .ind-btns{width:100%}
+      .modes button{font-size:11px}
+    }
+    @media(max-width:720px){.ind-foot .secondary{width:100%}}
+    @media(prefers-reduced-motion:reduce){.sd-bar i{transition:none}}
     /* 業界別おすすめ: 業界のボタンを押すと、下の欄が入れ替わる */
     .industry{margin-bottom:40px}
     .ind-panel{background:#efe7d8;border:1px solid #eadfca;border-radius:var(--radius);padding:22px}
@@ -463,6 +563,11 @@
           <h1><span class="l">ビジネスから暮らしまで。</span><br><span class="c"><span class="l">人とサービスをつなぎ、</span><span class="l">新たな価値を創出する。</span></span></h1>
           <p class="desc">企業のコスト削減・売上拡大・集客支援から、車・旅行・転職・引越しなどのライフサービス、紹介のお仕事まで。松山英照が、課題やニーズに合わせてご紹介できるサービスをまとめています。</p>
           <a class="primary" href="#services">ご紹介できるサービスを見る <span aria-hidden="true">↓</span></a>
+          <div class="gates" role="group" aria-label="ご相談・ご紹介の入口">
+            <button type="button" data-contact-mode="self">相談したい</button>
+            <button type="button" data-contact-mode="refer">知人・取引先に紹介したい</button>
+            <button type="button" data-contact-mode="partner">業務提携の相談</button>
+          </div>
           <div class="person">
             <strong>松山 英照</strong>
             <span>HIDEAKI MATSUYAMA</span>
@@ -478,6 +583,16 @@
         </nav>
       </section>
 
+      <section class="simgate" id="cost" aria-labelledby="cost-title">
+        <img src="images/hero/cost.jpg" alt="" loading="lazy" decoding="async">
+        <div>
+          <p class="eyebrow">Cost Check</p>
+          <h2 id="cost-title">あなたのお店の経費、もっと削減できるかもしれません。</h2>
+          <p class="sg-lead">電気代・油代・決済手数料・清掃費をまとめてチェック。</p>
+          <button type="button" class="primary" id="simOpen">まとめて試算してみる <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
       <section id="industry" class="industry" aria-labelledby="industry-title" hidden>
         <div class="sectionhead">
           <div>
@@ -485,7 +600,7 @@
             <p>お仕事に近い業界を選ぶと、合いそうなサービスをご覧いただけます。</p>
           </div>
         </div>
-        <div class="filters" id="indTabs" role="group" aria-label="業界を選ぶ"></div>
+        <div class="ind-tabs" id="indTabs" role="group" aria-label="業界を選ぶ"></div>
         <div class="ind-panel" id="indPanel" aria-live="polite"></div>
       </section>
 
@@ -508,13 +623,17 @@
         <noscript><p class="desc">サービス一覧の表示には JavaScript を使っています。ブラウザの設定で JavaScript を有効にしてご覧ください。</p></noscript>
       </section>
 
-      <section class="contact" id="contact">
+      <section class="contact contact3" id="contact">
         <div>
           <p style="color:#e9d8b3;margin:0 0 6px">Contact</p>
           <h2>まずは、お気軽にご相談ください。</h2>
           <p>ご自身のご相談はもちろん、ご友人やお取引先へのご紹介でもお気軽にどうぞ。</p>
         </div>
-        <button class="primary" id="contactBtn">気になるサービスを相談する <span aria-hidden="true">↗</span></button>
+        <div class="ways">
+          <button type="button" class="way" data-contact-mode="self"><span class="no">01</span><strong>自分・自社の相談をしたい</strong><small>気になるサービスの導入や、経営の課題についてご相談いただけます。</small><span class="go">相談する <span aria-hidden="true">↗</span></span></button>
+          <button type="button" class="way" data-contact-mode="refer"><span class="no">02</span><strong>知人・取引先に紹介したい</strong><small>紹介の文章を自動で作ります。詳しい説明は松山英照がお引き受けします。</small><span class="go">紹介する <span aria-hidden="true">↗</span></span></button>
+          <button type="button" class="way" data-contact-mode="partner"><span class="no">03</span><strong>パートナー・業務提携の相談</strong><small>継続的なご紹介や、営業での連携をお考えの方はこちらから。</small><span class="go">相談する <span aria-hidden="true">↗</span></span></button>
+        </div>
       </section>
     </main>
 
@@ -548,13 +667,24 @@
     <div class="modal-inner">
       <button class="close" data-close aria-label="閉じる">×</button>
       <p class="eyebrow">Contact / ご相談</p>
-      <h2 class="modal-title" id="contactTitle">ご興味のあるサービス</h2>
-      <p style="margin-top:-2px;color:var(--muted)">複数選択できます。相談内容をまとめて、松山英照へお送りいただけます。</p>
-      <div id="checks" class="checks"></div>
-      <label for="message" style="font-size:13px;font-weight:800">相談メッセージ（編集できます）</label>
+      <h2 class="modal-title" id="contactTitle"></h2>
+      <div class="modes" role="group" aria-label="ご用件を選ぶ">
+        <button type="button" data-mode="self">自分・自社の<br>相談</button>
+        <button type="button" data-mode="refer">知人・取引先に<br>紹介</button>
+        <button type="button" data-mode="partner">業務提携の<br>相談</button>
+      </div>
+      <p id="contactLead" style="margin:0;color:var(--muted);font-size:13px"></p>
+      <div id="kindBox"><span class="field-label" id="kindLabel">ご相談の内容（複数選択できます）</span>
+        <div class="checks" id="kinds" role="group" aria-labelledby="kindLabel"></div></div>
+      <div id="refBox"><label class="field-label" for="refIndustry">紹介したい方の業種</label>
+        <select id="refIndustry" class="ref-select"></select></div>
+      <div id="checksBox"><span class="field-label" id="checksLabel"></span>
+        <div id="checks" class="checks" role="group" aria-labelledby="checksLabel"></div></div>
+      <label for="message" style="font-size:13px;font-weight:800" id="messageLabel"></label>
       <textarea id="message" class="message"></textarea>
       <div class="modal-actions">
         <button id="copyBtn" class="primary">相談内容をコピーする</button>
+        <button id="shareBtn" class="secondary" type="button" hidden>サイトのURLを共有する</button>
         <a id="lineBtn" class="secondary" hidden target="_blank" rel="noopener">LINEで相談する ↗</a>
       </div>
       <p class="status" id="status" role="status"></p>
@@ -562,7 +692,40 @@
     </div>
   </dialog>
 
+  <!-- 店舗経費の一括シミュレーター（入力した金額は保存も送信もしない） -->
+  <dialog class="dialog simdlg" id="simDialog" aria-labelledby="simTitle">
+    <div class="modal-inner">
+      <button class="close" data-close aria-label="閉じる">×</button>
+      <p class="eyebrow">Cost Check / 経費の一括試算</p>
+      <h2 class="modal-title" id="simTitle">お店の経費をまとめて試算</h2>
+      <p class="sd-intro">分かるところだけ入れてください。空いている項目は計算に入りません。入力した金額は、保存も送信もされません。</p>
+      <div class="sd-grid">
+        <div>
+          <div class="sd-tools"><button type="button" id="simSample">入力例で見てみる</button><button type="button" id="simReset">入力を空にする</button></div>
+          <div id="simForm"></div>
+        </div>
+        <section class="sd-result" id="simResult" aria-labelledby="simYearLabel">
+          <p class="lbl" id="simYearLabel">年間の削減見込額（試算）</p>
+          <p class="sd-year" id="simYear" aria-live="polite"></p>
+          <p class="sd-month" id="simMonth"></p>
+          <p class="sd-warn" id="simWarn"></p>
+          <div class="sd-bar" id="simBar" role="img" aria-label="削減額の内訳"></div>
+          <ul class="sd-rows" id="simRows"></ul>
+          <p class="sd-net" id="simNet" hidden></p>
+          <div class="sd-actions">
+            <button type="button" class="primary" id="simConsult">この試算をもとに相談する <span aria-hidden="true">↗</span></button>
+            <button type="button" class="secondary" id="simCopy">試算結果をコピーする</button>
+          </div>
+          <p class="status" id="simStatus" role="status"></p>
+          <p class="sd-warn" style="margin:0">※ 選んだ率と、毎月の金額が一定という仮定で計算した目安です。実際の削減額を保証するものではありません。導入費・運用費は、入力した分だけ「実質」に反映します。</p>
+        </section>
+      </div>
+    </div>
+    <div class="sd-foot"><span>年間の削減見込額（試算）<b id="simFootYear"></b></span><button type="button" class="primary" id="simJump">結果を見る</button></div>
+  </dialog>
+
   <script>
+    const SITE_URL = 'https://hideakijapan1190-svg.github.io/sales-gacolando/';
     const CONTACT_URL = 'https://line.me/ti/p/XZjtat5eGp';
     const services = [
       {
@@ -618,9 +781,9 @@
               {title:'使っているQRコード決済（複数回答・上位3つ）',rank:true,items:[['PayPay',65.1,'65.1%'],['楽天ペイ',36.0,'36.0%'],['d払い',28.6,'28.6%']]}
             ],
             note:'※ 出典：MMD研究所「2025年1月決済・金融サービスの利用動向調査」（2025年1月10日〜14日、18〜69歳の男女25,000人のうち、QR・バーコード決済を使っている16,205人の回答）。'},
-          {title:'手数料3.24%が、1.9%になったら',lead:'キャッシュレスの売上が大きいお店ほど、手数料の差がそのまま利益に効いてきます。',
+          {title:'海外QR決済の手数料3.24%が、1.9%になったら',lead:'海外からのお客さまのQRコード決済が多いお店ほど、手数料の差が利益に効いてきます。',
             sim:{type:'fee',min:500000,max:30000000,step:100000,value:3000000,rates:[5,10,15,20],rate:10},
-            note:'※ 手数料3.24%と1.9%で比べた目安です（1.9%は提供元の公表値）。利益率と利益の伸びは、売上がすべてキャッシュレス決済の場合の目安です。決済手数料・対応ブランド・導入方法は、店舗の契約条件や利用環境等によって異なります。'},
+            note:'※ 対象となる海外のQRコード決済について、手数料3.24%と1.9%で比べた目安です（1.9%は提供元の公表値）。国内のQRコード決済やクレジットカードには当てはまりません。利益率と利益の伸びは、入力した海外QRコード決済の売上だけで見た目安です。決済手数料・対応ブランド・導入方法は、店舗の契約条件や利用環境等によって異なります。'},
           {title:'お店に合わせた導入方法',lead:'スマートフォン・タブレット・専用端末・POSレジとの連携など、お店に合う方法を選べます。売上や入金の情報も、まとめて確認できます。',bullets:['スマホ・タブレットで始められる','専用端末・POSレジとの連携も','売上・入金情報を一元管理','24時間365日のサポート'],talk:'今お使いの決済の手数料が分かる明細をご用意いただくと、ご相談のときに具体的に比べられます。'}
         ]
       },
@@ -931,15 +1094,17 @@
       document.body.classList.add('no-scroll');
     }
 
-    [detail, contact].forEach(d=>{
+    const simDlg = document.getElementById('simDialog');
+    [detail, contact, simDlg].forEach(d=>{
       d.addEventListener('close',()=>{
-        if(!detail.open && !contact.open){
+        if(!detail.open && !contact.open && !simDlg.open){
           document.body.classList.remove('no-scroll');
           if(lastFocus && lastFocus.isConnected) lastFocus.focus();
         }
       });
       d.addEventListener('click',e=>{
-        if(e.target === d || e.target.closest('[data-close]')) d.close();
+        // つまみを窓の外で離したときに閉じないよう、シミュレーターは×だけで閉じる
+        if((e.target === d && d !== simDlg) || e.target.closest('[data-close]')) d.close();
       });
     });
 
@@ -1042,23 +1207,29 @@
     // 円 → 表示用（10万円未満は円、それ以上は万円）
     const yenOut = x => x < 100000 ? {n:Math.round(x).toLocaleString('ja-JP'), u:'円'} : {n:toMan(x), u:'万円'};
     // 試算つまみの種類。v=つまみの金額（円）、r=選んだ率（%）
+    // 毎月の削減額の計算。商材ごとのページと一括シミュレーターの両方で同じ式を使う
+    const PAY_RATE = 1.9; // 対象となる海外QRコード決済の手数料（%・提供元の公表値）。国内の決済には使わない
+    const SAVE = {
+      rate:(v,r)=>v*r/100,
+      fee:(v,now,next)=>v*Math.max(0, Math.round((now-next)*1000)/1000)/100
+    };
     const SIMS = {
       energy:{title:'ご自宅や会社の電気代で試してみる',
         sub:'毎月の電気代と「何%下がったら」を選ぶと、差額を計算します。電気代が一定と仮定した計算で、節電カードの効果を示すものではありません。カードの代金は含みません。',
         range:'毎月の電気代', choice:'もし下がったら',
         outs:[['m','毎月'],['y','1年で'],['y3','3年で']],
-        calc:(v,r)=>{ const m=v*r/100; return {m:yenOut(m), y:yenOut(m*12), y3:yenOut(m*36)}; }},
+        calc:(v,r)=>{ const m=SAVE.rate(v,r); return {m:yenOut(m), y:yenOut(m*12), y3:yenOut(m*36)}; }},
       fee:{title:'お店の売上で試してみる',
-        sub:'毎月のキャッシュレス決済の売上と、今の利益率を選ぶと、手数料3.24%と1.9%の差がどれだけ利益に効くかが分かります。',
-        range:'毎月のキャッシュレス決済の売上', choice:'今の利益率',
+        sub:'毎月の海外QRコード決済の売上と、今の利益率を選ぶと、手数料3.24%と1.9%の差がどれだけ利益に効くかが分かります。',
+        range:'毎月の海外QRコード決済の売上', choice:'今の利益率',
         outs:[['m','毎月の手数料の差'],['y','1年で'],['pt','利益率'],['up','今の利益から']],
-        calc:(v,r)=>{ const d=3.24-1.9, m=v*d/100;
+        calc:(v,r)=>{ const d=3.24-PAY_RATE, m=SAVE.fee(v,3.24,PAY_RATE);
           return {m:yenOut(m), y:yenOut(m*12), pt:{n:'+'+d.toFixed(2), u:'ポイント'}, up:{n:(Math.round(d/r*1000)/10).toLocaleString('ja-JP'), u:'%増'}}; }},
       oil:{title:'お店の油代で試してみる',
         sub:'毎月の油代と改善率を選ぶと、削減の目安が変わります。',
         range:'毎月の油代', choice:'改善率',
         outs:[['w','毎週'],['m','毎月'],['y','1年で'],['y5','5年で']],
-        calc:(v,r)=>{ const m=v*r/100; return {w:yenOut(m*12/52), m:yenOut(m), y:yenOut(m*12), y5:yenOut(m*60)}; }},
+        calc:(v,r)=>{ const m=SAVE.rate(v,r); return {w:yenOut(m*12/52), m:yenOut(m), y:yenOut(m*12), y5:yenOut(m*60)}; }},
       // 紹介の報酬：v=1週間の有効案件数、r=1件あたりの報酬（円）
       reward:{title:'紹介の件数で試してみる',
         sub:'1週間に送る有効案件の数と、1件あたりの報酬を選ぶと、報酬の目安が変わります。',
@@ -1362,81 +1533,138 @@
     // どの業界でも必ず先頭に出すサービス。業界を増やしたときも自動で入るので、下の items には書かない
     const IND_ALWAYS = [['energy','工事も電源もいらず、ブレーカーに貼るだけで取り付けられます。']];
     const INDUSTRIES = [
-      {id:'food', name:'飲食店', lead:'厨房の経費と衛生、会計と集客をまとめて見直したいお店に。', items:[
+      {id:'food', name:'飲食店', hint:'厨房・会計・集客', lead:'厨房の経費と衛生、会計と集客をまとめて見直したいお店に。', items:[
         ['oil','揚げ油を濾過しながら長く使い、油代の削減を目指せます。'],
         ['grease','グリストラップの清掃費の見直しと、悪臭・害虫・配管詰まりの予防に。'],
         ['pay','国内・海外のQRコード決済を、1つの申し込みで導入できます。'],
         ['aio','AI検索でお店の情報が見つかりやすくなることを目指します。']]},
-      {id:'hotel', name:'ホテル・宿泊', lead:'国内・海外のお客さまを迎える、会計・集客・厨房の見直しに。', items:[
-        ['pay','海外のお客さまが使い慣れたQRコード決済にも対応できます。'],
-        ['aio','AI検索で宿の情報が見つかりやすくなることを目指します。'],
-        ['grease','館内の厨房にあるグリストラップの、清掃と衛生管理に。']]},
-      {id:'retail', name:'小売・商業施設', lead:'訪日のお客さまへの対応と、会計の手間の見直しに。', items:[
-        ['tax','2026年11月からの新しい免税制度に、初期費用・月額費用0円で対応できます。'],
-        ['pay','国内・海外のQRコード決済を、1つの申し込みで導入できます。'],
-        ['aio','AI検索でお店の情報が見つかりやすくなることを目指します。']]},
-      {id:'factory', name:'食品工場・スーパー・惣菜', lead:'揚げ物や調理場まわりの、経費と衛生管理の見直しに。', items:[
+      {id:'hotel', name:'ホテル・宿泊施設', hint:'厨房・衛生・集客', lead:'館内の衛生管理と、これからの集客の見直しに。', items:[
+        ['grease','館内の厨房にあるグリストラップの、清掃と衛生管理に。'],
+        ['clean','洗浄・除菌・防カビ・脱臭を1本でカバーします。'],
+        ['aio','AI検索で宿の情報が見つかりやすくなることを目指します。']]},
+      {id:'care', name:'病院・介護施設', hint:'衛生管理', lead:'毎日の衛生管理の見直しに。', items:[
+        ['clean','内視鏡などの医療器具の洗浄を目的に、研究・開発された除菌洗浄剤です。']]},
+      {id:'factory', name:'スーパー・食品工場', hint:'油・清掃', lead:'揚げ物や調理場まわりの、経費と衛生管理の見直しに。', items:[
         ['oil','揚げ油を多く使う現場ほど、見直しの違いが分かりやすいサービスです。'],
-        ['grease','グリストラップの清掃費の見直しと、配管詰まりの予防に。'],
-        ['clean','洗浄・除菌・防カビ・脱臭を1本でカバーします。']]},
-      {id:'beauty', name:'美容サロン', lead:'会計のしやすさと、新しいお客さまとの出会いづくりに。', items:[
-        ['pay','スマホやタブレットなど、お店に合う方法でキャッシュレス決済を始められます。'],
-        ['aio','AI検索でサロンの情報が見つかりやすくなることを目指します。']]},
-      {id:'care', name:'医療・介護・福祉', lead:'毎日の衛生管理、送迎、施設の情報発信に。', items:[
-        ['clean','内視鏡などの医療器具の洗浄を目的に、研究・開発された除菌洗浄剤です。'],
-        ['car','送迎車の増車や入れ替えを、メーカーをまたいで探せます。'],
-        ['aio','AI検索でクリニックや施設の情報が見つかりやすくなることを目指します。']]},
-      {id:'office', name:'一般企業・オフィス', lead:'社用車、情報発信、職場の衛生管理の見直しに。', items:[
-        ['car','営業車・社用車の購入、リース、買取をまとめて相談できます。'],
+        ['grease','グリストラップの清掃費の見直しと、配管詰まりの予防に。']]},
+      {id:'beauty', name:'美容サロン', hint:'集客・会計', lead:'新しいお客さまとの出会いづくりと、会計のしやすさに。', items:[
+        ['aio','AI検索でサロンの情報が見つかりやすくなることを目指します。'],
+        ['pay','スマホやタブレットなど、お店に合う方法でキャッシュレス決済を始められます。']]},
+      {id:'retail', name:'小売店・観光施設', hint:'免税・会計', lead:'訪日のお客さまへの対応と、会計の手間の見直しに。', items:[
+        ['tax','2026年11月からの新しい免税制度に、初期費用・月額費用0円で対応できます。'],
+        ['pay','国内・海外のQRコード決済を、1つの申し込みで導入できます。']]},
+      {id:'office', name:'一般企業', hint:'集客・社用車', lead:'会社の情報発信と、社用車の見直しに。', items:[
         ['aio','AI検索で会社の情報が見つかりやすくなることを目指します。'],
-        ['clean','洗浄・除菌・防カビ・脱臭を1本でカバーします。']]},
-      {id:'agency', name:'納品業者・営業代行', lead:'今のお取引先とのつながりを、新しい収入につなげたい方に。', items:[
+        ['car','営業車・社用車の購入、リース、買取をまとめて相談できます。']]},
+      {id:'agency', name:'納品業者・営業代行', hint:'紹介のお仕事', lead:'今のお取引先とのつながりを、新しい収入につなげたい方に。', items:[
         ['ubereats','つながりのある飲食店を紹介するお仕事です。契約の手続きは提携先が行います。'],
-        ['car','営業車の購入・リース・買取をまとめて相談できます。']]}
+        ['car','営業車の購入・リース・買取をまとめて相談できます。']]},
+      {id:'person', name:'個人の方', who:'個人の方', hint:'車・転職・住まい・旅', lead:'車、仕事、住まい、休日のことまで。', items:[
+        ['car','新車・中古車・リース・買取まで、メーカーをまたいで探せます。'],
+        ['career','約30万社の求人を扱う転職支援です。転職される方の費用はかかりません。'],
+        ['move','物件探しから引越しまで、新生活の準備をまとめて相談できます。'],
+        ['resort','旅行や休日を、もっと充実させたい方に。']]}
     ].map(g=>({...g, items:[...IND_ALWAYS, ...g.items.filter(x=>!IND_ALWAYS.some(a=>a[0]===x[0]))]}));
     const indTabs = document.getElementById('indTabs'), indPanel = document.getElementById('indPanel');
     let indAuto = []; // 「まとめて相談」で自動で選んだサービス（業界を変えたときに入れ替える）
+    function autoSelect(ids){
+      indAuto.forEach(id=>selected.delete(id));
+      indAuto = ids.filter(id=>!selected.has(id));
+      indAuto.forEach(id=>selected.add(id));
+    }
     function showIndustry(id){
       const g = INDUSTRIES.find(x=>x.id===id) || INDUSTRIES[0];
       indTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.industry===g.id)));
       const rows = g.items.map(([sid,why])=>({s:services.find(x=>x.id===sid), why})).filter(x=>x.s);
-      indPanel.innerHTML = `<h3>${esc(g.name)}の方におすすめ</h3>
+      indPanel.innerHTML = `<h3>${esc(g.who || g.name+'の方')}におすすめ</h3>
         <p class="ind-lead">${esc(g.lead)}</p>
         <ul class="ind-list">${rows.map(({s,why})=>`<li><button type="button" class="ind-item" data-detail="${esc(s.id)}">
           <img src="${esc(s.image)}" alt="" loading="lazy" decoding="async">
           <span class="ind-text"><strong>${esc(s.name)}</strong><span class="why">${esc(why)}</span><span class="go">サービス詳細 <span aria-hidden="true">↗</span></span></span>
         </button></li>`).join('')}</ul>
-        <div class="ind-foot"><button type="button" class="primary" data-ind-contact="${esc(g.id)}">この${rows.length}つをまとめて相談する <span aria-hidden="true">↗</span></button>
+        <div class="ind-foot"><div class="ind-btns"><button type="button" class="primary" data-ind-contact="${esc(g.id)}">この${rows.length}つをまとめて相談する <span aria-hidden="true">↗</span></button>
+        <button type="button" class="secondary" data-ind-contact="${esc(g.id)}" data-ind-mode="refer">この内容で知人に紹介する</button></div>
         <a class="ind-life" href="#services" data-ind-life>個人の方向けのサービスを見る</a></div>`;
     }
-    indTabs.innerHTML = INDUSTRIES.map(g=>`<button type="button" class="filter" data-industry="${esc(g.id)}" aria-pressed="false">${esc(g.name)}</button>`).join('');
+    indTabs.innerHTML = INDUSTRIES.map(g=>`<button type="button" class="ind-tab" data-industry="${esc(g.id)}" aria-pressed="false"><b>${esc(g.name)}</b><small>${esc(g.hint)}</small></button>`).join('');
     indTabs.addEventListener('click',e=>{ const b = e.target.closest('[data-industry]'); if(b) showIndustry(b.dataset.industry); });
     indPanel.addEventListener('click',e=>{
       const d = e.target.closest('[data-detail]'), c = e.target.closest('[data-ind-contact]');
       if(d) openDeck(d.dataset.detail);
       else if(c){
         const g = INDUSTRIES.find(x=>x.id===c.dataset.indContact);
-        indAuto.forEach(id=>selected.delete(id));
-        indAuto = g.items.map(x=>x[0]).filter(id=>!selected.has(id));
-        indAuto.forEach(id=>selected.add(id));
-        showContact(g.name);
+        autoSelect(g.items.map(x=>x[0]));
+        showContact({mode:c.dataset.indMode || 'self', industry:g.name});
       }
       else if(e.target.closest('[data-ind-life]')) applyFilter('life');
     });
     showIndustry(INDUSTRIES[0].id);
     document.getElementById('industry').hidden = false;
 
-    let contactIndustry = ''; // 業界別の欄から相談するときだけ、文面に業界を入れる
+    // ===== 相談・紹介・業務提携（1つの窓を3つの用件で切り替える） =====
+    let contactMode = 'self', contactIndustry = '', contactExtra = ''; // 業界名・試算結果は、その欄から来たときだけ文面に入れる
+    const kindsPicked = new Set();
+    const MODES = {
+      self:{title:'自分・自社の相談', lead:'気になるサービスとご相談の内容を選ぶと、文章ができます。',
+        kinds:['サービスの導入を相談したい','経営の課題を相談したい'],
+        checks:'気になるサービス（複数選択できます）', message:'相談メッセージ（編集できます）', copy:'相談内容をコピーする', line:'LINEで相談する ↗',
+        note:'相談内容をコピーして、LINEのトークに貼り付けてお送りください。自動送信はされません。'},
+      refer:{title:'知人・取引先に紹介', lead:'選ぶだけで、相手の方へ送る文章ができます。サービスの詳しい説明は、松山英照がお引き受けします。',
+        kinds:[], checks:'紹介したいサービス（複数選択できます）', message:'相手の方へ送る文章（編集できます）', copy:'紹介メッセージをコピーする', line:'松山英照にLINEで伝える ↗',
+        note:'コピーした文章を、普段お使いのLINEやメールで相手の方へお送りください。自動送信はされません。相手の方のお名前や連絡先を、このサイトに入れる必要はありません。'},
+      partner:{title:'パートナー・業務提携の相談', lead:'ご希望の連携を選ぶと、文章ができます。具体的な条件は、個別にご相談させてください。',
+        kinds:['継続的にお客さまを紹介したい','お互いにお客さまを紹介し合いたい','法人営業で連携したい','商材・サービスの業務提携を相談したい'],
+        checks:'', message:'相談メッセージ（編集できます）', copy:'相談内容をコピーする', line:'LINEで相談する ↗',
+        note:'相談内容をコピーして、LINEのトークに貼り付けてお送りください。自動送信はされません。'}
+    };
+    const kindsEl = document.getElementById('kinds'), refIndustry = document.getElementById('refIndustry'), shareBtn = document.getElementById('shareBtn');
     checks.innerHTML = services.map(s=>`<label><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.name)}</span></label>`).join('');
+    refIndustry.innerHTML = '<option value="">選ばない</option>' + INDUSTRIES.map(g=>`<option>${esc(g.name)}</option>`).join('');
 
+    const block = (title, list) => list.length ? `\n【${title}】\n${list.map(x=>'・'+x).join('\n')}\n` : '';
     function updateMessage(){
-      const names = services.filter(s=>selected.has(s.id)).map(s=>'・'+s.name);
-      msg.value = '下記サービスについて教えてください。\n' +
-        (contactIndustry ? '\n【業界】\n・' + contactIndustry + '\n' : '') +
-        (names.length ? '\n【気になるサービス】\n' + names.join('\n') : '');
+      const names = services.filter(s=>selected.has(s.id)).map(s=>s.name);
+      const kinds = MODES[contactMode].kinds.filter(k=>kindsPicked.has(k));
+      let text;
+      if(contactMode === 'refer'){
+        const who = refIndustry.value;
+        text = 'いつもお世話になっております。\n'
+          + (who === '個人の方' ? '暮らしに役立ちそうなサービスを' : who ? `${who}の方に合いそうなサービスを` : 'お役に立ちそうなサービスを')
+          + '紹介しているサイトがあったので、お送りします。\n'
+          + block('気になりそうなサービス', names)
+          + `\n▼ サイトはこちら\n${SITE_URL}\n\nくわしい内容は、サイトのご相談の窓口から、松山英照さんへ直接お問い合わせいただけます。`;
+      } else if(contactMode === 'partner'){
+        text = 'パートナー・業務提携について相談させてください。\n' + block('ご相談の内容', kinds);
+      } else {
+        text = '下記サービスについて教えてください。\n' + block('ご相談の内容', kinds)
+          + block('業界', contactIndustry ? [contactIndustry] : []) + block('気になるサービス', names)
+          + (contactExtra ? '\n' + contactExtra + '\n' : '');
+      }
+      msg.value = text.trimEnd();
       status.textContent = '';
     }
 
+    function setMode(mode){
+      contactMode = MODES[mode] ? mode : 'self';
+      const M = MODES[contactMode];
+      document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===contactMode)));
+      document.getElementById('contactTitle').textContent = M.title;
+      document.getElementById('contactLead').textContent = M.lead;
+      document.getElementById('messageLabel').textContent = M.message;
+      document.getElementById('checksLabel').textContent = M.checks;
+      document.getElementById('copyBtn').textContent = M.copy;
+      document.getElementById('lineBtn').textContent = M.line;
+      document.getElementById('contactNote').textContent = M.note;
+      document.getElementById('checksBox').hidden = !M.checks;
+      document.getElementById('kindBox').hidden = !M.kinds.length;
+      document.getElementById('refBox').hidden = contactMode !== 'refer';
+      shareBtn.hidden = contactMode !== 'refer';
+      kindsEl.innerHTML = M.kinds.map(k=>`<label><input type="checkbox" value="${esc(k)}"${kindsPicked.has(k)?' checked':''}><span>${esc(k)}</span></label>`).join('');
+      updateMessage();
+    }
+    document.querySelector('.modes').addEventListener('click',e=>{ const b = e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode); });
+    kindsEl.addEventListener('change',e=>{ kindsPicked[e.target.checked ? 'add' : 'delete'](e.target.value); updateMessage(); });
+    refIndustry.addEventListener('change',updateMessage);
     checks.addEventListener('change',e=>{
       indAuto = indAuto.filter(id=>id!==e.target.value); // ご自分で触ったものは、業界を変えても勝手に外さない
       if(e.target.checked) selected.add(e.target.value);
@@ -1444,37 +1672,187 @@
       updateMessage();
     });
 
-    function showContact(industry){
-      contactIndustry = typeof industry === 'string' ? industry : '';
+    function showContact(opt = {}){
+      contactIndustry = opt.industry || '';
+      contactExtra = opt.extra || '';
+      if(opt.industry) refIndustry.value = opt.industry;
       checks.querySelectorAll('input').forEach(c=>c.checked = selected.has(c.value));
-      updateMessage();
+      setMode(opt.mode || 'self');
       openDialog(contact);
+      contact.scrollTop = 0;
     }
-
-    document.getElementById('contactBtn').onclick = showContact;
+    document.querySelectorAll('[data-contact-mode]').forEach(b=>b.addEventListener('click',()=>showContact({mode:b.dataset.contactMode})));
 
     if(CONTACT_URL){
       const lineBtn = document.getElementById('lineBtn');
       lineBtn.hidden = false;
       lineBtn.href = CONTACT_URL;
-      document.getElementById('contactNote').textContent = '相談内容をコピーして、LINEのトークに貼り付けてお送りください。自動送信はされません。';
     }
 
-    document.getElementById('copyBtn').onclick = async ()=>{
-      // 1) ブラウザ標準のコピー → 2) 断られたら旧来のコピー → 3) それも無理なら文章を選択して案内
-      let copied = false;
+    // 1) ブラウザ標準のコピー → 2) 断られたら旧来のコピー（box の中に置いた文章を選択して行う）
+    async function copyText(text, box){
       if(navigator.clipboard && window.isSecureContext){
-        try{ await navigator.clipboard.writeText(msg.value); copied = true; }catch(err){ copied = false; }
+        try{ await navigator.clipboard.writeText(text); return true; }catch(err){ /* 次の方法へ */ }
       }
-      if(!copied){
-        msg.focus();
-        msg.select();
-        try{ copied = document.execCommand('copy'); }catch(err){ copied = false; }
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      const back = document.activeElement;
+      box.append(ta); ta.select();
+      let ok = false;
+      try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+      ta.remove(); if(back) back.focus();
+      return ok;
+    }
+
+    shareBtn.onclick = async ()=>{
+      if(navigator.share){
+        try{ await navigator.share({title:'SALES GACOLANDO', url:SITE_URL}); return; }
+        catch(err){ if(err && err.name === 'AbortError') return; }
       }
+      status.textContent = await copyText(SITE_URL, contact)
+        ? 'サイトのURLをコピーしました。LINEやメールに貼り付けてお送りください。'
+        : `URLをコピーできませんでした。こちらをお使いください：${SITE_URL}`;
+    };
+
+    document.getElementById('copyBtn').onclick = async ()=>{
+      const copied = await copyText(msg.value, contact);
+      if(!copied){ msg.focus(); msg.select(); }
       status.textContent = copied
-        ? '相談内容をコピーしました。メッセージに貼り付けてお送りください。'
+        ? (contactMode === 'refer' ? '紹介メッセージをコピーしました。相手の方へのLINEやメールに貼り付けてお送りください。' : '相談内容をコピーしました。メッセージに貼り付けてお送りください。')
         : '文章を選択しました。端末のコピー操作（長押し →「コピー」など）でコピーしてください。';
     };
+
+    // ===== 店舗経費の一括シミュレーター =====
+    // rates は商材ごとのページで使っている率と、提供元の公表値（清掃は最大35%）の範囲だけ。率はすべて仮定
+    const COSTS = [
+      {id:'energy', label:'電気代', input:'毎月の電気代', color:'#2aa58f', max:3000000, step:10000, rates:[5,10,15,20], rate:10, choice:'もし下がったら', sample:300000,
+        note:'「もし下がったら」の計算で、節電カードの効果を示すものではありません。'},
+      {id:'oil', label:'油代', input:'毎月の食用油代', color:'#d99a3d', max:1000000, step:5000, rates:[10,20,30,40,50,60], rate:30, choice:'改善率の仮定', sample:100000,
+        note:'選んだ改善率で計算した目安です。'},
+      {id:'pay', label:'決済手数料', input:'毎月の海外QRコード決済の売上', color:'#5b8fd0', max:10000000, step:50000, fee:3.24, sample:1000000,
+        note:`対象となる海外のQRコード決済の手数料が、${PAY_RATE}%（提供元の公表値）になった場合の計算です。国内のQRコード決済やクレジットカードの売上は含めないでください。`},
+      {id:'grease', label:'清掃費', input:'毎月のグリストラップ清掃費', color:'#8fb574', max:300000, step:1000, rates:[10,20,30,35], rate:20, choice:'削減率の仮定', sample:30000,
+        note:'最大35%は提供元の公表値です。実際の率は施設の状況で変わります。'}
+    ].map(c=>({...c, name:services.find(s=>s.id===c.id).name}));
+    const YEN_MAX = 1e9;
+    const simState = {};
+    const blankSim = c => ({v:0, rate:c.rate, fee:c.fee, first:null, run:null});
+    COSTS.forEach(c=>{ simState[c.id] = blankSim(c); });
+    const yen = x => Math.round(x).toLocaleString('ja-JP') + '円';
+    const bigYen = x => x < 10000 ? {n:Math.round(x).toLocaleString('ja-JP'), u:'円'} : {n:toMan(x), u:'万円'};
+    const simEl = id => document.getElementById(id);
+
+    simEl('simForm').innerHTML = COSTS.map(c=>`<section class="sd-item" data-cost="${c.id}" style="--c:${c.color}">
+        <h3>${esc(c.label)}<small>${esc(c.name)}</small></h3>
+        <div class="sd-field"><span id="l-${c.id}">${esc(c.input)}</span>
+          <span class="sd-num"><input type="number" inputmode="numeric" min="0" max="${YEN_MAX}" step="1" placeholder="0" data-f="v" aria-labelledby="l-${c.id}">円</span>
+          <input type="range" min="0" max="${c.max}" step="${c.step}" value="0" data-f="v" aria-labelledby="l-${c.id}"></div>
+        ${c.fee ? `<div class="sd-field"><span id="f-${c.id}">今の手数料</span>
+          <span class="sd-num"><input type="number" inputmode="decimal" min="0" max="10" step="0.01" value="${c.fee}" data-f="fee" aria-labelledby="f-${c.id}">%</span>
+          <input type="range" min="0" max="10" step="0.01" value="${c.fee}" data-f="fee" aria-labelledby="f-${c.id}"></div>`
+        : `<div class="sd-rates" role="group" aria-label="${esc(c.label)}・${esc(c.choice)}">${esc(c.choice)} ${c.rates.map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===c.rate}">${r}%</button>`).join('')}</div>`}
+        <p class="sd-note">※ ${esc(c.note)}</p>
+        <details class="sd-cost"><summary>導入費・運用費が分かる場合は入れる</summary>
+          <label class="sd-num">導入費（最初の1回）<span><input type="number" inputmode="numeric" min="0" max="${YEN_MAX}" step="1" data-f="first"> 円</span></label>
+          <label class="sd-num">運用費（毎月）<span><input type="number" inputmode="numeric" min="0" max="${YEN_MAX}" step="1" data-f="run"> 円</span></label></details>
+      </section>`).join('');
+
+    function simCalc(){
+      const rows = COSTS.map(c=>{
+        const s = simState[c.id];
+        const month = c.fee ? SAVE.fee(s.v, s.fee, PAY_RATE) : SAVE.rate(s.v, s.rate);
+        const costKnown = s.first !== null || s.run !== null;
+        return {c, s, month, year:month*12, costKnown, cost1:(s.first||0) + (s.run||0)*12, cost2:(s.run||0)*12};
+      }).filter(r=>r.s.v > 0);
+      const month = rows.reduce((a,r)=>a+r.month,0);
+      return {rows, month, year:month*12, known:rows.filter(r=>r.costKnown), unknown:rows.filter(r=>!r.costKnown)};
+    }
+    const condText = r => r.c.fee ? `手数料 ${r.s.fee}% → ${PAY_RATE}%` : r.c.id === 'energy' ? `もし${r.s.rate}%下がったら` : `${r.s.rate}%の仮定`;
+
+    function simDraw(){
+      const R = simCalc(), big = bigYen(R.year), any = R.rows.length > 0;
+      simEl('simYear').innerHTML = `${big.n}<small>${big.u}</small>`;
+      simEl('simFootYear').textContent = big.n + big.u;
+      simEl('simMonth').textContent = `1か月あたり ${yen(R.month)}`;
+      const en = R.rows.find(r=>r.c.id==='energy');
+      const low = R.rows.find(r=>r.c.fee && r.s.fee <= PAY_RATE);
+      simEl('simWarn').textContent = [
+        any ? '' : '金額を入れると、ここに試算が出ます。',
+        en ? `うち電気代の${yen(en.year)}は「もし${en.s.rate}%下がったら」という計算で、節電カードの効果を示すものではありません。` : '',
+        low ? `決済手数料は、今の手数料が${PAY_RATE}%以下のため、差額を0円としています。` : ''
+      ].filter(Boolean).join(' ');
+      simEl('simBar').innerHTML = R.year ? R.rows.map(r=>`<i style="--c:${r.c.color};width:${r.year/R.year*100}%"></i>`).join('') : '';
+      simEl('simBar').setAttribute('aria-label', R.year ? '削減額の内訳：' + R.rows.map(r=>`${r.c.label} ${Math.round(r.year/R.year*100)}%`).join('、') : '削減額の内訳（まだ入力がありません）');
+      simEl('simRows').innerHTML = R.rows.map(r=>`<li style="--c:${r.c.color}"><span>${esc(r.c.label)}${R.year ? `（${Math.round(r.year/R.year*100)}%）` : ''}</span><b>年 ${yen(r.year)}</b>
+        <span class="sub">${esc(r.c.name)}・${esc(condText(r))}・月 ${yen(r.month)}</span><button type="button" data-sim-detail="${r.c.id}" aria-label="${esc(r.c.name)}の詳細を見る">詳細 ↗</button></li>`).join('');
+      // 費用が分かっている商材だけで「実質」を出す。分からない商材の削減額を混ぜて大きく見せない
+      const net = simEl('simNet'); net.hidden = !R.known.length;
+      if(R.known.length){
+        const y = R.known.reduce((a,r)=>a+r.year,0), n1 = y - R.known.reduce((a,r)=>a+r.cost1,0), n2 = y - R.known.reduce((a,r)=>a+r.cost2,0);
+        net.innerHTML = `費用を引いた実質の削減額（1年目・試算）<b>${yen(n1)}</b>2年目以降は年 ${yen(n2)}。費用を入れた「${esc(R.known.map(r=>r.c.label).join('・'))}」だけの計算です。`
+          + (R.unknown.length ? `「${esc(R.unknown.map(r=>r.c.label).join('・'))}」は費用が未入力のため含みません。` : '')
+          + (n1 < 0 ? '1年目は、費用が削減額を上回ります。' : '');
+      }
+      simEl('simConsult').disabled = simEl('simCopy').disabled = !any;
+      simEl('simStatus').textContent = '';
+    }
+
+    function simText(){
+      const R = simCalc();
+      const known = R.known.length ? R.known.reduce((a,r)=>a+r.year-r.cost1,0) : null;
+      return '【店舗経費の試算】\n' + R.rows.map(r=>`・${r.c.label}（${r.c.name}）\n　${r.c.input} ${yen(r.s.v)}／${condText(r)}\n　削減見込額 月${yen(r.month)}・年${yen(r.year)}`).join('\n')
+        + `\n合計の削減見込額 月${yen(R.month)}・年${yen(R.year)}`
+        + (known !== null ? `\n費用を引いた実質（1年目・${R.known.map(r=>r.c.label).join('・')}のみ）${yen(known)}` : '')
+        + '\n※ 選んだ率での仮の計算です。実際の削減額を保証するものではありません。'
+        + (R.rows.some(r=>r.c.id==='energy') ? '電気代は、節電カードの効果を示すものではありません。' : '');
+    }
+
+    const syncSim = (box, f, v, from) => box.querySelectorAll(`[data-f="${f}"]`).forEach(el=>{ if(el !== from) el.value = v; });
+    simEl('simForm').addEventListener('input',e=>{
+      const f = e.target.dataset.f; if(!f) return;
+      const box = e.target.closest('[data-cost]'), s = simState[box.dataset.cost];
+      const raw = e.target.value, top = f === 'fee' ? 10 : YEN_MAX;
+      const n = Math.min(top, Math.max(0, Number(raw) || 0));
+      s[f] = (f === 'first' || f === 'run') && raw === '' ? null : n;
+      syncSim(box, f, n, e.target);
+      simDraw();
+    });
+    // 範囲の外の数字は、入力を終えたときに直す
+    simEl('simForm').addEventListener('change',e=>{
+      const f = e.target.dataset.f; if(!f || e.target.type !== 'number' || e.target.value === '') return;
+      e.target.value = simState[e.target.closest('[data-cost]').dataset.cost][f];
+    });
+    simEl('simForm').addEventListener('click',e=>{
+      const b = e.target.closest('[data-r]'); if(!b) return;
+      const box = b.closest('[data-cost]');
+      simState[box.dataset.cost].rate = Number(b.dataset.r);
+      box.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      simDraw();
+    });
+    function simFill(sample){
+      COSTS.forEach(c=>{
+        const s = simState[c.id] = blankSim(c), box = simEl('simForm').querySelector(`[data-cost="${c.id}"]`);
+        if(sample) s.v = c.sample;
+        box.querySelectorAll('[data-f]').forEach(el=>{
+          const v = s[el.dataset.f];
+          el.value = v === null ? '' : (el.type === 'number' && el.dataset.f === 'v' && !v) ? '' : v;
+        });
+        box.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed', String(Number(x.dataset.r)===s.rate)));
+      });
+      simDraw();
+      if(sample) simEl('simStatus').textContent = '例の金額を入れました。ご自分のお店の金額に変えてお使いください。';
+    }
+    simEl('simSample').onclick = ()=>simFill(true);
+    simEl('simReset').onclick = ()=>simFill(false);
+    simEl('simOpen').onclick = ()=>{ openDialog(simDlg); simDlg.scrollTop = 0; };
+    simEl('simJump').onclick = ()=>simEl('simResult').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+    simEl('simRows').addEventListener('click',e=>{ const b = e.target.closest('[data-sim-detail]'); if(b) openDeck(b.dataset.simDetail); });
+    simEl('simCopy').onclick = async ()=>{
+      simEl('simStatus').textContent = await copyText(simText() + '\n' + SITE_URL, simDlg)
+        ? '試算結果をコピーしました。' : 'コピーできませんでした。「この試算をもとに相談する」から文章を選んでコピーしてください。';
+    };
+    simEl('simConsult').onclick = ()=>{ autoSelect(simCalc().rows.map(r=>r.c.id)); showContact({mode:'self', extra:simText()}); };
+    simDraw();
   </script>
 </body>
 </html>
