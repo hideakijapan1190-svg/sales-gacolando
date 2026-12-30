@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lVYiluYHm6KOW29A1nAsX7Lso9JXenoqUkluquJ0vI8='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OYUjHVcCEDUEOqjRXpW9RkscxXCjtzaAeODvoBzobbg='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -91,8 +91,8 @@
     .ind-panel{background:#efe7d8;border:1px solid #eadfca;border-radius:var(--radius);padding:22px}
     .ind-panel h3{margin:0 0 3px;font-size:19px;line-height:1.5}
     .ind-panel .ind-lead{margin:0 0 16px;font-size:13px;color:#5d696c}
-    .ind-list{list-style:none;margin:0;padding:0;display:flex;gap:12px}
-    .ind-list li{flex:1 1 0;min-width:0;display:flex}
+    .ind-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+    .ind-list li{min-width:0;display:flex}
     .ind-item{width:100%;display:flex;flex-direction:column;border:0;padding:0;text-align:left;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(17,34,39,.06);transition:transform .2s ease,box-shadow .2s ease}
     .ind-item:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(17,34,39,.14)}
     .ind-item img{display:block;width:100%;height:112px;object-fit:cover;background:#e3dac9}
@@ -106,7 +106,7 @@
     .ind-life{font-size:12px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:2px}
     @media(max-width:720px){
       .ind-panel{padding:18px 14px}
-      .ind-list{flex-direction:column;gap:10px}
+      .ind-list{grid-template-columns:1fr;gap:10px}
       .ind-item{flex-direction:row}
       .ind-item img{width:96px;height:auto;min-height:100%;flex:none}
       .ind-foot .primary{width:100%}
@@ -1359,6 +1359,8 @@
 
     // ===== 業界別おすすめ =====
     // 各サービスの「こんな方におすすめ」に書いてある業種だけを組み合わせている。items は [サービスのid, おすすめの理由]
+    // どの業界でも必ず先頭に出すサービス。業界を増やしたときも自動で入るので、下の items には書かない
+    const IND_ALWAYS = [['energy','工事も電源もいらず、ブレーカーに貼るだけで取り付けられます。']];
     const INDUSTRIES = [
       {id:'food', name:'飲食店', lead:'厨房の経費と衛生、会計と集客をまとめて見直したいお店に。', items:[
         ['oil','揚げ油を濾過しながら長く使い、油代の削減を目指せます。'],
@@ -1391,7 +1393,7 @@
       {id:'agency', name:'納品業者・営業代行', lead:'今のお取引先とのつながりを、新しい収入につなげたい方に。', items:[
         ['ubereats','つながりのある飲食店を紹介するお仕事です。契約の手続きは提携先が行います。'],
         ['car','営業車の購入・リース・買取をまとめて相談できます。']]}
-    ];
+    ].map(g=>({...g, items:[...IND_ALWAYS, ...g.items.filter(x=>!IND_ALWAYS.some(a=>a[0]===x[0]))]}));
     const indTabs = document.getElementById('indTabs'), indPanel = document.getElementById('indPanel');
     let indAuto = []; // 「まとめて相談」で自動で選んだサービス（業界を変えたときに入れ替える）
     function showIndustry(id){
