@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="SALES GACOLANDO - 松山英照がご紹介できるサービス一覧サイト。法人向けから個人向けまで、課題に応じたご提案をご案内します。">
   <!-- よそのサイトからの読み込み・送信を禁じる安全設定（スクリプトは下の本文1つだけを許可） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E/rEWdGWQm7YVAdUaf5E4pXPtQXe4ajJZnspgoEYP5c='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lVYiluYHm6KOW29A1nAsX7Lso9JXenoqUkluquJ0vI8='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SALES GACOLANDO｜松山英照がご紹介できるサービス</title>
   <link rel="canonical" href="https://hideakijapan1190-svg.github.io/sales-gacolando/">
@@ -86,6 +86,32 @@
     .mini-card .no{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
     .mini-card strong{display:block;font-size:15px;line-height:1.4}
     .mini-card small{color:var(--muted);font-size:11px;line-height:1.5}
+    /* 業界別おすすめ: 業界のボタンを押すと、下の欄が入れ替わる */
+    .industry{margin-bottom:40px}
+    .ind-panel{background:#efe7d8;border:1px solid #eadfca;border-radius:var(--radius);padding:22px}
+    .ind-panel h3{margin:0 0 3px;font-size:19px;line-height:1.5}
+    .ind-panel .ind-lead{margin:0 0 16px;font-size:13px;color:#5d696c}
+    .ind-list{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+    .ind-list li{flex:1 1 0;min-width:0;display:flex}
+    .ind-item{width:100%;display:flex;flex-direction:column;border:0;padding:0;text-align:left;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(17,34,39,.06);transition:transform .2s ease,box-shadow .2s ease}
+    .ind-item:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(17,34,39,.14)}
+    .ind-item img{display:block;width:100%;height:112px;object-fit:cover;background:#e3dac9}
+    .ind-item .ind-text{display:flex;flex-direction:column;flex:1;gap:4px;padding:12px 14px 13px}
+    .ind-item strong{font-size:14px;line-height:1.45}
+    .ind-item .why{flex:1;font-size:12px;line-height:1.65;color:var(--muted)}
+    .ind-item .go{font-size:11px;font-weight:800;color:var(--ink)}
+    .ind-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+    .ind-foot .primary{background:var(--ink);color:#fff}
+    .ind-foot .primary:hover{background:#28505c}
+    .ind-life{font-size:12px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:2px}
+    @media(max-width:720px){
+      .ind-panel{padding:18px 14px}
+      .ind-list{flex-direction:column;gap:10px}
+      .ind-item{flex-direction:row}
+      .ind-item img{width:96px;height:auto;min-height:100%;flex:none}
+      .ind-foot .primary{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){.ind-item{transition:none}.ind-item:hover{transform:none}}
     .sectionhead{border-top:1px solid var(--line);padding-top:30px;display:flex;justify-content:space-between;gap:18px;align-items:flex-end}
     .sectionhead h2{margin:0;font-size:28px;letter-spacing:.03em}
     .sectionhead p{margin:0;color:var(--muted);font-size:13px;max-width:520px}
@@ -450,6 +476,17 @@
             <a class="mini-card" href="#services" data-goto-filter="life"><div class="ph personal" aria-hidden="true"></div><div class="body"><span class="no" aria-hidden="true">SERVICE 04</span><strong>個人向け</strong><small>車・転職・引越しなど暮らしのご相談</small><span class="go" aria-hidden="true">サービスを見る →</span></div></a>
           </div>
         </nav>
+      </section>
+
+      <section id="industry" class="industry" aria-labelledby="industry-title" hidden>
+        <div class="sectionhead">
+          <div>
+            <h2 id="industry-title">業界別おすすめサービス</h2>
+            <p>お仕事に近い業界を選ぶと、合いそうなサービスをご覧いただけます。</p>
+          </div>
+        </div>
+        <div class="filters" id="indTabs" role="group" aria-label="業界を選ぶ"></div>
+        <div class="ind-panel" id="indPanel" aria-live="polite"></div>
       </section>
 
       <section id="services" aria-labelledby="services-title">
@@ -912,7 +949,7 @@
     const FILTER_LABELS = {all:'すべて', business:'法人向け', life:'個人向け', cost:'経費削減', sales:'売上拡大'};
     function applyFilter(key){
       if(!FILTER_LABELS[key]) key = 'all';
-      document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.filter===key)));
+      document.querySelectorAll('.filter[data-filter]').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.filter===key)));
       let shown = 0;
       document.querySelectorAll('.service').forEach(card=>{
         card.hidden = key !== 'all' && !card.dataset.category.split(' ').includes(key);
@@ -921,7 +958,7 @@
       const note = document.getElementById('filterNote');
       if(note) note.textContent = key === 'all' ? '' : `「${FILTER_LABELS[key]}」のサービス ${shown}件を表示しています。`;
     }
-    document.querySelectorAll('.filter').forEach(btn=>{
+    document.querySelectorAll('.filter[data-filter]').forEach(btn=>{
       btn.addEventListener('click',()=>applyFilter(btn.dataset.filter));
     });
     document.querySelectorAll('[data-goto-filter]').forEach(link=>{
@@ -1320,22 +1357,93 @@
       if(btn) openDeck(btn.dataset.detail);
     });
 
+    // ===== 業界別おすすめ =====
+    // 各サービスの「こんな方におすすめ」に書いてある業種だけを組み合わせている。items は [サービスのid, おすすめの理由]
+    const INDUSTRIES = [
+      {id:'food', name:'飲食店', lead:'厨房の経費と衛生、会計と集客をまとめて見直したいお店に。', items:[
+        ['oil','揚げ油を濾過しながら長く使い、油代の削減を目指せます。'],
+        ['grease','グリストラップの清掃費の見直しと、悪臭・害虫・配管詰まりの予防に。'],
+        ['pay','国内・海外のQRコード決済を、1つの申し込みで導入できます。'],
+        ['aio','AI検索でお店の情報が見つかりやすくなることを目指します。']]},
+      {id:'hotel', name:'ホテル・宿泊', lead:'国内・海外のお客さまを迎える、会計・集客・厨房の見直しに。', items:[
+        ['pay','海外のお客さまが使い慣れたQRコード決済にも対応できます。'],
+        ['aio','AI検索で宿の情報が見つかりやすくなることを目指します。'],
+        ['grease','館内の厨房にあるグリストラップの、清掃と衛生管理に。']]},
+      {id:'retail', name:'小売・商業施設', lead:'訪日のお客さまへの対応と、会計の手間の見直しに。', items:[
+        ['tax','2026年11月からの新しい免税制度に、初期費用・月額費用0円で対応できます。'],
+        ['pay','国内・海外のQRコード決済を、1つの申し込みで導入できます。'],
+        ['aio','AI検索でお店の情報が見つかりやすくなることを目指します。']]},
+      {id:'factory', name:'食品工場・スーパー・惣菜', lead:'揚げ物や調理場まわりの、経費と衛生管理の見直しに。', items:[
+        ['oil','揚げ油を多く使う現場ほど、見直しの違いが分かりやすいサービスです。'],
+        ['grease','グリストラップの清掃費の見直しと、配管詰まりの予防に。'],
+        ['clean','洗浄・除菌・防カビ・脱臭を1本でカバーします。']]},
+      {id:'beauty', name:'美容サロン', lead:'会計のしやすさと、新しいお客さまとの出会いづくりに。', items:[
+        ['pay','スマホやタブレットなど、お店に合う方法でキャッシュレス決済を始められます。'],
+        ['aio','AI検索でサロンの情報が見つかりやすくなることを目指します。']]},
+      {id:'care', name:'医療・介護・福祉', lead:'毎日の衛生管理、送迎、施設の情報発信に。', items:[
+        ['clean','内視鏡などの医療器具の洗浄を目的に、研究・開発された除菌洗浄剤です。'],
+        ['car','送迎車の増車や入れ替えを、メーカーをまたいで探せます。'],
+        ['aio','AI検索でクリニックや施設の情報が見つかりやすくなることを目指します。']]},
+      {id:'office', name:'一般企業・オフィス', lead:'社用車、情報発信、職場の衛生管理の見直しに。', items:[
+        ['car','営業車・社用車の購入、リース、買取をまとめて相談できます。'],
+        ['aio','AI検索で会社の情報が見つかりやすくなることを目指します。'],
+        ['clean','洗浄・除菌・防カビ・脱臭を1本でカバーします。']]},
+      {id:'agency', name:'納品業者・営業代行', lead:'今のお取引先とのつながりを、新しい収入につなげたい方に。', items:[
+        ['ubereats','つながりのある飲食店を紹介するお仕事です。契約の手続きは提携先が行います。'],
+        ['car','営業車の購入・リース・買取をまとめて相談できます。']]}
+    ];
+    const indTabs = document.getElementById('indTabs'), indPanel = document.getElementById('indPanel');
+    let indAuto = []; // 「まとめて相談」で自動で選んだサービス（業界を変えたときに入れ替える）
+    function showIndustry(id){
+      const g = INDUSTRIES.find(x=>x.id===id) || INDUSTRIES[0];
+      indTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.industry===g.id)));
+      const rows = g.items.map(([sid,why])=>({s:services.find(x=>x.id===sid), why})).filter(x=>x.s);
+      indPanel.innerHTML = `<h3>${esc(g.name)}の方におすすめ</h3>
+        <p class="ind-lead">${esc(g.lead)}</p>
+        <ul class="ind-list">${rows.map(({s,why})=>`<li><button type="button" class="ind-item" data-detail="${esc(s.id)}">
+          <img src="${esc(s.image)}" alt="" loading="lazy" decoding="async">
+          <span class="ind-text"><strong>${esc(s.name)}</strong><span class="why">${esc(why)}</span><span class="go">サービス詳細 <span aria-hidden="true">↗</span></span></span>
+        </button></li>`).join('')}</ul>
+        <div class="ind-foot"><button type="button" class="primary" data-ind-contact="${esc(g.id)}">この${rows.length}つをまとめて相談する <span aria-hidden="true">↗</span></button>
+        <a class="ind-life" href="#services" data-ind-life>個人の方向けのサービスを見る</a></div>`;
+    }
+    indTabs.innerHTML = INDUSTRIES.map(g=>`<button type="button" class="filter" data-industry="${esc(g.id)}" aria-pressed="false">${esc(g.name)}</button>`).join('');
+    indTabs.addEventListener('click',e=>{ const b = e.target.closest('[data-industry]'); if(b) showIndustry(b.dataset.industry); });
+    indPanel.addEventListener('click',e=>{
+      const d = e.target.closest('[data-detail]'), c = e.target.closest('[data-ind-contact]');
+      if(d) openDeck(d.dataset.detail);
+      else if(c){
+        const g = INDUSTRIES.find(x=>x.id===c.dataset.indContact);
+        indAuto.forEach(id=>selected.delete(id));
+        indAuto = g.items.map(x=>x[0]).filter(id=>!selected.has(id));
+        indAuto.forEach(id=>selected.add(id));
+        showContact(g.name);
+      }
+      else if(e.target.closest('[data-ind-life]')) applyFilter('life');
+    });
+    showIndustry(INDUSTRIES[0].id);
+    document.getElementById('industry').hidden = false;
+
+    let contactIndustry = ''; // 業界別の欄から相談するときだけ、文面に業界を入れる
     checks.innerHTML = services.map(s=>`<label><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.name)}</span></label>`).join('');
 
     function updateMessage(){
       const names = services.filter(s=>selected.has(s.id)).map(s=>'・'+s.name);
       msg.value = '下記サービスについて教えてください。\n' +
+        (contactIndustry ? '\n【業界】\n・' + contactIndustry + '\n' : '') +
         (names.length ? '\n【気になるサービス】\n' + names.join('\n') : '');
       status.textContent = '';
     }
 
     checks.addEventListener('change',e=>{
+      indAuto = indAuto.filter(id=>id!==e.target.value); // ご自分で触ったものは、業界を変えても勝手に外さない
       if(e.target.checked) selected.add(e.target.value);
       else selected.delete(e.target.value);
       updateMessage();
     });
 
-    function showContact(){
+    function showContact(industry){
+      contactIndustry = typeof industry === 'string' ? industry : '';
       checks.querySelectorAll('input').forEach(c=>c.checked = selected.has(c.value));
       updateMessage();
       openDialog(contact);
